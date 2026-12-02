@@ -2,7 +2,9 @@
 
 PAN-India pellet / briquette plant location screening: biomass supply, industrial & power demand, competition, and sugar mills on a map.
 
-**Live (GitHub Pages):** https://cienergy.github.io/location-feasibility-tool/
+**Live (GitHub Pages):** https://cienergy.github.io/SBF-Location-feasibility/
+
+**Repo:** https://github.com/Cienergy/SBF-Location-feasibility
 
 ## Flows
 
@@ -33,7 +35,7 @@ npm run dev
 npm run build   # data + tsc + vite (local base /)
 ```
 
-Pages builds use `VITE_BASE=/location-feasibility-tool/` via `.github/workflows/deploy-pages.yml`.
+Pages builds use `VITE_BASE=/SBF-Location-feasibility/` via `.github/workflows/deploy-pages.yml`.
 
 ## Deploy
 
@@ -41,7 +43,7 @@ Public repo + GitHub Pages (Actions). After the first push to `main`:
 
 1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**
 2. Push (or re-run the workflow) deploys to  
-   https://cienergy.github.io/location-feasibility-tool/
+   https://cienergy.github.io/SBF-Location-feasibility/
 
 ## Stack
 

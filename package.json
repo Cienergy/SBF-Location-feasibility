@@ -7,7 +7,7 @@
     "data": "node scripts/build-data.mjs",
     "dev": "vite",
     "build": "npm run data && tsc -b && vite build",
-    "build:gh": "npm run data && tsc -b && VITE_BASE=/location-feasibility-tool/ vite build",
+    "build:gh": "npm run data && tsc -b && VITE_BASE=/SBF-Location-feasibility/ vite build",
     "preview": "vite preview",
     "lint": "oxlint"
   },
