@@ -24,7 +24,9 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      # Prefer repo/org secret when set; otherwise Vite uses committed .env.production.
+      # Match biomass-intelligence-platform: inject VITE_CARTO_API_KEY from Actions secrets.
+      # If the secret is unset, Vite falls back to committed .env.production (same key
+      # already published by biomass Pages).
       - name: Build
         env:
           VITE_BASE: /SBF-Location-feasibility/

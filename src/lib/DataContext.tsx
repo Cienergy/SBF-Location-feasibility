@@ -41,7 +41,7 @@ const defaultLayers: Record<LayerKey, boolean> = {
   factories: true,
   competitors: true,
   sugar_mills: true,
-  biomass: false,
+  biomass: true,
 };
 
 const Ctx = createContext<AppData | null>(null);

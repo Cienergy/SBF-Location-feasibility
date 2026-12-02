@@ -182,6 +182,16 @@ export type FeasibilityPillar = {
   detail: string;
 };
 
+export type InventoryRow<T> = T & { distKm: number };
+
+export type FeasibilityInventory = {
+  districts: InventoryRow<BiomassDistrict>[];
+  powerPlants: InventoryRow<DemandPlant>[];
+  factories: InventoryRow<DemandPlant>[];
+  competitors: InventoryRow<Competitor>[];
+  sugarMills: InventoryRow<SugarMill>[];
+};
+
 export type FeasibilityResult = {
   score: number;
   verdict: "Strong" | "Watch" | "Weak";
@@ -198,6 +208,8 @@ export type FeasibilityResult = {
   factoryCount: number;
   millCount: number;
   pillars: FeasibilityPillar[];
+  /** Concrete entities behind each signal (sorted by distance when catchment). */
+  inventory: FeasibilityInventory;
 };
 
 export type RankedSite = {

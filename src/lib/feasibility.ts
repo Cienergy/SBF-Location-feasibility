@@ -6,6 +6,7 @@ import type {
   Competitor,
   DemandData,
   DemandPlant,
+  FeasibilityInventory,
   FeasibilityPillar,
   FeasibilityResult,
   RankedSite,
@@ -42,6 +43,20 @@ function levelFrom(score: number): FeasibilityPillar["level"] {
   return "weak";
 }
 
+function byDist<T extends { distKm: number }>(rows: T[]): T[] {
+  return [...rows].sort((a, b) => a.distKm - b.distKm);
+}
+
+function emptyInventory(): FeasibilityInventory {
+  return {
+    districts: [],
+    powerPlants: [],
+    factories: [],
+    competitors: [],
+    sugarMills: [],
+  };
+}
+
 function scoreFromInventory(args: {
   lat: number;
   lon: number;
@@ -56,6 +71,7 @@ function scoreFromInventory(args: {
   factoryCount: number;
   millCount: number;
   plantCount: number;
+  inventory: FeasibilityInventory;
 }): FeasibilityResult {
   const {
     biomassKtpa,
@@ -171,6 +187,7 @@ function scoreFromInventory(args: {
     factoryCount,
     millCount,
     pillars,
+    inventory: args.inventory,
   };
 }
 
@@ -190,18 +207,18 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
       }))
       .filter((r) => r.distKm <= input.radiusKm);
 
-  const districts = inRadius(input.biomass.districts);
+  const districts = byDist(inRadius(input.biomass.districts));
   const biomassKtpa = districts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
 
   const plants = inRadius(input.demand.plants);
-  const power = plants.filter((p) => p.layer === "power_plants");
-  const factories = plants.filter((p) => p.layer === "factories");
+  const power = byDist(plants.filter((p) => p.layer === "power_plants"));
+  const factories = byDist(plants.filter((p) => p.layer === "factories"));
   const demandKtpa = plants.reduce((s, p) => s + (p.biomassReqKtpa || 0), 0);
 
-  const comps = inRadius(input.competitors.competitors);
+  const comps = byDist(inRadius(input.competitors.competitors));
   const competitorCapacityTpd = comps.reduce((s, c) => s + (c.capacityTpd || 0), 0);
 
-  const mills = inRadius(input.sugarMills.mills);
+  const mills = byDist(inRadius(input.sugarMills.mills));
 
   return scoreFromInventory({
     lat: input.lat,
@@ -217,6 +234,13 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
     factoryCount: factories.length,
     millCount: mills.length,
     plantCount: plants.length,
+    inventory: {
+      districts,
+      powerPlants: power,
+      factories,
+      competitors: comps,
+      sugarMills: mills,
+    },
   });
 }
 
@@ -251,6 +275,17 @@ export function assessRegion(input: RegionAssessInput): FeasibilityResult {
   const center = regionCentroid(districts);
   const label = region === PAN_INDIA ? "PAN India" : region;
 
+  const withZeroDist = <T,>(rows: T[]): (T & { distKm: number })[] =>
+    rows.map((r) => ({ ...r, distKm: 0 }));
+
+  const inventory: FeasibilityInventory = {
+    districts: withZeroDist(districts).sort((a, b) => b.totalSurplusKtpa - a.totalSurplusKtpa),
+    powerPlants: withZeroDist(power).sort((a, b) => b.biomassReqKtpa - a.biomassReqKtpa),
+    factories: withZeroDist(factories).sort((a, b) => b.biomassReqKtpa - a.biomassReqKtpa),
+    competitors: withZeroDist(comps),
+    sugarMills: withZeroDist(mills).sort((a, b) => b.bagasseSurplusKtpa - a.bagasseSurplusKtpa),
+  };
+
   const result = scoreFromInventory({
     lat: center.lat,
     lon: center.lon,
@@ -265,6 +300,7 @@ export function assessRegion(input: RegionAssessInput): FeasibilityResult {
     factoryCount: factories.length,
     millCount: mills.length,
     plantCount: plants.length,
+    inventory,
   });
 
   // Soften absolute competition penalty for large regions so PAN India stays readable.
@@ -272,7 +308,6 @@ export function assessRegion(input: RegionAssessInput): FeasibilityResult {
     const bio = result.pillars.find((p) => p.id === "biomass")!;
     const dem = result.pillars.find((p) => p.id === "demand")!;
     const comp = result.pillars.find((p) => p.id === "competition")!;
-    // Region view: competition scored as density vs biomass, not raw count.
     const density = biomassKtpa > 0 ? competitorCapacityTpd / biomassKtpa : competitorCapacityTpd;
     let compPts = 70;
     if (comps.length === 0) compPts = 88;
@@ -366,3 +401,5 @@ export function suggestInState(
     .sort((a, b) => b.feasibility.score - a.feasibility.score)
     .slice(0, limit);
 }
+
+export { emptyInventory };

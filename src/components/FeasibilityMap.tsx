@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import * as L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useData } from "../lib/DataContext";
+import {
+  indiaHeatBounds,
+  pointsBounds,
+  renderSurplusHeat,
+  type HeatPoint,
+} from "../lib/biomassHeat";
 import { INDIA_BOUNDS, INDIA_CENTER, circleRing, statesMatch } from "../lib/geo";
 import type { LayerKey } from "../lib/types";
 
@@ -45,31 +51,16 @@ function esc(value: string): string {
   });
 }
 
-/**
- * CARTO Voyager requires an API key (anonymous tiles render "API KEY REQUIRED").
- * Falls back to Esri World Street Map when the key is missing so the map still works.
- */
-function basemapTiles(): L.TileLayer {
+/** Same Voyager pattern as biomass-intelligence-platform CatchmentMap.cartoTiles. */
+function cartoTiles(): L.TileLayer {
   const key = (import.meta.env.VITE_CARTO_API_KEY as string | undefined)?.trim();
-  if (key) {
-    return L.tileLayer(
-      `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(key)}`,
-      {
-        subdomains: "abc",
-        maxZoom: 20,
-        attribution:
-          'Leaflet · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      }
-    );
-  }
-  return L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-    {
-      maxZoom: 19,
-      attribution:
-        'Tiles &copy; Esri — source: Esri, OpenStreetMap',
-    }
-  );
+  const q = key ? `?key=${encodeURIComponent(key)}` : "";
+  return L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png${q}`, {
+    subdomains: "abc",
+    maxZoom: 20,
+    attribution:
+      'Leaflet · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  });
 }
 
 function fitIndia(map: L.Map) {
@@ -127,15 +118,21 @@ export function FeasibilityMap({
       });
       L.control.zoom({ position: "topright" }).addTo(map);
       L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
-      basemapTiles().addTo(map);
+      cartoTiles().addTo(map);
+      map.createPane("heat");
+      const heatPane = map.getPane("heat");
+      if (heatPane) {
+        heatPane.style.zIndex = "350";
+        heatPane.style.pointerEvents = "none";
+      }
 
       layersRef.current = {
         states: L.layerGroup().addTo(map),
+        biomass: L.layerGroup().addTo(map),
         power_plants: L.layerGroup().addTo(map),
         factories: L.layerGroup().addTo(map),
         competitors: L.layerGroup().addTo(map),
         sugar_mills: L.layerGroup().addTo(map),
-        biomass: L.layerGroup().addTo(map),
       };
       focusRef.current = L.layerGroup().addTo(map);
 
@@ -304,18 +301,36 @@ export function FeasibilityMap({
 
     if (layers.biomass) {
       const scoped = biomass.districts.filter((d) => regionFilter(d.state) && d.totalSurplusKtpa > 0);
-      const values = scoped.map((d) => d.totalSurplusKtpa).sort((a, b) => a - b);
-      const max = Math.max(1, values[Math.floor(0.95 * Math.max(values.length - 1, 0))] ?? 1);
-      for (const d of scoped) {
-        const t = Math.min(1, d.totalSurplusKtpa / max);
-        const highlight = highlightDistrictIds.includes(d.id);
-        const green = Math.round(80 + t * 80);
+      const points: HeatPoint[] = scoped.map((d) => ({
+        lat: d.lat,
+        lon: d.lon,
+        surplusKtpa: d.totalSurplusKtpa,
+      }));
+      const useIndia = !region || region === "PAN India";
+      const heatBounds = useIndia ? indiaHeatBounds() : pointsBounds(points, 0.8);
+      const clip =
+        focus && radiusKm && radiusKm > 0
+          ? { lat: focus.lat, lon: focus.lon, radiusKm: radiusKm / 1.3 }
+          : undefined;
+      const heat = renderSurplusHeat(points, heatBounds, {
+        size: useIndia ? 448 : 384,
+        clipCircle: clip,
+      });
+      if (heat.url) {
+        L.imageOverlay(
+          heat.url,
+          L.latLngBounds([heat.south, heat.west], [heat.north, heat.east]),
+          { opacity: 1, interactive: false, pane: "heat" }
+        ).addTo(groups.biomass);
+      }
+      // Highlight selected districts as thin markers on top of heat (optional cues only).
+      for (const d of scoped.filter((x) => highlightDistrictIds.includes(x.id))) {
         L.circleMarker([d.lat, d.lon], {
-          radius: highlight ? 8 : 4 + t * 8,
-          color: highlight ? "#2563eb" : "#ffffff",
-          weight: highlight ? 2.5 : 1.5,
-          fillColor: highlight ? "#2563eb" : `rgb(${Math.round(20 + (1 - t) * 140)}, ${green + 40}, ${Math.round(45 + (1 - t) * 80)})`,
-          fillOpacity: 0.92,
+          radius: 7,
+          color: "#2563eb",
+          weight: 2.5,
+          fillColor: "#2563eb",
+          fillOpacity: 0.85,
         })
           .bindPopup(
             `<strong>${esc(d.district)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(0)} KTPA`
@@ -323,7 +338,7 @@ export function FeasibilityMap({
           .addTo(groups.biomass);
       }
     }
-  }, [biomass, demand, competitors, sugarMills, layers, highlightDistrictIds, region]);
+  }, [biomass, demand, competitors, sugarMills, layers, highlightDistrictIds, region, focus, radiusKm]);
 
   // Focus marker + catchment polygon ring
   useEffect(() => {
@@ -407,6 +422,11 @@ export function FeasibilityMap({
         <span>
           <i className="dot mill" /> Sugar mill
         </span>
+        {layers.biomass ? (
+          <span className="scale">
+            Low <i className="ramp" /> High surplus
+          </span>
+        ) : null}
         {radiusKm && radiusKm > 0 && focus ? (
           <span>
             <i className="ring" /> Catchment (~{Math.round(radiusKm / 1.3)} km geo)

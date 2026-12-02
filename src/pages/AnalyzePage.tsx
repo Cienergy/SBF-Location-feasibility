@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { LayerToggles } from "../components/LayerToggles";
 import { FeasibilityMap } from "../components/FeasibilityMap";
+import { InventoryDetails } from "../components/InventoryDetails";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { useData } from "../lib/DataContext";
 import {
@@ -456,6 +457,8 @@ export function AnalyzePage() {
               );
             })}
           </section>
+
+          <InventoryDetails result={result} />
 
           {useRegionInventory && topSites.length > 0 && (
             <section className="panel">
