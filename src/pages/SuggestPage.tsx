@@ -4,10 +4,10 @@ import { LayerToggles } from "../components/LayerToggles";
 import { FeasibilityMap } from "../components/FeasibilityMap";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { useData } from "../lib/DataContext";
-import { PAN_INDIA, assessLocation, suggestInState } from "../lib/feasibility";
+import { PAN_INDIA, suggestInState } from "../lib/feasibility";
 import { fmt } from "../lib/geo";
 import { bandClass, bandFromScore } from "../lib/scoreBand";
-import { areaLabel, hasTalukaCoverage } from "../lib/talukas";
+import { areaLabel } from "../lib/talukas";
 import type { BiomassDistrict, FeasibilityResult } from "../lib/types";
 
 type RankRow = { unit: BiomassDistrict; feasibility: FeasibilityResult };
@@ -16,7 +16,6 @@ export function SuggestPage() {
   const {
     biomass,
     units,
-    talukas,
     demand,
     competitors,
     sugarMills,
@@ -32,43 +31,14 @@ export function SuggestPage() {
   const ranked = useMemo((): RankRow[] => {
     if (!biomass || !demand || !competitors || !sugarMills) return [];
     const limit = selectedState === PAN_INDIA ? 20 : 15;
-    const useTalukas =
-      selectedState === PAN_INDIA
-        ? Boolean(talukas?.talukas.length)
-        : hasTalukaCoverage(talukas, selectedState);
-
-    if (useTalukas && units.length) {
-      const scoped = units.filter((u) => {
-        if (!u.taluka) return false;
-        return selectedState === PAN_INDIA ? true : u.state === selectedState;
-      });
-      if (scoped.length) {
-        return scoped
-          .map((unit) => ({
-            unit,
-            feasibility: assessLocation({
-              lat: unit.lat,
-              lon: unit.lon,
-              label: areaLabel(unit),
-              radiusKm,
-              biomass,
-              demand,
-              competitors,
-              sugarMills,
-            }),
-          }))
-          .sort((a, b) => b.feasibility.score - a.feasibility.score)
-          .slice(0, limit);
-      }
-    }
-
+    // Prefer taluka biomass where available; district only when no taluka row.
     return suggestInState(
       selectedState,
       radiusKm,
-      { biomass, demand, competitors, sugarMills },
+      { biomass, units, demand, competitors, sugarMills },
       limit
     ).map((row) => ({ unit: row.district, feasibility: row.feasibility }));
-  }, [biomass, units, talukas, demand, competitors, sugarMills, selectedState, radiusKm]);
+  }, [biomass, units, demand, competitors, sugarMills, selectedState, radiusKm]);
 
   const focus = useMemo(() => {
     const row = ranked.find((r) => r.unit.id === picked) ?? ranked[0];
@@ -83,6 +53,8 @@ export function SuggestPage() {
   if (loading) return <div className="state">Loading…</div>;
   if (error) return <div className="state error">{error}</div>;
   if (!biomass) return <div className="state">No data.</div>;
+
+  const usingTalukas = ranked.some((r) => r.unit.taluka);
 
   return (
     <div className="explorer">
@@ -128,10 +100,13 @@ export function SuggestPage() {
         <section className="panel rank-panel">
           <header className="panel-head">
             <h2>
-              Best {ranked.some((r) => r.unit.taluka) ? "talukas" : "districts"}{" "}
+              Best {usingTalukas ? "talukas" : "districts"}{" "}
               {selectedState === PAN_INDIA ? "nationally" : `in ${selectedState}`}
             </h2>
-            <p>Ranked High / Med / Low from biomass + demand − competition</p>
+            <p>
+              Ranked High / Med / Low using {usingTalukas ? "taluka" : "district"} biomass where
+              available
+            </p>
           </header>
           <ol className="rank-list">
             {ranked.map((row, i) => {
@@ -182,9 +157,7 @@ export function SuggestPage() {
               radiusKm={radiusKm}
               region={selectedState === PAN_INDIA ? "PAN India" : selectedState}
               height={520}
-              highlightDistrictIds={ranked
-                .slice(0, 5)
-                .map((r) => r.unit.parentId ?? r.unit.id)}
+              highlightDistrictIds={ranked.slice(0, 5).map((r) => r.unit.id)}
               showLayerPanel={false}
             />
           </ErrorBoundary>

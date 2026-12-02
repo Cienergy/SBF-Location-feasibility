@@ -23,6 +23,8 @@ export type AssessInput = {
   radiusKm: number;
   roadFactor?: number;
   biomass: BiomassDataset;
+  /** Taluka-expanded biomass areas when available; district rows otherwise. */
+  units?: BiomassDistrict[];
   demand: DemandData;
   competitors: CompetitorsData;
   sugarMills: SugarMillData;
@@ -32,6 +34,8 @@ export type RegionAssessInput = {
   /** Specific state name, or {@link PAN_INDIA}. */
   region: string;
   biomass: BiomassDataset;
+  /** Taluka-expanded biomass areas when available; district rows otherwise. */
+  units?: BiomassDistrict[];
   demand: DemandData;
   competitors: CompetitorsData;
   sugarMills: SugarMillData;
@@ -103,7 +107,7 @@ function scoreFromInventory(args: {
         : bioPts >= 45
           ? "Adequate surplus"
           : "Thin feedstock catchment",
-    detail: `${biomassKtpa.toFixed(0)} KTPA district surplus · ${millCount} sugar mills`,
+    detail: `${biomassKtpa.toFixed(0)} KTPA biomass surplus · ${millCount} sugar mills`,
   };
 
   let demPts = 0;
@@ -195,6 +199,7 @@ function scoreFromInventory(args: {
 export function assessLocation(input: AssessInput): FeasibilityResult {
   const roadFactor = input.roadFactor ?? input.biomass.defaults.roadFactor ?? 1.3;
   const origin = { lat: input.lat, lon: input.lon };
+  const biomassAreas = input.units?.length ? input.units : input.biomass.districts;
 
   const inRadius = <T extends { lat: number | null; lon: number | null }>(
     rows: T[]
@@ -207,7 +212,8 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
       }))
       .filter((r) => r.distKm <= input.radiusKm);
 
-  const districts = byDist(inRadius(input.biomass.districts));
+  // Prefer taluka rows where coverage exists; district rows fill the rest.
+  const districts = byDist(inRadius(biomassAreas));
   const biomassKtpa = districts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
 
   const plants = inRadius(input.demand.plants);
@@ -262,24 +268,28 @@ function regionCentroid(districts: BiomassDistrict[]): { lat: number; lon: numbe
  */
 export function assessRegion(input: RegionAssessInput): FeasibilityResult {
   const region = input.region;
-  const districts = input.biomass.districts.filter((d) => inRegionState(d.state, region));
+  const biomassAreas = (input.units?.length ? input.units : input.biomass.districts).filter((d) =>
+    inRegionState(d.state, region)
+  );
+  // Regional totals stay district-based so taluka expansion does not double-count surplus.
+  const sourceDistricts = input.biomass.districts.filter((d) => inRegionState(d.state, region));
   const plants = input.demand.plants.filter((p) => inRegionState(p.state, region));
   const comps = input.competitors.competitors.filter((c) => inRegionState(c.state, region));
   const mills = input.sugarMills.mills.filter((m) => inRegionState(m.state, region));
 
-  const biomassKtpa = districts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
+  const biomassKtpa = sourceDistricts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
   const demandKtpa = plants.reduce((s, p) => s + (p.biomassReqKtpa || 0), 0);
   const competitorCapacityTpd = comps.reduce((s, c) => s + (c.capacityTpd || 0), 0);
   const power = plants.filter((p) => p.layer === "power_plants");
   const factories = plants.filter((p) => p.layer === "factories");
-  const center = regionCentroid(districts);
+  const center = regionCentroid(sourceDistricts);
   const label = region === PAN_INDIA ? "PAN India" : region;
 
   const withZeroDist = <T,>(rows: T[]): (T & { distKm: number })[] =>
     rows.map((r) => ({ ...r, distKm: 0 }));
 
   const inventory: FeasibilityInventory = {
-    districts: withZeroDist(districts).sort((a, b) => b.totalSurplusKtpa - a.totalSurplusKtpa),
+    districts: withZeroDist(biomassAreas).sort((a, b) => b.totalSurplusKtpa - a.totalSurplusKtpa),
     powerPlants: withZeroDist(power).sort((a, b) => b.biomassReqKtpa - a.biomassReqKtpa),
     factories: withZeroDist(factories).sort((a, b) => b.biomassReqKtpa - a.biomassReqKtpa),
     competitors: withZeroDist(comps),
@@ -304,7 +314,7 @@ export function assessRegion(input: RegionAssessInput): FeasibilityResult {
   });
 
   // Soften absolute competition penalty for large regions so PAN India stays readable.
-  if (region === PAN_INDIA || districts.length > 40) {
+  if (region === PAN_INDIA || sourceDistricts.length > 40) {
     const bio = result.pillars.find((p) => p.id === "biomass")!;
     const dem = result.pillars.find((p) => p.id === "demand")!;
     const comp = result.pillars.find((p) => p.id === "competition")!;
@@ -369,30 +379,39 @@ export function filterRegionMills(region: string, sugarMills: SugarMillData): Su
   return sugarMills.mills.filter((m) => inRegionState(m.state, region));
 }
 
+/**
+ * Rank sites in a state / PAN India. Uses taluka rows where coverage exists,
+ * otherwise district centres. Pass `units` from expandToTalukas for best results.
+ */
 export function suggestInState(
   state: string,
   radiusKm: number,
   data: {
     biomass: BiomassDataset;
+    units?: BiomassDistrict[];
     demand: DemandData;
     competitors: CompetitorsData;
     sugarMills: SugarMillData;
   },
   limit = 15
 ): RankedSite[] {
-  const districts =
+  const pool = data.units?.length ? data.units : data.biomass.districts;
+  const areas =
     state === PAN_INDIA
-      ? data.biomass.districts
-      : data.biomass.districts.filter((d) => d.state.toLowerCase() === state.toLowerCase());
-  return districts
+      ? pool
+      : pool.filter((d) => d.state.toLowerCase() === state.toLowerCase());
+  return areas
     .map((district) => ({
       district,
       feasibility: assessLocation({
         lat: district.lat,
         lon: district.lon,
-        label: `${district.district}, ${district.state}`,
+        label: district.taluka
+          ? `${district.taluka}, ${district.district}, ${district.state}`
+          : `${district.district}, ${district.state}`,
         radiusKm,
         biomass: data.biomass,
+        units: data.units,
         demand: data.demand,
         competitors: data.competitors,
         sugarMills: data.sugarMills,

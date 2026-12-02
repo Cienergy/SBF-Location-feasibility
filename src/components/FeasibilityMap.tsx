@@ -81,7 +81,7 @@ export function FeasibilityMap({
   highlightDistrictIds = [],
   showLayerPanel = true,
 }: Props) {
-  const { biomass, demand, competitors, sugarMills, layers, setLayer } = useData();
+  const { biomass, units, demand, competitors, sugarMills, layers, setLayer } = useData();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layersRef = useRef<Record<string, L.LayerGroup>>({});
@@ -300,8 +300,11 @@ export function FeasibilityMap({
     }
 
     if (layers.biomass) {
-      const scoped = biomass.districts.filter((d) => regionFilter(d.state) && d.totalSurplusKtpa > 0);
-      const points: HeatPoint[] = scoped.map((d) => ({
+      // Taluka surplus where coverage exists (MH/TN/UP/GJ/MP); district elsewhere.
+      const areaRows = (units.length ? units : biomass.districts).filter(
+        (d) => regionFilter(d.state) && d.totalSurplusKtpa > 0
+      );
+      const points: HeatPoint[] = areaRows.map((d) => ({
         lat: d.lat,
         lon: d.lon,
         surplusKtpa: d.totalSurplusKtpa,
@@ -323,8 +326,11 @@ export function FeasibilityMap({
           { opacity: 1, interactive: false, pane: "heat" }
         ).addTo(groups.biomass);
       }
-      // Highlight selected districts as thin markers on top of heat (optional cues only).
-      for (const d of scoped.filter((x) => highlightDistrictIds.includes(x.id))) {
+      const highlightSet = new Set(highlightDistrictIds);
+      for (const d of areaRows.filter(
+        (x) => highlightSet.has(x.id) || (x.parentId ? highlightSet.has(x.parentId) : false)
+      )) {
+        const name = d.taluka ? `${d.taluka}, ${d.district}` : d.district;
         L.circleMarker([d.lat, d.lon], {
           radius: 7,
           color: "#2563eb",
@@ -333,12 +339,12 @@ export function FeasibilityMap({
           fillOpacity: 0.85,
         })
           .bindPopup(
-            `<strong>${esc(d.district)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(0)} KTPA`
+            `<strong>${esc(name)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(1)} KTPA`
           )
           .addTo(groups.biomass);
       }
     }
-  }, [biomass, demand, competitors, sugarMills, layers, highlightDistrictIds, region, focus, radiusKm]);
+  }, [biomass, units, demand, competitors, sugarMills, layers, highlightDistrictIds, region, focus, radiusKm]);
 
   // Focus marker + catchment polygon ring
   useEffect(() => {

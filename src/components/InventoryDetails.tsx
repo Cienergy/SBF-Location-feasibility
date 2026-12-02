@@ -36,6 +36,7 @@ function Section({
 export function InventoryDetails({ result }: Props) {
   const { inventory, mode, pillars } = result;
   const showDist = mode === "catchment";
+  const hasTalukaRows = inventory.districts.some((d) => d.taluka);
   const bioBand = pillars.find((p) => p.id === "biomass")?.score;
   const demBand = pillars.find((p) => p.id === "demand")?.score;
   const compBand = pillars.find((p) => p.id === "competition")?.score;
@@ -47,14 +48,20 @@ export function InventoryDetails({ result }: Props) {
         <p>Expand each layer to see the concrete sites behind High / Med / Low</p>
       </header>
 
-      <Section title="Biomass districts" count={inventory.districts.length} bandScore={bioBand} defaultOpen>
+      <Section
+        title={hasTalukaRows ? "Biomass areas (taluka / district)" : "Biomass districts"}
+        count={inventory.districts.length}
+        bandScore={bioBand}
+        defaultOpen
+      >
         {inventory.districts.length === 0 ? (
-          <p className="muted">No district surplus rows in scope.</p>
+          <p className="muted">No biomass surplus rows in scope.</p>
         ) : (
           <div className="table-wrap compact">
             <table>
               <thead>
                 <tr>
+                  {hasTalukaRows ? <th>Taluka</th> : null}
                   <th>District</th>
                   <th>State</th>
                   <th>Surplus KTPA</th>
@@ -64,6 +71,7 @@ export function InventoryDetails({ result }: Props) {
               <tbody>
                 {inventory.districts.map((d) => (
                   <tr key={d.id}>
+                    {hasTalukaRows ? <td>{d.taluka || "—"}</td> : null}
                     <td>{d.district}</td>
                     <td>{d.state}</td>
                     <td>{fmt(d.totalSurplusKtpa, 1)}</td>
