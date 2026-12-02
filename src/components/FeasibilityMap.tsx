@@ -45,15 +45,31 @@ function esc(value: string): string {
   });
 }
 
-function cartoTiles(): L.TileLayer {
+/**
+ * CARTO Voyager requires an API key (anonymous tiles render "API KEY REQUIRED").
+ * Falls back to Esri World Street Map when the key is missing so the map still works.
+ */
+function basemapTiles(): L.TileLayer {
   const key = (import.meta.env.VITE_CARTO_API_KEY as string | undefined)?.trim();
-  const q = key ? `?key=${encodeURIComponent(key)}` : "";
-  return L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png${q}`, {
-    subdomains: "abc",
-    maxZoom: 20,
-    attribution:
-      'Leaflet · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  });
+  if (key) {
+    return L.tileLayer(
+      `https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=${encodeURIComponent(key)}`,
+      {
+        subdomains: "abc",
+        maxZoom: 20,
+        attribution:
+          'Leaflet · &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      }
+    );
+  }
+  return L.tileLayer(
+    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+    {
+      maxZoom: 19,
+      attribution:
+        'Tiles &copy; Esri — source: Esri, OpenStreetMap',
+    }
+  );
 }
 
 function fitIndia(map: L.Map) {
@@ -111,7 +127,7 @@ export function FeasibilityMap({
       });
       L.control.zoom({ position: "topright" }).addTo(map);
       L.control.scale({ imperial: false, position: "bottomleft" }).addTo(map);
-      cartoTiles().addTo(map);
+      basemapTiles().addTo(map);
 
       layersRef.current = {
         states: L.layerGroup().addTo(map),
@@ -122,15 +138,34 @@ export function FeasibilityMap({
         biomass: L.layerGroup().addTo(map),
       };
       focusRef.current = L.layerGroup().addTo(map);
-      mapRef.current = map;
 
-      requestAnimationFrame(() => fitIndia(map));
+      const fit = () => fitIndia(map);
+      requestAnimationFrame(fit);
+      // Container can mount at 0×0 inside panels; refit once layout settles.
+      const ro =
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(() => {
+              map.invalidateSize({ animate: false });
+            })
+          : null;
+      if (hostRef.current && ro) ro.observe(hostRef.current);
+      const t1 = window.setTimeout(fit, 50);
+      const t2 = window.setTimeout(fit, 250);
+
+      (map as L.Map & { __cleanup?: () => void }).__cleanup = () => {
+        ro?.disconnect();
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+      };
+      mapRef.current = map;
     } catch (err) {
       setMapError(String(err));
     }
 
     return () => {
-      mapRef.current?.remove();
+      const map = mapRef.current as (L.Map & { __cleanup?: () => void }) | null;
+      map?.__cleanup?.();
+      map?.remove();
       mapRef.current = null;
       statesRef.current = null;
     };

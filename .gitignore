@@ -5,6 +5,7 @@ dist
 .env
 .env.*
 !.env.example
+!.env.production
 .oxlintcache
 tsconfig.tsbuildinfo
 node_modules/.tmp

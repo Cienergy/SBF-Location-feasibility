@@ -11,6 +11,7 @@ import {
   suggestInState,
 } from "../lib/feasibility";
 import { fmt } from "../lib/geo";
+import { bandClass, bandFromScore } from "../lib/scoreBand";
 import { areaLabel, hasTalukaCoverage, talukasForDistrict } from "../lib/talukas";
 
 type Mode = "coordinates" | "place";
@@ -391,8 +392,8 @@ export function AnalyzePage() {
                 <h1>{result.origin.label}</h1>
                 <p>
                   {result.mode === "catchment"
-                    ? `${result.radiusKm} km road catchment · score ${result.score}/100 · ${result.verdict}`
-                    : `${region === PAN_INDIA ? "National" : "Statewide"} inventory · score ${result.score}/100 · ${result.verdict}`}
+                    ? `${result.radiusKm} km road catchment · ${bandFromScore(result.score)}`
+                    : `${region === PAN_INDIA ? "National" : "Statewide"} inventory · ${bandFromScore(result.score)}`}
                 </p>
               </div>
               <div className="kpi-inline">
@@ -433,22 +434,27 @@ export function AnalyzePage() {
               />
             </ErrorBoundary>
             <p className="verdict-line">
-              <strong className={`verdict ${result.verdict.toLowerCase()}`}>{result.verdict}</strong>{" "}
+              <strong className={`verdict ${bandClass(bandFromScore(result.score))}`}>
+                {bandFromScore(result.score)}
+              </strong>{" "}
               {result.summary}
             </p>
           </section>
 
           <section className="pillars">
-            {result.pillars.map((p) => (
-              <article key={p.id} className={`pillar ${p.level}`}>
-                <header>
-                  <h3>{p.label}</h3>
-                  <b>{p.score}</b>
-                </header>
-                <p className="headline">{p.headline}</p>
-                <p className="detail">{p.detail}</p>
-              </article>
-            ))}
+            {result.pillars.map((p) => {
+              const band = bandFromScore(p.score);
+              return (
+                <article key={p.id} className={`pillar ${bandClass(band)}`}>
+                  <header>
+                    <h3>{p.label}</h3>
+                    <b className={bandClass(band)}>{band}</b>
+                  </header>
+                  <p className="headline">{p.headline}</p>
+                  <p className="detail">{p.detail}</p>
+                </article>
+              );
+            })}
           </section>
 
           {useRegionInventory && topSites.length > 0 && (
@@ -459,7 +465,7 @@ export function AnalyzePage() {
                   {region === PAN_INDIA ? "nationally" : `in ${region}`}
                 </h2>
                 <p>
-                  Ranked by {radiusKm} km catchment score ·{" "}
+                  Ranked by {radiusKm} km catchment (High / Med / Low) ·{" "}
                   <Link to="/suggest">Open Suggest</Link>
                 </p>
               </header>
@@ -471,37 +477,38 @@ export function AnalyzePage() {
                       <th>{topSites.some((s) => s.unit.taluka) ? "Taluka" : "District"}</th>
                       <th>District</th>
                       <th>State</th>
-                      <th>Score</th>
-                      <th>Verdict</th>
+                      <th>Rating</th>
                       <th>Biomass</th>
                       <th>Demand</th>
                       <th>Competitors</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {topSites.map((row, i) => (
-                      <tr
-                        key={row.unit.id}
-                        className="clickable"
-                        onClick={() => {
-                          setRegion(row.unit.state);
-                          setDistrictId(row.unit.parentId ?? row.unit.id);
-                          setTalukaId(row.unit.taluka ? row.unit.id : "");
-                        }}
-                      >
-                        <td>{i + 1}</td>
-                        <td>{row.unit.taluka || row.unit.district}</td>
-                        <td>{row.unit.taluka ? row.unit.district : "—"}</td>
-                        <td>{row.unit.state}</td>
-                        <td>
-                          <b>{row.feasibility.score}</b>
-                        </td>
-                        <td>{row.feasibility.verdict}</td>
-                        <td>{fmt(row.feasibility.biomassKtpa, 0)}</td>
-                        <td>{fmt(row.feasibility.demandKtpa, 0)}</td>
-                        <td>{row.feasibility.competitorCount}</td>
-                      </tr>
-                    ))}
+                    {topSites.map((row, i) => {
+                      const band = bandFromScore(row.feasibility.score);
+                      return (
+                        <tr
+                          key={row.unit.id}
+                          className="clickable"
+                          onClick={() => {
+                            setRegion(row.unit.state);
+                            setDistrictId(row.unit.parentId ?? row.unit.id);
+                            setTalukaId(row.unit.taluka ? row.unit.id : "");
+                          }}
+                        >
+                          <td>{i + 1}</td>
+                          <td>{row.unit.taluka || row.unit.district}</td>
+                          <td>{row.unit.taluka ? row.unit.district : "—"}</td>
+                          <td>{row.unit.state}</td>
+                          <td>
+                            <strong className={`verdict ${bandClass(band)}`}>{band}</strong>
+                          </td>
+                          <td>{fmt(row.feasibility.biomassKtpa, 0)}</td>
+                          <td>{fmt(row.feasibility.demandKtpa, 0)}</td>
+                          <td>{row.feasibility.competitorCount}</td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

@@ -6,6 +6,7 @@ import { ErrorBoundary } from "../components/ErrorBoundary";
 import { useData } from "../lib/DataContext";
 import { PAN_INDIA, assessLocation, suggestInState } from "../lib/feasibility";
 import { fmt } from "../lib/geo";
+import { bandClass, bandFromScore } from "../lib/scoreBand";
 import { areaLabel, hasTalukaCoverage } from "../lib/talukas";
 import type { BiomassDistrict, FeasibilityResult } from "../lib/types";
 
@@ -130,35 +131,38 @@ export function SuggestPage() {
               Best {ranked.some((r) => r.unit.taluka) ? "talukas" : "districts"}{" "}
               {selectedState === PAN_INDIA ? "nationally" : `in ${selectedState}`}
             </h2>
-            <p>Ranked by first-pass biomass + demand − competition score</p>
+            <p>Ranked High / Med / Low from biomass + demand − competition</p>
           </header>
           <ol className="rank-list">
-            {ranked.map((row, i) => (
-              <li key={row.unit.id}>
-                <button
-                  type="button"
-                  className={picked === row.unit.id || (!picked && i === 0) ? "active" : ""}
-                  onClick={() => setPicked(row.unit.id)}
-                >
-                  <span className="rank">#{i + 1}</span>
-                  <span className="name">
-                    {row.unit.taluka || row.unit.district}
-                    <em>
-                      {row.feasibility.verdict} · {row.feasibility.score}
-                      {row.unit.taluka
-                        ? ` · ${row.unit.district}`
-                        : selectedState === PAN_INDIA
-                          ? ` · ${row.unit.state}`
-                          : ""}
-                    </em>
-                  </span>
-                  <span className="meta">
-                    bio {fmt(row.feasibility.biomassKtpa, 0)} · dem{" "}
-                    {fmt(row.feasibility.demandKtpa, 0)} · comp {row.feasibility.competitorCount}
-                  </span>
-                </button>
-              </li>
-            ))}
+            {ranked.map((row, i) => {
+              const band = bandFromScore(row.feasibility.score);
+              return (
+                <li key={row.unit.id}>
+                  <button
+                    type="button"
+                    className={picked === row.unit.id || (!picked && i === 0) ? "active" : ""}
+                    onClick={() => setPicked(row.unit.id)}
+                  >
+                    <span className="rank">#{i + 1}</span>
+                    <span className="name">
+                      {row.unit.taluka || row.unit.district}
+                      <em>
+                        <span className={`verdict ${bandClass(band)}`}>{band}</span>
+                        {row.unit.taluka
+                          ? ` · ${row.unit.district}`
+                          : selectedState === PAN_INDIA
+                            ? ` · ${row.unit.state}`
+                            : ""}
+                      </em>
+                    </span>
+                    <span className="meta">
+                      bio {fmt(row.feasibility.biomassKtpa, 0)} · dem{" "}
+                      {fmt(row.feasibility.demandKtpa, 0)} · comp {row.feasibility.competitorCount}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </section>
 

@@ -14,7 +14,9 @@ PAN-India pellet / briquette plant location screening: biomass supply, industria
 
 ## Scoring (first pass)
 
-Weighted pillars: **biomass surplus (40%)**, **demand / offtake (35%)**, **competition whitespace (25%)**. Demand comes from Master Pipeline entities (power + factories); competition from the pellet/briquette competitor CSV; biomass from the district surplus layer shared with Biomass Intelligence.
+Weighted pillars: **biomass surplus (40%)**, **demand / offtake (35%)**, **competition whitespace (25%)**. The UI shows **High / Med / Low** only (High ≥90, Med 65–89, Low &lt;65); numeric scores stay internal for ranking. Demand comes from Master Pipeline entities (power + factories); competition from the pellet/briquette competitor CSV; biomass from the district surplus layer shared with Biomass Intelligence.
+
+Basemap uses CARTO Voyager (same as Biomass Intelligence) via `VITE_CARTO_API_KEY`; without a key the app falls back to Esri World Street Map.
 
 ## Data
 

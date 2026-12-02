@@ -24,9 +24,16 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # Prefer repo/org secret when set; otherwise Vite uses committed .env.production.
+      - name: Build
         env:
           VITE_BASE: /SBF-Location-feasibility/
+          SECRET_CARTO: ${{ secrets.VITE_CARTO_API_KEY }}
+        run: |
+          if [ -n "$SECRET_CARTO" ]; then
+            export VITE_CARTO_API_KEY="$SECRET_CARTO"
+          fi
+          npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
