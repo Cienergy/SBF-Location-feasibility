@@ -1,0 +1,48 @@
+# Location Feasibility Tool
+
+PAN-India pellet / briquette plant location screening: biomass supply, industrial & power demand, competition, and sugar mills on a map.
+
+**Live (GitHub Pages):** https://cienergy.github.io/location-feasibility-tool/
+
+## Flows
+
+1. **Map** — PAN-India Leaflet map with toggles for power plants, factories, competitors, sugar mills, and biomass surplus.
+2. **Analyze** — score a site by coordinates or district/place name within a catchment radius.
+3. **Suggest** — rank best districts in a selected state by the same first-pass heuristic.
+
+## Scoring (first pass)
+
+Weighted pillars: **biomass surplus (40%)**, **demand / offtake (35%)**, **competition whitespace (25%)**. Demand comes from Master Pipeline entities (power + factories); competition from the pellet/briquette competitor CSV; biomass from the district surplus layer shared with Biomass Intelligence.
+
+## Data
+
+See inventory in the Project store doc once published; in-repo raw inputs live under `data/raw/`:
+
+| Layer | Source |
+| --- | --- |
+| Biomass districts / talukas / sugar mills | `Cienergy/biomass-intelligence-platform` processed JSON + Excel |
+| Demand (power + factories) | Project upload `Master Pipeline v3` |
+| Competitors | Project upload `biomass_pellet_briquette_competitors_mh_tn_up_mp.csv` |
+| State biomass workbooks | Project uploads (MH/MP/TN/UP/GJ) — also in `Biomass-availability-tool` |
+| Boiler catalog (state-level) | `Biomass-availability-tool` `data_pipelines/boilers/catalog.py` (unit CSV not committed upstream) |
+
+```bash
+npm install
+npm run data    # builds public/data/*.json
+npm run dev
+npm run build   # data + tsc + vite (local base /)
+```
+
+Pages builds use `VITE_BASE=/location-feasibility-tool/` via `.github/workflows/deploy-pages.yml`.
+
+## Deploy
+
+Public repo + GitHub Pages (Actions). After the first push to `main`:
+
+1. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**
+2. Push (or re-run the workflow) deploys to  
+   https://cienergy.github.io/location-feasibility-tool/
+
+## Stack
+
+Vite + React + TypeScript + Leaflet (same family as biomass-intelligence-platform / cbg-opportunity-tool). Static, no backend secrets required for the first-pass UI.

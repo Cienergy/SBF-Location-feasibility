@@ -1,0 +1,658 @@
+state_code,state,sr,factory,ownership,rated_tcd,short_name,factory_code,district,taluka,address
+HR,Haryana,1,The Saraswati Sugar Mills,Pvt,12000,Yamunanagar,1801,Ambala,Yamunanagar,"P.O. Yamunanagar, Distt. Ambala"
+HR,Haryana,2,Naraingarh Sugar Mills Ltd.,Pvt,2500,Naraingarh,37701,Ambala The Haryana Coop. Sugar Mills Ltd,Naraingarh,"Naraingarh, Distt. Ambala The Haryana Coop. Sugar Mills Ltd.,"
+HR,Haryana,3,,Coop,2000,Rohtak,1101,Rohtak,Rohtak,"P.O. Rohtak, Distt. Rohtak"
+HR,Haryana,4,The Maham Coop. Sugar Mills Ltd,Coop,2500,Maham,33901,Rohtak,Maham,"Maham, Distt. Rohtak."
+HR,Haryana,5,The Panipat Coop. Sugar Mills Ltd.,Coop,1800,Panipat,1201,Panipat,Panipat,"Panipat, Distt. Panipat"
+HR,Haryana,6,The Karnal Coop. Sugar Mills Ltd.,Coop,2500,Karnal,1301,Karnal,Karnal,"Karnal, Distt. Karnal"
+HR,Haryana,7,Sonepat Coop. Sugar Mills Ltd.,Coop,2500,Sonepat,1401,Sonepat,Sonepat,"Sonepat, Distt. Sonepat"
+HR,Haryana,8,Shahbad Coop. Sugar Mills Ltd.,Coop,3500,Shahbad,1501,Kurukshetra,Shahbad,"Thaneswar, Distt. Kurukshetra"
+HR,Haryana,9,The Jind Coop. Sugar Mills Ltd.,Coop,1750,Jind,1701,Jind,Jind,Teh. & Distt. Jind
+HR,Haryana,10,The Palwal Coop. Sugar Mills Ltd.,Coop,1500,Palwal,1601,Faridabad,Palwal,"Teh. Palwal, Distt. Faridabad"
+HR,Haryana,11,The Kaithal Coop. Sugar Mills Ltd.,Coop,2500,Kaithal,33801,Kaithal,Kaithal,"Kaithal, Distt. Kaithal"
+HR,Haryana,12,The Bhuna Coop. Sugar Mills Ltd.,Coop,2500,Bhuna,34101,Hissar,Fatehbad,"Bhuna, Teh. Fatehbad, Distt. Hissar"
+HR,Haryana,13,M/S Piccadily Agro Industries Ltd.,Pvt,2500,Badson,42202,Karnal Chaudhery Devi Lal Coop. Sugar Mil,Badson,"Sector-17-A, SCO.40-41 Chandigarh, Location at Indri, Distt. Karnal Chaudhery Devi Lal Coop. Sugar Mills"
+HR,Haryana,14,,Coop,1750,"Ltd.,                                                     Sirsa",52101,Sirsa,"Ltd.,                                                     Sirsa","Vill.Penniwala Mota, Distt, Sirsa"
+HR,Haryana,15,The Haryana State Fed. of,Coop,2500,Gohana,42701,Sonepet,Gohana,"Cooperative Sugar Mills Ltd. Gohana, Distt. Sonepet."
+HR,Haryana,16,M/s. Hafed Sugar Mills,Coop,2500,Phaphrana,62301,Karnal,Phaphrana,Asandh Distt- Karnal
+PB,Punjab,1,The Morinda Coop. Sugar,Coop,2250,Morinda,401,Ropar,Morinda,"Mills Ltd., Morinda, Distt. Ropar"
+PB,Punjab,2,Wahid Sandhar Sugars Ltd.,Pvt,2500,Phagwara,1001,Kapurthala,Phagwara,"Phagwara, Distt. Kapurthala"
+PB,Punjab,3,Bhagwanpura Sugar Mills Ltd.,Pvt,2500,Dhuri,901,Sangrur,Dhuri,"Dhuri, Distt. Sangrur"
+PB,Punjab,4,The Bhogpur Coop. Sugar Mills Ltd.,Coop,1016,Bhogpur,501,Jallandhar,Bhogpur,"Bhogpur, Distt. Jallandhar"
+PB,Punjab,5,Nakodar Coop. Sugar Mills Ltd.,Coop,1250,Nakodar,31901,Jallandar,Nakodar,"Nakodar, Distt. Jallandar"
+PB,Punjab,6,The Doaba Coop. Sugar,Coop,2500,Nawanshahr,601,,Nawanshahr,"Mills Ltd., Nawanshahr,"
+PB,Punjab,7,The Batala Coop. Sugar Mills Ltd.,Coop,1500,Batala,201,Gurdaspur,Batala,Batala Distt. Gurdaspur
+PB,Punjab,8,Gurdaspur Coop. Sugar Mills Ltd.,Coop,1250,Gurdaspur,101,Gurdaspur,Gurdaspur,"(Panjar), Distt. Gurdaspur"
+PB,Punjab,9,Zira Coop. Sugar Mills Ltd.,Coop,2500,Zira,102,Ferozepur,Zira,"Zira, Distt. Ferozepur"
+PB,Punjab,10,Fazilka Coop. Sugar Mills Ltd.,Coop,1250,Fazilka,301,Ferozepur,Fazilka,"Fazilka, Distt. Ferozepur"
+PB,Punjab,11,Budhewal Coop. Sugar Mills Ltd.,Coop,1250,Doraha,801,Ludhiana,Samrala,"Doraha, Teh. Samrala, Distt. Ludhiana"
+PB,Punjab,12,The Jagraon Coop. Sugar Mills ltd.,Coop,2500,Jagraon,33201,Ludhiana,Jagraon,"Hathoor, Kamalpur Distt. Ludhiana"
+PB,Punjab,13,Taran Taran Coop. Sugar Mills Ltd.,Coop,1250,Seron,31601,Amritsar,Taran Taran,"Seron, Teh. Taran Taran, Distt. Amritsar"
+PB,Punjab,14,The Ajnala Coop. Sugar Mills ltd.,Coop,2500,Ajnala,33501,Amritsar,Ajnala,"Bhalapind, Teh. Ajnala Distt. Amritsar"
+PB,Punjab,15,Rana Sugars Ltd.,Pvt,5000,Baba Bakala,36001,Amritsar,Baba,"Butter-Saviyan, Teh. Baba- Bakala, Distt. Amritsar"
+PB,Punjab,16,The Budhlada Coop. Sugar Mills Ltd.,Coop,2500,Budhlada,33301,Bhatinada,Mansa,"Budhlada, Teh. Mansa, Distt. Bhatinada"
+PB,Punjab,17,The Faridkot Coop. Sugar Mills Ltd.,Coop,2500,Faridkot,33701,Faridkot,Faridkot,"Rori, Chatsinghwala, Distt. Faridkot"
+PB,Punjab,18,Oswal Sugars Ltd.,Pvt,2500,Mukerian,34201,Hoshiarpur,Mukerian,"Mukerian, Distt. Hoshiarpur"
+PB,Punjab,19,Patiala Coop. Sugar Mills Ltd.,Coop,1250,Patiala,701,Patiala,Patiala,village Rakhra Distt. Patiala.
+PB,Punjab,20,Piccadily Sugars & Allied Industries Ltd.,Pvt,2500,Patran,42201,Patiala,Samana,"Patran, Teh. Samana, Distt. Patiala"
+PB,Punjab,21,Nahar Sugar & Allied Industries Ltd.,Pvt,2500,Amloh,42301,Patiala,Nabha,"Amloh, Teh. Nabha, Distt. Patiala"
+PB,Punjab,22,The Punjab State,Coop,2500,Dasuya,42001,Muktsar,Dasuya,"Federation of Coop. Sugar Mills Ltd., At & Teh. Dasuya, Markfed Sugar & Allied       Coop. 23                                                                 Malout      51601 Industries, Malout, Distt. Muktsar."
+PB,Punjab,24,M/s. Chadha Sugar & Industries Ltd.,Pvt,2500,Kiri,64801,Gurdaspur,Kiri,"Kiri Afghana, The. Batala, Distt-Gurdaspur"
+UP,Uttar Pradesh,1,The Modi Industries Ltd.,Pvt,2500,Modinagar,3601,Ghaziabad,Modinagar,"Modinagar, Distt. Ghaziabad"
+UP,Uttar Pradesh,2,The Simbhaoli Sugar Mills,Pvt,5000,Simbhaouli,3701,Ghaziabad,Simbhaouli,"Pvt. Ltd., Simbhaoli, Distt. Ghaziabad"
+UP,Uttar Pradesh,3,"The U.P. State Sugar Corpn. Ltd., Unit: Mohiuddinpur,",P.S,2500,Mohiuddinpur,2201,Meerut,Mohiuddinpur,Distt. Meerut
+UP,Uttar Pradesh,4,Daurala Sugar Works,Pvt,4500,Daurala,2901,Meerut,Daurala,"Daurala, Distt. Meerut"
+UP,Uttar Pradesh,6,The U.P. State Sugar Corpn.ltd,P.S,1500,SikhotiTanda,2202,Meerut,SikhotiTanda,"Unit: Sakhoti-Tanda, Distt. Meerut"
+UP,Uttar Pradesh,7,The Bagpat Coop. Sugar,Coop,2500,Bagpat,2301,Meerut,Bagpat,"Mills Ltd., Bagpat, Distt. Meerut"
+UP,Uttar Pradesh,8,The Ramala Sahakari Chini,Coop,2500,Ramala,2401,Meerut,Ramala,"Mills Ltd., Ramala, Distt. Meerut"
+UP,Uttar Pradesh,9,SBEC Sugar Ltd.,Pvt,2500,Malakpur,3602,Baghpat,Baraut,Malakpur Teh.Baraut Distt. Baghpat.
+UP,Uttar Pradesh,10,The Triveni Engineering,Pvt,11000,Khatauli,3301,Muzaffarnagar,Khatauli,"Works Ltd., Sugar Unit, The Upper India Sugar Mills, Khatauli, Distt. Muzaffarnagar"
+UP,Uttar Pradesh,11,Mansurpur Sugar Mills Ltd.,Pvt,2500,Mansurpur,3401,Muzaffarnagar,Mansurpur,"Mansurpur, Distt. Muzaffarnagar"
+UP,Uttar Pradesh,12,"U.P. State Sugar Corpn. Ltd., P.O. Rohana Kalan",P.S,1676,Rohan Kalan,2206,Muzaffarnagar,Rohan Kalan,Distt. Muzaffarnagar
+UP,Uttar Pradesh,13,The Upper Doab Sugar Mills Ltd.,Pvt,5000,Shamli,3501,Muzaffarnagar,Shamli,Distt. Muzaffarnagar
+UP,Uttar Pradesh,14,The Ganga Kisan Sahakari,Coop,2500,Morna,2801,Muzaffarnagar,Jansath,"Chini Mills Ltd., Teh. Jansath, Distt. Muzaffarnagar"
+UP,Uttar Pradesh,15,Sir Shadi Lal Enterprises Ltd.,Pvt,5000,Unn,48701,Muzaffarnagar,Kairana,"Un, Teh. Kairana, Distt. Muzaffarnagar"
+UP,Uttar Pradesh,16,Siel Ltd.,Pvt,5000,Titawi,35201,Muzaffarnagar,Titawi,"Titawi, Distt. Muzaffarnagar"
+UP,Uttar Pradesh,17,Tikaula Sugar Mills Ltd.,Pvt,2500,Tikoula,48601,Muzaffarnagar,Jansath,"Tikaula Teh. Jansath, Distt. Muzaffarnagar"
+UP,Uttar Pradesh,18,"U.P. State Sugar Corpn. Ltd., Panninagar,",P.S,2500,Bulandshahr,2204,Bulandshahr,Bulandshahr,Distt. Bulandshahr
+UP,Uttar Pradesh,19,Kisan Sahakari Chini Mills Ltd.,Coop,2500,Anoopshahr,2501,Bulandshahr,Anoopshahr,Distt. Bulandshahr
+UP,Uttar Pradesh,20,Willard India Ltd.,Pvt,2500,Agauta,36301,Bulandshahr,Agauta,"Sugar Division (Agauta Sugar & Chemicals), Agauta, Distt. Bulandshahr"
+UP,Uttar Pradesh,21,"Triveni Engg.&Industries Ltd., Deoband,",Pvt,10000,Deoband,3001,Saharanpur,Deoband,Distt. Saharanpur
+UP,Uttar Pradesh,22,"U.P. State Sugar Corpn. Ltd., Unit. Saharanpur,",P.S,2500,Saharanpur,2205,Saharanpur,Saharanpur,Distt. Saharanpur
+UP,Uttar Pradesh,23,Kisan Coop. Sugar Factory Ltd.,Coop,2500,Sarsawa,2601,Saharanpur,Sarsawa,Distt. Saharanpur
+UP,Uttar Pradesh,24,Shakumbari Sugar & Allied,Pvt,2500,Todarpur,47701,Saharanpur,Todarpur,"Industries Ltd., At Todarpur (Raghar), Distt. Saharanpur"
+UP,Uttar Pradesh,25,The Kisan Sahakari Chini,Coop,2500,Nanouta,2701,Saharanpur,Nanouta,"Mills Ltd. Nanauta, Distt. Saharanpur"
+UP,Uttar Pradesh,26,The U.P. State Sugar,P.S,2500,Bijnor,2208,Bijnor,Bijnor,"Corpn. Ltd., Unit. Bijnor, Distt. Bijnor"
+UP,Uttar Pradesh,27,Upper Ganges Sugar &,Pvt,3657,Seohara,5901,Bijnor,Seohara,"Industries Ltd., Seohara, Distt. Bijnor"
+UP,Uttar Pradesh,28,The Dhampur Sugar Mills Ltd.,Pvt,9000,Dhampur,5801,Bijnor,Dhampur,Distt. Bijnor
+UP,Uttar Pradesh,29,U.P. State Sugar Corpn. Ltd.,P.S,2000,Chandpur,3901,Bijnor,Chandpur,Distt.Bijnor
+UP,Uttar Pradesh,30,"Kisan Sahakari Chini Mills Ltd., Sneh Road,",Coop,2500,Najibabad,32901,Bijnor,Najibabad,"Najibabad, Distt. Bijnor"
+UP,Uttar Pradesh,31,Dwarikesh Sugar Ind. Ltd.,Pvt,5000,Bundki,47801,Bijnor,Bundki,"Bundki, Distt. Bijnor"
+UP,Uttar Pradesh,32,The Ajudia Sugar Mills,Pvt,2500,Raja-ka-sahaspur,6001,Moradabad,Raja-ka-sahaspur,"Raja-Ka-Sahaspur, Distt. Moradabad"
+UP,Uttar Pradesh,33,U.P. State Sugar Corpn.Ltd.,P.S,3000,Amroha,2209,Moradabad,Amroha,", Unit Amroha, Distt. Moradabad"
+UP,Uttar Pradesh,34,The Kisan Sahakari Chini,Coop,2500,Gajraula,4201,Moradabad,Gajraula,"Mills Ltd., Gajraula, Distt. Moradabad"
+UP,Uttar Pradesh,35,Wave Industries. Ltd.,Pvt,2500,Dhanaura,34501,Muradabad,Dhanaura,"Dhanaura, Distt. Muradabad"
+UP,Uttar Pradesh,36,Venus Sugar Ltd.,Pvt,2500,Venus,36101,Moradabad,Sambnal,"Mazhawali (Bhartra), Teh. Sambnal, Distt. Moradabad"
+UP,Uttar Pradesh,37,Dhampur Sugar Mills Ltd.,Pvt,5000,Asmoli,5803,Moradabad,Sambhal,"Asmoli, Teh. Sambhal, Distt. Moradabad"
+UP,Uttar Pradesh,38,Rudra Bilas kisan Sahakari,Coop,2000,Bilaspur,4301,,Bilaspur,"Chini Mills Ltd., Bilaspur"
+UP,Uttar Pradesh,39,The Kesar Enterprises Ltd.,Pvt,5000,Baheri,6601,Bareilly,Baheri,"Baheri, Distt. Bareilly"
+UP,Uttar Pradesh,40,"Kisan Sahakari Chini Mills Ltd., Semi-Khera, Teh. &",Coop,2500,Semikhera,5701,Bareilly,Semikhera,Distt. Bareilly
+UP,Uttar Pradesh,41,J.K. Industries Ltd.,Pvt,2500,J.K. Sugar,47501,Bareilly,J.K. Sugar,"Mirganj, Distt. Bareilly"
+UP,Uttar Pradesh,42,Oswal Overseas Ltd.,Pvt,2500,Oswal Overses,47601,Bareilly,Oswal Overses,"Nawabganj,Distt. Bareilly"
+UP,Uttar Pradesh,43,Rosa Sugar Works Ltd.,Pvt,2500,Rosa,6201,Shahajahanpur,Rosa,"(Prop. Oudh Sugar Mills Ltd.) Rosa, Distt. Shahajahanpur"
+UP,Uttar Pradesh,44,Kisan Sahakari Chini Mills,Coop,2500,Tilhar,5401,Shahajahanpur,Tilhar,"Tilhar, Distt. Shahajahanpur"
+UP,Uttar Pradesh,45,The kisan Sahakari Chini,Coop,1250,Powayan,31701,Pilibhit,Powayan,"Mills Ltd., Powayan, Distt.Pilibhit"
+UP,Uttar Pradesh,46,L.H. Sugar Factories Ltd.,Pvt,5000,Pilibhit,6102,Pilibhit,Pilibhit,"Pilibhit, distt. Pilibhit"
+UP,Uttar Pradesh,47,The Kisan Coop. Sugar,Coop,2000,Majhola,5001,Pilibhit,Majhola,"Factory Ltd., Majhola, Distt. Pilibhit"
+UP,Uttar Pradesh,48,Bisalpur Kisan Sahakari,Coop,2500,Bisalpur,4901,Pilibhit,Bisalpur,"Chini Mills Ltd., Bisalpur Distt. Pilibhit"
+UP,Uttar Pradesh,49,Kisan Sahakari Chini Mills Ltd.,Coop,2500,Puranpur,5101,Pilibhit,Puranpur,Distt. Pilibhit
+UP,Uttar Pradesh,50,Shervani Sugar Syndicate Ltd,Pvt,2500,Neoli,6701,Etah,Neoli,"Manpurnagaria, Neoli, Distt. Etah"
+UP,Uttar Pradesh,51,The Oudh Sugar Mills Ltd.,Pvt,5000,Hargaon,6801,Sitapur,Hargaon,"Hargaon, Distt. Sitapur"
+UP,Uttar Pradesh,52,The Seksaria Biswan Sugar Factory Ltd,Pvt,5000,Biswan,8601,Sitapur,Biswan,"Biswan, Distt. Sitapur"
+UP,Uttar Pradesh,53,Kisan Sahakari Chini Mills Ltd.,Coop,2500,Mahmudabad,7601,Sitapur,Mahmudabad,"Mahmoodabad,Distt. Sitapur"
+UP,Uttar Pradesh,54,Dalmia Cement (Bharat) Ltd.,Pvt,5000,Ramgarh,41901,Sitapur,Misrikh,"(Unit Ramgarh Chini (Mills), Ramgarh, Teh. Misrikh, Distt. Sitapur"
+UP,Uttar Pradesh,55,Bajaj Hindustan Ltd.,Pvt,10000,Gola,6301,Kheri,Gola,"Golagokarannath, Distt. Kheri"
+UP,Uttar Pradesh,56,The Gobind Sugar Mills Ltd.,Pvt,5000,Aira,6401,Kheri,Aira,"P.O. Aira Estate, Distt. Kheri"
+UP,Uttar Pradesh,57,The Sarjoo Sahakari Chini Mills Ltd.,Coop,2500,Belrayan,5501,,Belrayan,"Belrayan, Ditt. Kheri"
+UP,Uttar Pradesh,58,Bajaj Hindustan Ltd.,Pvt,5000,Palia Kalan,6501,Kheri,Palia Kalan,"Paliakalan, Distt. Kheri"
+UP,Uttar Pradesh,59,Kisan Sahakari Chini Mills Ltd.,Coop,2500,Sampurnanagar,5601,Lakhimpur Kheri,Nigashan,"Sampurnanagar, Teh. Nigashan, Distt. Lakhimpur Kheri"
+UP,Uttar Pradesh,60,DCM Shriram Consolidated ltd,Pvt,2500,J.B. Ganj,48301,Lakhimpur Kheri,J.B. Ganj,"Ajabapur, Block Pasgaon Distt. Lakhimpur Kheri"
+UP,Uttar Pradesh,61,M/s. DCM-Shriram Consolidated Ltd.,Pvt,2500,Rupapur,48501,Hardoi,Rupapur,"(DSCL-Sugar -Rupapur), Distt. Hardoi"
+UP,Uttar Pradesh,62,The United Provinces Sugar Co. Ltd.,Pvt,2500,Seorahi,8101,Padrauna,Seorahi,"Seorahi, Distt.Padrauna"
+UP,Uttar Pradesh,63,U.P. State Sugar Corpn. Ltd.,P.S,914,Baitalpur,8201,Deoria,Baitalpur,Distt. Deoria
+UP,Uttar Pradesh,64,Cawnpore Sugar Works Ltd.,Pvt,738,Gouribazar,8003,Deoria,Gouribazar,"P.O. Gauribazar, Distt. Deoria"
+UP,Uttar Pradesh,65,U.P. State Sugar Corpn. Ltd.,P.S,965,Deoria,8301,Deoria,Deoria,Distt. Deoria
+UP,Uttar Pradesh,66,"The Kanoria Sugar & General Mfg. Co. Ltd.,",Pvt,5000,Captainganj,7901,Padrauna,Captainganj,"Captainganj, Distt. Padrauna"
+UP,Uttar Pradesh,67,The U.P. State Sugar Corpn.Ltd.,P.S,1250,Khadda,2220,Padrauna,Khadda,"P.O. Rajabazar, Unit Khadda, Distt. Padrauna"
+UP,Uttar Pradesh,68,"U.P. State Sugar Corpn. Ltd., Unit. Lakshmiganj,",P.S,900,Lakshmiganj,2221,Padrauna,Lakshmiganj,Distt. Padrauna
+UP,Uttar Pradesh,69,Triveni Engg.& I. Ltd.,Pvt,2500,Ramkola,3002,Padrauna,Ramkola,"Unit. Ramkola, Dist. Padrauna."
+UP,Uttar Pradesh,70,"The U.P. State Sugar Corpn. Ltd., Unit. Ramkola,",P.S,791,Ramkola(Corpn),2222,Padrauna,Ramkola(Corpn),Distt. Padrauna.
+UP,Uttar Pradesh,71,Cawnpore Sugar Works Ltd.,Pvt,2500,Padrauna,8001,Padrauna,Padrauna,"Padrauna, Distt. Padrauna"
+UP,Uttar Pradesh,72,Cawnpore Sugar Works Ltd.,Pvt,1000,Kathkuiyan,8002,Deoria,Kathkuiyan,"Kathkuiyan, Distt. Deoria"
+UP,Uttar Pradesh,73,M/s Bajaj Hindustan Ltd Ltd.,Pvt,2500,Pratappur,8401,Deoria,Pratappur,Dist. Deoria
+UP,Uttar Pradesh,74,"The U.P. State Sugar Corpn. Ltd., Unit. Bhatni,",P.S,1016,Bhatni,2223,Deoria,Bhatni,Distt. Deoria
+UP,Uttar Pradesh,75,"Saraya Sugar Mills Pvt. Ltd., Sardarnagar,",Pvt,3200,Sardarnagar,7801,Gorakhpur,Sardarnagar,Distt. Gorakhpur
+UP,Uttar Pradesh,76,U.P. State Sugar Corpn. Ltd.,P.S,813,Pipraich,2217,Gorakhpur,Pipraich,Distt. Gorakhpur
+UP,Uttar Pradesh,77,"U.P. State Sugar Corpn. Ltd., Siswabazar,",P.S,2500,Siswa Bazar,2219,Maharajganj,Siswa Bazar,Distt. Maharajganj
+UP,Uttar Pradesh,78,Swadeshi Mining &,Pvt,1219,Anandnagar,7701,Maharajganj,Anandnagar,"Manufacturing Co. Ltd., Anandnagar, Distt. Maharajganj"
+UP,Uttar Pradesh,79,"J.H.V. Sugar Corporation Ltd., Gadaura Teh. Nichlaul",Pvt,2500,Gadaura,37301,Maharajganj,Gadaura,Distt. Maharajganj.
+UP,Uttar Pradesh,80,The Basti Sugar Mills Co. Ltd.,Pvt,5000,Basti,8502,Basti,Basti,Distt. Basti
+UP,Uttar Pradesh,81,Govindnagar Sugar Ltd.,Pvt,2500,Walterganj,8501,Basti,Walterganj,"P.O. Walterganj, Distt. Basti"
+UP,Uttar Pradesh,82,Khalilabad Sugar Mills,Pvt,700,Khalilabad,7702,Basti,Khalilabad,"Pvt. Ltd., Khalilabad, Distt. Basti"
+UP,Uttar Pradesh,83,The Balrampur Chini Mills Ltd.,Pvt,8000,Babhanan,9201,Gonda,Babhanan,Distt. Gonda
+UP,Uttar Pradesh,84,Balrampur Chini Mills Ltd.,Pvt,11000,Balrampur,8901,Gonda,Balrampur,"Balrampur, Distt. Gonda"
+UP,Uttar Pradesh,85,Tulsipur Sugar Co. Ltd.,Pvt,6000,Tulsipur,9001,Gonda,Tulsipur,"Tulsipur, Distt. Gonda"
+UP,Uttar Pradesh,86,Indo Gulf Industries Ltd.,Pvt,2500,Maizapur,48001,Gonda,Maizapur,"Maizapur, Distt. Gonda"
+UP,Uttar Pradesh,87,"The U.P. State Sugar Corpn. Ltd., Unit. Jarwal Road,",P.S,2500,Jarwal,2216,Bahraich,Jarwal,Distt. Bahraich
+UP,Uttar Pradesh,88,Sravasthi Kisan Sahakari,Coop,2500,Nanpara,7001,Bahraich,Nanpara,"Chini Mills Ltd., Nanpara, Distt. Bahraich"
+UP,Uttar Pradesh,89,"Chilwaria Sugar & Chemicals Ltd., Chilwaria,",Pvt,2500,Chilwaria,3702,Baharaich,Chilwaria,Distt. Baharaich
+UP,Uttar Pradesh,90,The U.P. State Sugar,P.S,813,Barabanki,2214,Barabanki,Barabanki,"Corpn. Ltd., Unit. Barabanki Distt. Barabanki"
+UP,Uttar Pradesh,91,Dhampur Sugar Mills Ltd.,Pvt,5000,Rauzagaon,5802,Barabanki,Ram Snehi Ghat,"Rouzagaon, Teh. Ram Snehi Ghat, Distt. Barabanki"
+UP,Uttar Pradesh,92,"U.P. State Sugar Corpn. Ltd., Unit. Shahganj,",P.S,1016,Ratna,8701,Jaunpur,Ratna,Distt. Jaunpur
+UP,Uttar Pradesh,93,Kamalapat Motilal Sugar,Pvt,5000,K.M. Sugar,8801,Faizabad,K.M. Sugar,"Mills Pvt. Ltd., P.O. Motinagar, Distt. Faizabad"
+UP,Uttar Pradesh,94,Kashi Sahakari Chini Mills Ltd.,Coop,1250,Aurai(Kashi),7101,Varanasi,Aurai(Kashi),Distt. Varanasi
+UP,Uttar Pradesh,95,The Kisan Sahakari Chini,Coop,1250,Rasra,7201,Ballia,Rasra,"Mills Ltd., Rasra, Distt. Ballia"
+UP,Uttar Pradesh,96,The Kisan Sahakari Chini,Coop,1250,Kaimganj,5201,Farukhabad,Kaimganj,"Mills Ltd., Kaimganj, Distt. Farukhabad"
+UP,Uttar Pradesh,97,The Kisan Sahakari Chini,Coop,1250,Sathiaon,7301,Azamgarh,Sathiaon,"Mills Ltd., Sathiaon, Distt. Azamgarh"
+UP,Uttar Pradesh,98,The Kisan Sahakari Chini,Coop,2500,Ghosi,7401,Mau,Ghosi,"Mills Ltd., Ghosi, Distt. Mau"
+UP,Uttar Pradesh,99,The Kisan Sahakari Chini,Coop,1250,Haduaaganj,4801,Aligarh,Haduaaganj,"Mills Ltd., P.O. Satha, Hardeoganj, Distt. Aligarh"
+UP,Uttar Pradesh,100,The Kisan Sahakari Chini,Coop,1250,Badaun,5301,Badaun,Badaun,"Mills Ltd., Badaun, Distt. Badaun"
+UP,Uttar Pradesh,101,Chhata Sugar Co. Ltd.,P.S,2500,Chatta,3801,Mathura,Chatta,"P.O. Chhata, Distt. Mathura"
+UP,Uttar Pradesh,102,"Nandganj Sihori Sugar Co. Ltd., Daryapur,",P.S,1250,Daryapur,6902,Rai Bareilly,Daryapur,Distt. Rai Bareilly
+UP,Uttar Pradesh,103,The Kisan Sahakari Chini       +B562,Coop,1250,Sultanpur,7501,,Sultanpur,"Mills Ltd., Sultanpur, Avadh"
+UP,Uttar Pradesh,104,Ghatampur Sugar Co. Ltd.,P.S,1250,Ghatampur,31801,Kanpur,Ghatampur,"Teh. Ghatampur, Distt. Kanpur"
+UP,Uttar Pradesh,105,"Daya Sugar,Naya Baas",Pvt,2500,Nayabaas,50601,Saharanpur,Gagalheri,"Teh.-Gagalheri,Distt.-Saharanpur"
+UP,Uttar Pradesh,106,Dewan Sugars Ltd.,Pvt,2500,Agwanpur,48401,Mooradabad,Agwanpur,"Agwanpur,Distt.-Mooradabad"
+UP,Uttar Pradesh,107,Kamlapur Sugar & I. Ltd.,Pvt,2500,Kamlapur,50401,Sitapur,Kamlapur,"Kamalapur,Distt.-Sitapur"
+UP,Uttar Pradesh,108,Balrampur Chini Mills,Pvt,3500,HAIDERGARH,54501,Barabanki,HAIDERGARH,"Haidergarh, Distt. Barabanki."
+UP,Uttar Pradesh,109,Bajaj Hindustan Ltd.,Pvt,7000,KINAUNI,55601,Merut,KINAUNI,"Kinnouni, Tehsil & Distt. Merut."
+UP,Uttar Pradesh,110,M/s Anand Agrochem India Ltd.,Pvt,2500,Anandgopi,55801,Aligarh,Kol Sikandara Rao,"At. Gopi-Ladhua, Tehsil-Kol Sikandara Rao, Distt. Aligarh."
+UP,Uttar Pradesh,111,M/s Bajaj Hindustan Ltd.,Pvt,7000,Thanabhawan,56101,Muzaffarnagar,Thanabhawan,"Unit Thana Bhavan, Distt. Muzaffarnagar,"
+UP,Uttar Pradesh,112,M/s Bajaj Hindustan Ltd.,Pvt,7000,BHAISANA,56201,Muzzaffarnagar,BHAISANA,"Unit Bhaisana, Distt. Muzzaffarnagar"
+UP,Uttar Pradesh,113,M/s Bajaj Hindustan Ltd.,Pvt,7000,Bilai,56301,Bijnor. Balrampur Chini Mills Ltd,Haldaur,"Unit Bilai, Tehsil Haldaur Distt. Bijnor. Balrampur Chini Mills Ltd"
+UP,Uttar Pradesh,,114,Pvt,7500,Akbarpur,54501,Ambedkarnagar,Akbarpur,"At Mijhaura, Kathari Ahiranlt. Tehsil Akbarpur, Distt. Ambedkarnagar."
+UP,Uttar Pradesh,115,Dwarikesh Sugar Industries Ltd.,Pvt,7500,Dwarikesh,47801,Bijnor,Dwarikesh,"At Dwarikeshpuram, Vill. Bahadurpur, Distt. Bijnor"
+UP,Uttar Pradesh,116,M/s Mawana Sugars Ltd.,Pvt,2500,Nangalamal,56801,Meerut,Nangalamal,"(Unit: Nanglamal Sugar Complex) Nanglamal, Tehsil & Distt. Meerut"
+UP,Uttar Pradesh,117,M/s Parle Biscuits Pvt. Ltd.,Pvt,2500,Parsendi,57101,Baharaich,Kairarganj,"Parsendi, Tehsil Kairarganj Distt. Baharaich (U.P)"
+UP,Uttar Pradesh,118,M/s Triveni Engg. & Industries Ltd.,Pvt,4500,Sabitgarh,57201,Bulandshahr,Khurja,"Sabitgarh, P.O. Karora, Tehsil- Khurja, Distt. Bulandshahr (U.P)"
+UP,Uttar Pradesh,119,M/s Uttam Sugar Mills Ltd.,Pvt,7000,Pudrikhurd,57401,Bijnor,Najibabad,"Village Pudrikhurd Tehsil Najibabad, Distt. Bijnor (U.P)"
+UP,Uttar Pradesh,120,M/s Balrampur Chini Mills Ltd;,Pvt,7000,Balrampur,8901,Gonda,Mankapur,"At. Vill Datauli, Tehsil Mankapur Distt. Gonda (U.P) 271306"
+UP,Uttar Pradesh,121,M/s Bajaj Hindustan Ltd;,Pvt,5000,Gangauli,57601,Saharanpur,Deoband,"At Gangnauli, Tehsil Deoband. Distt. Saharanpur. (U.P) 247001"
+UP,Uttar Pradesh,122,M/s Bajaj Hindustan Ltd.At Barkhera,Pvt,5000,Barkhera,57801,Pilibhit,Barkhera,Distt. Pilibhit (U.P) 262201
+UP,Uttar Pradesh,123,M/s. Bajaj Hindustan Ltd.,Pvt,7000,Khambarkhera,57701,Lakhimpurkheri,Khambarkhera,"At Khambarkhera, Tehsil& Distt.Lakhimpurkheri"
+UP,Uttar Pradesh,124,U.P. State Sugar Corpn.,P.S,1219,,,,,"Maliana,"
+UP,Uttar Pradesh,125,U.P. State Sugar Corpn.,P.S,1150,Rampur,2210,,Rampur,Rampur
+UP,Uttar Pradesh,126,U.P. State Sugar Corpn.,P.S,1016,Bareily.,2211,,Bareily,Unit Bareily.
+UP,Uttar Pradesh,127,U.P. State Sugar Corpn.,P.S,1250,Maholi,2212,,Maholi,Unit Maholi Sitapur
+UP,Uttar Pradesh,128,U.P. State Sugar Corpn.,P.S,1800,Hardoi,2213,,Hardoi,Hardoi
+UP,Uttar Pradesh,129,U.P. State Sugar Corpn.,P.S,727,Chhitouni.,2224,,Chhitouni,Chhitouni.
+UP,Uttar Pradesh,130,U.P. State Sugar Corpn.,Coop,2500,Daryapur,6902,,Daryapur,Daryapur
+UP,Uttar Pradesh,131,M/s Dhuriapur K.S.C.M. Ltd.,P.S,922,Ghughli,2218,,Ghughli,Ghughli
+UP,Uttar Pradesh,132,U.P. State Sugar Corpn.,P.S,800,Munderwa,2225,,Munderwa,Munderwa
+UP,Uttar Pradesh,133,M/s U.P. State Sugar Corpn. Ltd.,P.S,2250,Unit Nawabganj,9101,,Unit Nawabganj,Unit Nawabganj
+UP,Uttar Pradesh,134,M/s. U.P. State Sugar Corpn. Ltd.,P.S,984,Unit Barabanki.,2214,,Unit Barabanki,Unit Barabanki.
+UP,Uttar Pradesh,135,M/s. U.P. State Sugar Corpn. Ltd.,P.S,1650,Unit Nandganj,6901,,Unit Nandganj,Unit Nandganj
+UP,Uttar Pradesh,136,M/s Triveni Engg. & Industries Ltd.,Pvt,5000,Chandanpur,58001,J.P. Nagar,Hasanpur,"Unit at Chandanpur, P.O. Chapna, Teh. - Hasanpur Distt. J.P. Nagar"
+UP,Uttar Pradesh,137,M/s DSCL Sugar Ltd.,Pvt,7500,Hariawan,58101,Hardoi,Hariawan,"Hariwan, Distt: Hardoi"
+UP,Uttar Pradesh,138,M/s DSCL Sugar Ltd.,Pvt,7500,Loni,58201,Hardoi,Loni,"Loni, Distt: Hardoi (U.P.)"
+UP,Uttar Pradesh,139,M/s Triveni Engg.& Industries Ltd.,Pvt,5000,Raninagal,58301,,Thakurdwara,"Raninangal, Tehsil Thakurdwara Distic Moradabad"
+UP,Uttar Pradesh,140,M/s Simbholi Sugars Ltd;,Pvt,4000,Brijnathpur,58601,Ghaziabad,Hapur,"Unit at Brijnathpur, Tehsil. Hapur, Distt: Ghaziabad"
+UP,Uttar Pradesh,141,M/s Triveni Engg.& Industries Ltd.,Pvt,7000,Milak Narayanpur,58701,Rampur,Swar,"Unit at Milak Narayanpur, P.O. Dadiyal, Tehsil : Swar Distt: Rampur"
+UP,Uttar Pradesh,142,M/s Dhampur Sugar Mills Ltd.,Pvt,7000,Rajpura,59101,Badaun,Gumaur,"Rajpura, Tehsil : Gumaur Distt: Badaun"
+UP,Uttar Pradesh,143,M/s Balrampur Chinni Mills Ltd.,Pvt,7000,Kumbi,59301,Lakhimpur Kheri,Golagokaramnath,"Kumbhi, Tehsil Golagokaramnath, Distt: Lakhimpur Kheri"
+UP,Uttar Pradesh,144,M/s Dalmia Chinni Mills Ltd,Pvt,7500,Jawaharpur,59401,Sitapur U.P,Sitapur Sadar,"Jawaharpur, Tehsil- Sitapur Sadar Distt. Sitapur U.P."
+UP,Uttar Pradesh,145,M/s Rana Sugars Ltd.,Pvt,6500,Belwara,59501,Moradabad,Belwara,Belwara Tehsil & Distt: Moradabad
+UP,Uttar Pradesh,146,M/s Uttam Sugar Mills Ltd;,Pvt,4500,Khaikheri,59601,Muzaffarnagar,Khaikheri,"Khaikheni, Tehsil & Distt: Muzaffarnagar"
+UP,Uttar Pradesh,147,M/s Uttam Sugar Mills Ltd;,Pvt,6000,Shermau,59701,Saharanpur,Nakur,"Shermur, Tehsil Nakur, Distt: Saharanpur"
+UP,Uttar Pradesh,148,M/s Dalmia Chini Mills Ltd.,Pvt,7500,Nigohi,60001,Saharanpur,Nigohi,"Nigohi, Post – Arele, Distt. Saharanpur"
+UP,Uttar Pradesh,149,M/s Dwarikesh Sugar (I) Ltd.,Pvt,7500,Dwarikesh,47801,Barelly,Dwarikesh,"Bhagwanpura Falwa, Tehsil:- Faridpur Distt: Barelly."
+UP,Uttar Pradesh,150,M/s Bajaj Hindustan Ltd.,Pvt,7000,Maqsudpur,60301,Shahajanpur,Powagaon,"Maqsudpur, Tehsil: Powagaon, Distt: Shahajanpur."
+UP,Uttar Pradesh,151,"M/s Bajaj Hindustan Ltd,",Pvt,7000,Rudhauli,60501,,Rudhauli,Rudhaule Distt:- Basti
+UP,Uttar Pradesh,152,"M/s Bajaj Hindustan Ltd, Kundaskhi,",Pvt,7500,Kundarkhi,60601,Gonda,Kundarkhi,Tehsil: & Distt- Gonda.
+UP,Uttar Pradesh,153,M/s Balrampur Chini Mills Ltd.,Pvt,8000,Kumbhi,59301,Lakhimpur Kheri,Gogagokarnahi,"Gulara, Tehsil: Gogagokarnahi Distt:Lakhimpur Kheri"
+UP,Uttar Pradesh,154,"M/s Bajaj Hindustan Ltd, Itai Maida,",Pvt,7000,Itai Maida,60901,Bahrampur,Utraula,"Tehsil- Utraula, Distt-Bahrampur (U.P)"
+UP,Uttar Pradesh,155,The Ondh Sugar Mills Ltd.,Pvt,7500,DHADHA BUJURG,61501,,DHADHA BUJURG,"Unit: New India Sugar Mills, Dhadha Bujurg, Teh:-Hala, Distt:- Kurlunagar"
+UP,Uttar Pradesh,156,The Baghauli Sugar & Distributies Ltd,Pvt,3500,BIKAPUR,62801,,BIKAPUR,"Bikapur. Baghauli P.O., Teh: & Distt:- Hardvi"
+UK,Uttarakhand,1,U.P. State Sugar Corpn. Ltd.,P.S,2500,Doiwala,2207,Dehradun,Doiwala,Distt. Dehradun
+UK,Uttarakhand,2,Rai Bhadur Narain Singh,Pvt,5000,Lhaksar,3201,Haridwar,Lhaksar,"Sugar Mills Pvt. Ltd., Lhaksar, Distt. Haridwar"
+UK,Uttarakhand,3,The Mahalakshmi Sugar,Pvt,3000,Iqbalpur,3101,Haridwar,Iqbalpur,"Mills Co. Ltd., Iqbalpur Distt. Haridwar"
+UK,Uttarakhand,4,DSM Agro Products Ltd.,Pvt,5000,Kashipur,6101,Nainital,Kashipur,"Unit DSM Sugar (Kashipur), Kashipur, Distt. Nainital"
+UK,Uttarakhand,5,The Bazpur Coop. Sugar,Coop,3000,Bazpur,4401,Nainital,Bazpur,"Factory Ltd., Bazpur Distt. Nainital"
+UK,Uttarakhand,6,Kichha Sugar Co. Ltd.,P.S,3000,Kichha,4001,Nainital,Kichha,"Kichha, Distt. Nainital"
+UK,Uttarakhand,7,"Kisan Sahakari Chini Mills Ltd., Rajapur-Pooranpur,",Coop,2000,Nadehi,4501,Nainital,Nadehi,"Nadehi, P.O. Jaspur, Distt. Nainital"
+UK,Uttarakhand,8,"Kisan Sahakari Chini Mills Ltd., Teh.Sitarganj",Coop,2500,Sitarganj,4601,Nainital,Sitarganj,Distt. Nainital
+UK,Uttarakhand,9,The Kisan Sahakari Chini,Coop,2500,Gadarpur,4701,Nainital,Gadarpur,"Mills Ltd., Gadarpur, Distt. Nainital"
+UK,Uttarakhand,10,Uttam Sugar Mills Ltd.,Pvt,2500,Libberheri,49201,Haridwar,Libberheri,"Vill. Libberheri, Distt. Haridwar"
+BR,Bihar,1,Bihar State Sugar Corpn. Ltd.,P.S,1321,Lohat,21403,Madhubani,Lohat,Distt. Madhubani
+BR,Bihar,2,Bihar State Sugar Corpn. Ltd.,P.S,813,Sakri,21404,Madhubani,Sakri,Distt.Madhubani
+BR,Bihar,3,The Bihar State Sugar,P.S,925,Ryam,21402,Darbhanga,Ryam,"Corpn. Ltd., Unit. Ryam, Distt. Darbhanga"
+BR,Bihar,4,New India Sugar Mills Ltd.,Pvt,2500,Hassanpur,21501,Samastipur,Hassanpur,"Hassanpur Road, P.O. Hassanpur Sugar Mills, Distt. Samastipur"
+BR,Bihar,5,"Bihar State Sugar Corpn. Ltd., Samastipur Unit,",P.S,808,Samastipur,21405,Samastipur,Samastipur,Distt. Samastipur
+BR,Bihar,6,Bihar State Sugar Corpn.Ltd,P.S,1219,Motipur,21409,Muzaffarpur,Motipur,Motipur Distt. Muzaffarpur
+BR,Bihar,7,Righa Sugar Co. Ltd.,Pvt,3500,,22501,Sitamarhi,,"Righa, Distt. Sitamarhi"
+BR,Bihar,8,"Bihar State Sugar Corpn. Ltd., Unit. Garaul,",P.S,813,Garaul,21401,Vaishali,Garaul,Distt. Vaishali
+BR,Bihar,9,Motihari Chini Udyog Ltd.,Pvt,2500,Motihari,22101,East Champaran,Motihari,"Leasee of M/S Eastern Sugars Industries Ltd., Motihari, Distt. East Champaran"
+BR,Bihar,10,M.P.Chini Industries Ltd. Ltd.,Pvt,3500,Majhoulia,21901,West Champaran,Majhoulia,Distt. West Champaran
+BR,Bihar,11,Champaran Sugar Co. Ltd.,Pvt,1600,Chanpatia,22001,West Champaran,Chanpatia,"Chanpatia, Distt. West Champaran"
+BR,Bihar,12,Bihar State Sugar Corpn. Ltd.,P.S,1626,Lauriya,21407,West Champaran,Lauriya,"Lauriya, Distt. West Champaran"
+BR,Bihar,13,Bagaha Chini Mills Ltd.,Pvt,2500,Bagaha,21601,West Champaran,Bagaha,"P.O. Naraipur, Distt. West Champaran"
+BR,Bihar,14,The Oudh Sugar Mills Ltd.,Pvt,5000,Narkatiaganj,21801,West Champaran,Narkatiaganj,"Narkatiaganj, Distt. West Champaran"
+BR,Bihar,15,Harinagar Sugar Mills Ltd.,Pvt,7000,Harinagar,21701,West     Champaran,Harinagar,"Harinagar, Distt. West     Champaran"
+BR,Bihar,16,The Bihar State Sugar Corpn. Ltd.,P.S,914,Sugauli,21408,East Champaran,Sugauli,"Sugauli, Distt. East Champaran"
+BR,Bihar,17,Champaran Sugar Co. Ltd.,Pvt,932,Barachakia,22002,East Champaran,Barachakia,"Barachakia, Distt. East Champaran"
+BR,Bihar,18,The Bihar State Sugar Corpn. Ltd.,P.S,914,New Savan,21412,Siwan,New Savan,"P.O. New Savan, Distt. Siwan"
+BR,Bihar,19,The Bihar State Sugar Corpn. Ltd.,P.S,711,Siwan,21411,Siwan,Siwan,"P.O. Siwan, Distt. Siwan"
+BR,Bihar,20,The Bihar State Sugar Corpn. Ltd.,P.S,1778,Mirganj,21410,Gopalganj,Mirganj,"P.O. Mirganj, Distt. Gopalganj"
+BR,Bihar,21,Bharat Sugar Mills Ltd.,Pvt,1750,Sidhwalia,22401,Gopalganj,Sidhwalia,"Sidhwalia, Distt. Gopalganj"
+BR,Bihar,22,Sasa Musa Sugar Works Pvt. Ltd.,Pvt,1750,Sasa Musa,22201,Gopalganj,Sasa Musa,"Sasa Musa, Distt. Gopalganj"
+BR,Bihar,23,The Vishnu Sugar Mills Ltd.,Pvt,3500,Gopalganj,22301,Gopalganj,Gopalganj,"P.O. Vishnu Sugar Mills, Gopalganj, Dist. Gopalganj"
+BR,Bihar,24,Cawnpore Sugar Works Ltd.,Pvt,945,Marhowrah,8004,Saran,Marhowrah,"Marhowrah, Distt. Saran"
+BR,Bihar,25,Bihar State Sugar Corpn. Ltd.,P.S,864,Gararu,21415,Gaya,Gararu,Distt. Gaya
+BR,Bihar,26,Bihar State Sugar Corpn.,P.S,711,Warisaliganj,21414,Nawadah,Warisaliganj,"Unit. Warisaliganj, Distt. Nawadah"
+BR,Bihar,27,The Bihar State Sugar Corpn. Ltd.,P.S,1016,Banmankhi,21406,Purnea,Banmankhi,"Banmankhi, Distt. Purnea"
+BR,Bihar,28,The Bihar State Sugar Corpn. Ltd.,P.S,1219,Bihta,21413,Patna,Bihta,"Unit. Bihta, Distt. Patna"
+MH,Maharashtra,1,Shree Pandurang SSK Ltd.,Coop,2500,Pandurang,17801,Solapur,Pandurang,"P.O. Shreepur, Distt. Solapur"
+MH,Maharashtra,2,The Saswadmali Sugar Factory Ltd.,Pvt,1750,Malinagar,17701,Sholapur,Malinagar,"P.O. Malinagar, Distt. Sholapur"
+MH,Maharashtra,3,Sahakar Maharishi Shankarao Mohite,Coop,4500,Akluj,14201,Sholapur,Akluj,"Patil SSK Ltd., Akluj, Distt. Sholapur"
+MH,Maharashtra,4,Shri Shankar SSK Ltd.,Coop,2500,Sadashivnagar,14301,Sholapur,Sadashivnagar,"Sadashivnagar, Distt.Sholapur"
+MH,Maharashtra,5,Shree Sidheshwar SSK Ltd.,Coop,3000,Kumathe,14401,Sholapur,Kumathe,"Kumathe, P.O. Tikekarwadi, Distt. Sholapur"
+MH,Maharashtra,6,Vithal SSK Ltd.,Coop,3500,Gursale,14501,Sholapur,Pandharpur,"Taluk Pandharpur, Distt. Sholapur"
+MH,Maharashtra,7,"Bhima SSK Ltd., Sikandar",Coop,2500,Bhima,14701,Sholapur,Mahol,"Takli, Teh. Mahol, Distt.Sholapur"
+MH,Maharashtra,8,Bhogawati SSK Ltd.,Coop,1700,Vairag,14601,Sholapur,Barsi,"Irle Vairag, Taluka Barsi, Distt. Sholapur"
+MH,Maharashtra,9,Shri Sant Damaji SSK Ltd.,Coop,2500,Santdamaji,35501,Sholapur,Karmala,"Shiranadagi, Tk. Karmala, Distt. Sholapur"
+MH,Maharashtra,10,Indra SSK Ltd.,Coop,2500,Akolkot,39901,Sholapur,Akalkot,"Mirajagim, TK. Akalkot Distt. Sholapur."
+MH,Maharashtra,11,Adinath SSK Ltd.,Coop,2500,Jeur,35901,Sholapur,Karmala,"Lave Bhalwani, Teh. Karmala Distt. Sholapur"
+MH,Maharashtra,12,Chandrabhaga SSK Ltd.,Coop,2500,Bhalwani,49601,Sholapur,Pandharpur,"Bhalwani, TK. Pandharpur Distt. Sholapur."
+MH,Maharashtra,13,The Ravalgaon Sugar Farm Ltd.,Pvt,2000,Ravalgaon,17101,Nasik,Ravalgaon,"Ravalgaon, Distt. Nasik"
+MH,Maharashtra,14,Girna SSK Ltd.,Coop,1500,Girna,11701,Nasik,Girna,"P.O. Bhausahebnagar, Distt. Nasik"
+MH,Maharashtra,15,Karamveer Kakasaheb Wagh SSK Ltd.,Coop,1750,Karamveer,11901,Nasik,Niphad,"Ranwad, Taluk Niphad, Distt. Nasik"
+MH,Maharashtra,16,"Kadwa SSK Ltd., Materewadi",Coop,1800,Materwadi,12001,Nasik,Dindori,"Taluka Dindori, Distt. Nasik"
+MH,Maharashtra,17,Niphad SSK Ltd.,Coop,3500,Niphad,11801,Nasik,Niphad,"P.O. Bhausahebnagar, Distt. Nasik"
+MH,Maharashtra,18,"Nasik SSK Ltd., Palse",Coop,1250,Palse,12101,Nasik,Palse,Distt. Nasik
+MH,Maharashtra,19,Vasantrao Dada Patil SSK Ltd.,Coop,3000,Vithewadi,12201,Nasik,Vithewadi,"Vithewadi (Lohaner), Distt. Nasik"
+MH,Maharashtra,20,Shri Changdeo Sugar Mills Ltd.,Pvt,813,Changdeo,17301,Ahmednagar,Changdeo,"Changdeonagar, Distt. Ahmednagar"
+MH,Maharashtra,21,The Kopargaon SSK Ltd.,Coop,2500,Kopergaon,12401,Ahmednagar,Kopergaon,"Kolpewadi, Distt Ahmednagar"
+MH,Maharashtra,22,The Pravara SSK Ltd.,Coop,5000,Pravaranagar,12701,Ahmednagar,Pravaranagar,"Pravaranagar, Distt. Ahmednagar"
+MH,Maharashtra,23,"Ashok SSK Ltd., Ashoknagar",Coop,2600,Ashoknagar,12601,Ahmednagar,Ashoknagar,"P.O. Shrirampur, Distt.Ahmednagar"
+MH,Maharashtra,24,Shri Ganesh SSK Ltd.,Coop,1750,Ganeshnagar,12501,Ahmednagar,Ganeshnagar,"Ganeshnagar, P.O. Ranjangaon Khurd, Distt. Ahmednagar"
+MH,Maharashtra,25,The Sanjivani (Takli) SSK Ltd.,Coop,2100,sanjivani,12301,Ahmednagar,Kopargaon,"Tal. Kopargaon, Distt. Ahmednagar"
+MH,Maharashtra,26,The Rahuri SSK Ltd.,Coop,4700,Rahuri,12801,Ahmednagar,Rahuri,"P.O. Rahuri Factory, Distt. Ahmednagar"
+MH,Maharashtra,27,The Shrigonda SSK Ltd.,Coop,2000,Shrigonda,12901,Ahmednagar,Shrigonda,"P.O. Shrigonda, Distt.Ahmednagar"
+MH,Maharashtra,28,Sangamner Bhag SSK Ltd.,Coop,5000,Sangamner,13001,Ahmednagar,Sangamner,"Amritnagar, Tal. Sangamner Distt. Ahmednagar"
+MH,Maharashtra,29,Dnyaneshwar SSK Ltd.,Coop,3000,Bhende,13101,Ahmednagar,Newasa,"Taluka Newasa, Distt.Ahmednagar"
+MH,Maharashtra,30,Shri Jagdamba SSK Ltd.,Coop,800,Jagdamba,13301,Ahmednagar,Karjat,"Rashin, Teh. Karjat, Distt.Ahmednagar"
+MH,Maharashtra,31,Shri Vrideshwar SSK Ltd.,Coop,2500,Vrideshwar,13201,Ahmednagar,Pathardi,"P.O. Vridheshwar Sakhar Karkhana, Taluka Pathardi, Distt. Ahmednagar (Pimpalgaon)"
+MH,Maharashtra,32,The Mula SSK Ltd.,Coop,3000,Sonai,13401,Ahmednagar,Newasa,"Sonai, Taluka Newasa, Distt. Ahmednagar"
+MH,Maharashtra,33,Parner Taluka SSK Ltd.,Coop,1250,Parner,13501,Ahmednagar,Parner,"Parner, Distt. Ahmednagar"
+MH,Maharashtra,34,Bhausaheb Mahadeao Hande,Coop,2500,Jamgaon,33801,Ahmednagar,Akola,"Agasti SSK Ltd., Jamgaon, Teh. Akola, Distt. Ahmednagar"
+MH,Maharashtra,35,Kedareshawar SSK Ltd.,Coop,2500,Kadareshawer,39001,Ahmednagar,Shegaon,Bodhegaon Teh. Shegaon Distt. Ahmednagar.
+MH,Maharashtra,36,Bhogawati SSK Ltd.,Coop,2000,Bhogawati,16501,Kolhapur,Bhogawati,"Shahunagar, Post Parite, Distt. Kolhapur"
+MH,Maharashtra,37,Sh. Chhatrapati SSK Ltd.,Coop,2200,Kolhapur,18001,Kolhapur,Kolhapur,"Kasaba Bhavada, Distt. Kolhapur"
+MH,Maharashtra,38,Shree Panchganga SSK Ltd.,Coop,5400,Ichalkarnji,16201,Kolhapur,Ichalkarnji,"Ganganagar, Ichalkaranji, Distt. Kolhapur"
+MH,Maharashtra,39,Shree Warna SSK Ltd.,Coop,7200,Warna,16101,Kolhapur,Warna,"P.O. Warnanagar, Distt.Kolhapur"
+MH,Maharashtra,40,Kumbhi Keshri SSK Ltd.,Coop,3000,KumbhiKesari,16301,Kolhapur,Karvir,"Kuditre, Tal. Karvir, Distt. Kolhapur"
+MH,Maharashtra,41,Shree Dudhganga Vedganga,Coop,3500,Bidri,16401,Kolhapur,Kagal,"SSK Ltd., Bidri, P.O. Mouninagar, Tal. Kagal, Distt. Kolhapur"
+MH,Maharashtra,42,Shri Datta SSK Ltd.,Coop,2500,Asrule,17001,Kolhapur,Panhala,"Asrule, Tal. Panhala, Distt. Kolhapur"
+MH,Maharashtra,43,Shri Datta SSK Ltd.,Coop,7400,Shirol,16601,Kolhapur,Shirol,"Shirol, Distt. Kolhapur"
+MH,Maharashtra,44,Daulat Shetakari SSK Ltd.,Coop,2000,Dault,16701,Kolhapur,Chandgad,"P.O. Halkarni, Tal. Chandgad, Distt. Kolhapur"
+MH,Maharashtra,45,Gadhinglaj Taluka SSK Ltd.,Coop,2000,Gandhilnglaj,16801,Kolhapur,Gandhilnglaj,"Gadhinglaj, Distt. Kolhapur"
+MH,Maharashtra,46,Chhatrapatti Shahu SSK Ltd.,Coop,3500,Kagal,16901,Kolhapur,Kagal,"Kagal, Distt. Kolhapur"
+MH,Maharashtra,47,Jawahar Shetkari SSK Ltd.,Coop,5300,Hupari,17201,Kolhapur,Hatkangale,"Hupari, Tal. Hatkangale, Distt. Kolhapur"
+MH,Maharashtra,48,Ajara Shetakari SSK Ltd.,Coop,2500,Ajra,38401,Kolhapur,Ajra,"Gavse Tk, Ajara Distt.Kolhapur."
+MH,Maharashtra,49,"Indapur SSK Ltd., Bijawadi",Coop,5000,Indapur,33101,Pune,Indapur,"Taluka Indapur, Distt. Pune"
+MH,Maharashtra,50,Shri Chhatrapatti SSK Ltd.,Coop,1800,Bhavaninagar,13801,Pune,Indapur,"Bhavaninagar, Tal. Indapur Distt. Pune"
+MH,Maharashtra,51,The Malegaon SSK Ltd.,Coop,2000,Malegaon,13701,Pune,Malegaon,"Malegaon, B.K. Distt. Pune"
+MH,Maharashtra,52,Shree Someshwar SSK Ltd.,Coop,2500,Aira,13601,Pune,Aira,"P.O. Someshwarnagar, Distt. Pune"
+MH,Maharashtra,53,Yeshwant SSK Ltd.,Coop,3500,Theur,13901,Pune,Theur,"Chintamaninagar, P.O. Theur, Distt. Pune"
+MH,Maharashtra,54,"Bhima SSK Ltd., Patas",Coop,5700,Patas,14001,Pune,Daund,"Taluka Daund, Distt. Pune"
+MH,Maharashtra,55,"Vighnahar SSK Ltd., Junnar",Coop,2500,Juunar,14101,Pune,Juunar,Distt. Pune
+MH,Maharashtra,56,"Rajgad SSK Ltd., Nigade",Coop,1500,Rajgad,34001,Pune,Bhor,"Tal. Bhor, Distt. Pune"
+MH,Maharashtra,57,"Ghodganga SSK Ltd., Nhavare",Coop,2500,Shirur,40001,Pune,Shirur,"Teh. Shirur, Distt. Pune"
+MH,Maharashtra,58,Shri Sant Tukaram SSK Ltd.,Coop,2500,Santtukaram,39501,Pune,Mulshi,Kasarsai TK. Mulshi Distt. Pune.
+MH,Maharashtra,59,"Gangapur SSK Ltd., P.O.",Coop,2000,Gangapur,18101,Aurangabad,Gangapur,"Raghunathnagar, Distt. Aurangabad"
+MH,Maharashtra,60,"Sidheshwar SSK Ltd., Sillod",Coop,2000,Sillod,18201,Aurangabad,Sillod,Distt. Aurangabad
+MH,Maharashtra,61,The Kannad SSK Ltd.,Coop,2500,Kannad,18301,Aurangabad,Kannad,"Kannad, Distt. Aurangabad"
+MH,Maharashtra,62,The Vinayak SSK Ltd.,Coop,1250,Parsoda,18401,Aurangabad,Vaijapur,"Parsoda, Taluka Vaijapur, Distt. Aurangabad"
+MH,Maharashtra,63,Shri Santh Ek-Nath SSK Ltd.,Coop,2500,Paithan,18501,Aurangabad Shri Namdev Rao B. Gakekar C,Paithan,"Paithan, Distt. Aurangabad Shri Namdev Rao B. Gakekar C    oop.   2500 64                                                  Phulambri    35101 Deogiri SSK Ltd., Phulambri Tal. & Distt. Aurangabad"
+MH,Maharashtra,65,"Krishna SSK Ltd., Rethare",Coop,6500,Krishna,14901,Satara,Krishna,"Budruk, P.O. Shivnagar, Distt. Satara"
+MH,Maharashtra,66,"Shriram SSK Ltd., Phaltan",Coop,1300,Shriram,14801,Satara,Shriram,Distt. Satara
+MH,Maharashtra,67,"New Phalthan Sugar Works Ltd., Taluka Phalthan, P.O.",Pvt,1500,Phaltan,17901,Satara,Phaltan,"Shakharwadi, Distt. Satara"
+MH,Maharashtra,68,Kisanveer Satara SSK Ltd.,Coop,4000,Bhuinj,15001,Satara,Wai,"Bhuinj, Taluka Wai, Distt. Satara"
+MH,Maharashtra,69,Balasaheb Desai SSK Ltd.,Coop,1250,Marali,15101,Satara,Patan,"Daulatnagar, Marali, Taluka Patan, Distt. Satara"
+MH,Maharashtra,70,Sahyadri SSK Ltd.,Coop,7800,Sahyadri,15201,Satara,Karad,"Yeshwantnagar, Taluka Karad, Distt. Satara"
+MH,Maharashtra,71,Ajinkyatra SSK Ltd.,Coop,2500,Shendre,15301,Satar,Shendre,"Shendre, Distt. Satar"
+MH,Maharashtra,72,Jarandeshwar SSK Ltd.,Coop,2500,Koregaon,38801,Satara,Koregaon,Chimangaon TK.Koregaon Distt. Satara
+MH,Maharashtra,73,Godavari Manar SSK Ltd.,Coop,2500,Shankarnagar,18901,Nanded,Shankarnagar,"Shankarnagar, P.O. Ramtirth, Distt. Nanded"
+MH,Maharashtra,74,Kalambar Vibhag SSK Ltd.,Coop,1250,Kalamber,18801,Nanded,Kalamber,"Kalamber, Post Gandhinagar, Distt. Nanded"
+MH,Maharashtra,75,"Shri Bhaurao Chavan SSK Ltd., At Degaon, Teh. &",Coop,2500,Murdked,40101,Nanded,Murdked,Distt. Nanded
+MH,Maharashtra,76,Shankar SSK Ltd.,Coop,1250,Golegaon,32301,Nanded,Bhokar,"Phulenagar, Teh. Bhokar, Distt. Nanded"
+MH,Maharashtra,77,JaiAmbika SSK.Ltd.,Coop,2500,Biloli,39301,Nanded,Biloli,MohanNagar Kuntur T.K.Biloli Distt.Nanded
+MH,Maharashtra,78,Shree Panzarakan SSK Ltd.,Coop,1500,Panzarakan,19001,Dhulia,Sakri,"Bhadne, Tal. Sakri, Distt. Dhulia"
+MH,Maharashtra,79,Sindkheda SSK Ltd.,Coop,2500,Sindkheda,38301,Dhulia,Sindkheda,"At Degaon, Teh. Sindkheda, Distt. Dhulia"
+MH,Maharashtra,80,Shree Satpuda Tapi Parisar,Coop,3500,Satpuda,19101,Dhulia,Satpuda,"SSK Ltd., Sahada, P.O. Purshottamnagar, Distt. Dhulia"
+MH,Maharashtra,81,Pushpadanteshwar SSK Ltd.,Coop,2500,Samsherpur,37501,Dhulia,Nadurbar,Samsherpur TK. Nadurbar Distt. Dhulia.
+MH,Maharashtra,82,"Sanjay SSK, Dhule",Coop,1250,Sanjay,20401,Dhule,Sanjay,"Sindkheda, Amalner Ltd., Vijay Nagar, Tal. & Distt. Dhule"
+MH,Maharashtra,83,Shirpur Shetkari SSK Ltd.,Coop,2500,Shirpur,20501,Dhule,Shirpur,"Dahiwad, Tal. Shirpur, Distt. Dhule"
+MH,Maharashtra,84,Jijamata SSK Ltd.,Coop,1250,Jijamata,19201,Buldana,Mahkar,"Dusarbid, Tal. Mahkar, Distt. Buldana"
+MH,Maharashtra,85,"Vasant SSK Ltd., Pusad",Coop,2500,Pusad,19301,Yavatmal,Pusad,Distt. Yavatmal
+MH,Maharashtra,86,Jai Kisan SSK Ltd.,Coop,2500,Bodegaon,35801,Yavatmal,Darwha,"Bodegaon, Teh. Darwha, Distt. Yavatmal"
+MH,Maharashtra,87,"Shri Shankar Shetkari SSK Ltd., Village Mangrul,",Coop,2000,Mangrul,36201,Yavatmal,Mangrul,Distt. Yavatmal
+MH,Maharashtra,88,Pushpawati SSK Ltd.,Coop,2500,Chikali,39801,Yavatmal,Pusad,"At Chikhali, Tal. Pusad, Distt. Yavatmal"
+MH,Maharashtra,89,"Rajaram Bapu Patil SSK Ltd., Rajaramnagar Post",Coop,5000,Walwa,15501,Sangli,Walwa,"Sakharale, Taluka, Walwa, Distt. Sangli"
+MH,Maharashtra,90,Vasantdada Shetkari SSK Ltd.,Coop,6500,Sangli,15401,Sangli,Sangli,Distt. Sangli
+MH,Maharashtra,91,"Jath Taluka Shetkari SSK Ltd., At Tippehalli Jath,",Coop,2500,Tippehalli,39401,Sangli,Jath,"Taluka Jath, Distt. Sangli"
+MH,Maharashtra,92,Vishwas SSK Ltd.,Coop,2400,Vishwas,15601,Sangli,Shirala,"Yeshwatnagar, Post Chikhali, Taluka Shirala, Distt. Sangli"
+MH,Maharashtra,93,Hutatma kisan Ahir SSK Ltd.,Coop,2500,Hutatma,15701,Sangli,Hutatma,Distt. Sangli
+MH,Maharashtra,94,Yeshwant SSK Ltd.,Coop,2000,Nagewadi,15901,Sangli,Khanapur,"Nagewadi, Taluka Khanapur, Distt. Sangli"
+MH,Maharashtra,95,"Mahankali SSK Ltd., Kavathe",Coop,2400,Mahankali,16001,Sangli,Mahankali,"Mahankal, Distt. Sangli"
+MH,Maharashtra,96,Tasgaon Taluka SSK Ltd.,Coop,2750,Tasgaon,33601,Sangli,Tasgaon,"Tasgaon, (Turchi Phata), Post Turchi, Tal. Tasgaon, Distt. Sangli"
+MH,Maharashtra,97,Manganga SSK Ltd.,Coop,2100,Atpadi,15801,Sangli,Atpadi,"Sonarsidhnagar, Distt. Sangli"
+MH,Maharashtra,98,Terna Shetkari SSK Ltd.,Coop,2200,Terna,18601,Osmanabad,Dhoki,"Ternanagar, Taluka Dhoki, Distt. Osmanabad"
+MH,Maharashtra,99,"Tulja Bhawani Shetkari SSK Ltd., Naldurg, Tal. Tuljapur,",Coop,1700,Naldurg,18701,Osmanabad,Naldurg,Distt. Osmanabad
+MH,Maharashtra,100,The Ambajogai SSK Ltd.,Coop,2500,Ambajogai,19701,Beed,Ambajogai,"P.O. Ambasakhar, Tal. Ambajogai, Distt. Beed"
+MH,Maharashtra,101,Jai Bhavani SSK Ltd.,Coop,2500,Gorai,19801,Beed,Gorai,"Georai, Distt. Beed"
+MH,Maharashtra,102,"Kada SSK Ltd., Tak. Ashti",Coop,1250,Kada,19901,Beed,Kada,Distt. Beed
+MH,Maharashtra,103,Gajanan Coop. Sugar,Coop,1600,Gajanan,20001,Beed,Gajanan,"Factory Ltd., At Taluka & Distt. Beed"
+MH,Maharashtra,104,Majalgaon SSK Ltd.,Coop,2500,Majalgaon,35601,Beed,Majalgaon,"Nithrud, Teh. Majalgaon, Distt. Beed"
+MH,Maharashtra,105,Madhukar SSK Ltd.,Coop,2500,Faizpur,20201,Jalgaon,Faizpur,"P.O. Faizpur, Distt. Jalgaon"
+MH,Maharashtra,106,"Vasant SSK Ltd., Kasoda",Coop,1250,Kasoda,20101,Jalgaon,Kasoda,Distt. Jalgaon
+MH,Maharashtra,107,Belganga SSK Ltd.,Coop,2500,Bhoras,20301,Jalgaon,Chalisgaon,"Taluka Chalisgaon, Distt. Jalgaon (Bhoras)"
+MH,Maharashtra,108,Shri Chopada SSK Ltd.,Coop,2500,Chopda,36501,Jalgaon,Chopada,"Machale, Teh. Chopada, Distt. Jalgaon"
+MH,Maharashtra,109,Shri Sant Muktabai SSK. Ltd. Ghodasgaon Teh.Edlabad,Coop,2500,Edlahad,36901,Jalgaon,Edlahad,Distt. Jalgaon.
+MH,Maharashtra,110,Marathwada SSK Ltd.,Coop,1250,Dongarkheda,19401,Parbhani,Pathari,"P.O. Dongarkheda, Taluka Pathari, Distt. Parbhani"
+MH,Maharashtra,111,"The Godavari Dudhana SSK Ltd., Deonandra, Taluka",Coop,1600,Pathari,19501,Parbhani,Pathari,"Pathari, Distt. Parbhani"
+MH,Maharashtra,112,Purna SSK Ltd.,Coop,2500,Basmathnagar,19601,Parbhani,Basmathnagar,"Basmathnagar, Distt. Parbhani"
+MH,Maharashtra,113,Nirsinha SSK Ltd.,Coop,2500,Lohgaon,39201,Parbhani,Lohgaon,"At Lohgaon, Distt. Parbhani"
+MH,Maharashtra,114,Barashiv Hanuman SSK Ltd.,Coop,2500,Jawala Bazar,49701,Parbhani,Basmathnagar,Jawala Bazar Tk. Basmathnagar Distt. Parbhani.
+MH,Maharashtra,115,"Samarth SSK Ltd., Mahalala",Coop,3000,Samarath,20601,Jalna,Ambad,"Tal. Ambad, Distt. Jalna"
+MH,Maharashtra,116,"Jalna SSK Ltd., Village",Coop,1500,Jalna,20701,Jalna,Jalna,"Ramnagar, Teh. & Distt. Jalna"
+MH,Maharashtra,117,Shri Malagaon SSK Ltd.,Coop,2500,Partur,40201,Jalna,Partur,"Warphal, Tal. Partur, Distt. Jalna"
+MH,Maharashtra,118,"Jai Jawan Jai Kisan SSK Ltd., Nalegaon, Tal.",Coop,1900,Nalegoan,20801,Latur,Nalegoan,"Ahmedpur, Distt. Latur"
+MH,Maharashtra,119,"Shetkari SSK Ltd., Killari",Coop,1700,Killari,21001,Latur,Killari,Distt. Latur
+MH,Maharashtra,120,Manjara Shetkari SSK Ltd.,Coop,3000,Manjara,20901,Latur,Chincholirao,"Tal. Chincholirao, Distt. Latur"
+MH,Maharashtra,121,Shivajirao Patil Nilangakar,Coop,2500,Ambulga,38501,Latur,Nilanga,"SSK Ltd. Ambulga (B.K.) TK. Nilanga, DIstt. Latur."
+MH,Maharashtra,122,Shetkari SSK Ltd.,Coop,1250,Dhamangaon,21101,Amravati,Chandur Rly Stn,"Dhamangaon, Tal. Chandur Rly Stn., Distt. Amravati"
+MH,Maharashtra,123,Shri Kondeshwar SSK Ltd.,Coop,2500,Kondeshwar,38001,Amravati,Phubgaon,Ramnagar Tk. Phubgaon Distt. Amravati.
+MH,Maharashtra,124,"Shriram SSK Ltd., Babdeo",Coop,1250,Mouda,21201,Nagpur,Mauda,"Teh. Mauda, Distt. Nagpur"
+MH,Maharashtra,125,"Mahatma SSK Ltd., Jamani",Coop,1250,Jamni,21301,Wardha,Salo,"Tal. Salo, Distt. Wardha"
+MH,Maharashtra,126,The Wainganga SSK Ltd.,Coop,1250,Wainganga,32001,Bhandara,Maholi Road,"Teh. Maholi Road, Distt. Bhandara"
+MH,Maharashtra,127,Balaji SSK Ltd.,Coop,1250,Balaji,32201,Akola,Risod,"Masalapen, Tal. Risod, Distt. Akola ."
+MH,Maharashtra,128,Akola Zilla SSK Ltd.,Coop,2500,Vizore(Sukale),38101,Akola,Vizore(Sukale),"Vizore, Distt. Akola"
+MH,Maharashtra,129,Jaiwant Patil SSK Ltd.,Coop,2500,Suryanagar,39101,Nanded,Suryanagar,"Hadsani,Tq.-Hadgaon, Distt.- Nanded"
+MH,Maharashtra,130,Sonhira SSK Ltd. Wangi,Coop,2500,Wangi,46001,Sangli,Khanapur,"Tk.- Khanapur,Distt.- Sangli."
+MH,Maharashtra,131,Natural Sugar and Allied,Pvt,1500,Ranjani,50701,Osmanabad,Ranjani,"Industries Ltd.,Kallam, Distt.- Osmanabad"
+MH,Maharashtra,132,Vaidyanath SSK Ltd.,Coop,2500,Pangeri,50101,Beed,Ambajogai,"Pangari, Tk.- Ambajogai, Distt.- Beed"
+MH,Maharashtra,133,Ramganesh Gadkari SSK Ltd.,Coop,2500,Saoner,37901,Nagpur,Saoner,"Saoner, Distt.- Nagpur"
+MH,Maharashtra,134,Sahakar Maharshi Late Shri,Coop,2500,Hinganghat,38901,Wardha,Hinganghat,"Bapuraoji Deshmukh SSK Ltd. Vela, Teh- Hinganghat, Distt.- Wardha."
+MH,Maharashtra,135,Bhima Shankar SSK Ltd.,Coop,2500,Amhabaon,46201,Pune,Amhabaon,Ambagaon Via Avasari Teh. Distt.-Pune.
+MH,Maharashtra,136,Kagal Taluka SSK Ltd.,Coop,2500,Hamidwade,50801,Kolhapur,Kagal,"Hamidwade Kaulage, Tk.-Kagal, Distt-Kolhapur."
+MH,Maharashtra,137,"Lokmangal Agro Industries. Ltd. Vill-Bibi Darphal,",Pvt,1250,Lokmangal,50901,,North Solapur,"Tk.-North Solapur, Disst.-Solapur"
+MH,Maharashtra,138,Ninai Devi SSK LTD.,Coop,2500,Kokarud,51001,,Shirala,"Kokarud, Tk.-Shirala, Disst.- Sangli."
+MH,Maharashtra,139,Cane Agro Energy (I) Ltd.,Pvt,2500,Raigaon,46901,,Khanapur,"Shetkari SSK Ltd. Raigaon Tk.-Khanapur, Disst.-Sangli"
+MH,Maharashtra,140,"Gangamai Sugar Industries Ltd. Najik Babhulgaon, Taluka-",Pvt,2500,Gangamai,51101,Ahmednagar Disst,Gangamai,"Shevgaon, District-Ahmednagar Disst.- Aurangabad"
+MH,Maharashtra,141,Balaghat Setkari SSk Ltd.,Coop,2500,Ujana,39701,,Ahmedpur Disst,Ujana Teh. Ahmedpur Disst. Latur
+MH,Maharashtra,142,"Dwarkadhish Sakhar Karkhana Ltd. Shavare, P.O.-Taharabad,",Pvt,1250,Dwarkadhish,51401,,Bagalan,"Tk- Bagalan,Disst.-Nasik."
+MH,Maharashtra,143,"Saikrupa Sakkar Karkhana. Ltd. Devdaithan Tk- Srigonda,",Pvt,1500,Saikrupa,51501,,Saikrupa,Disst.- Ahmednagar.
+MH,Maharashtra,144,"Pannageshwar Sugar Mills Ltd. Pangaon, Tk Renapur",Pvt,1000,Pangaon,51301,Latur,Pangaon,Distt. Latur.
+MH,Maharashtra,145,Vithalrao Shinde SSK Ltd.,Coop,2500,,,Sholapur,Madha,"Ganga Mayenagar, Tk Madha Distt. Sholapur."
+MH,Maharashtra,146,Vikas SSK Ltd.,Coop,1250,Nivli,52003,Latur,Nivli,"Vaishalinagar, Nivli, Tk. & distt. Latur."
+MH,Maharashtra,147,Shree Rameshwar SSK Ltd.,Coop,2500,Sipora Bazar,46401,Jalna,Bhokardan,"Raosahebnagar, Post Sipora Bazar, Tk. Bhokardan, Distt.Jalna."
+MH,Maharashtra,148,Anuradha Sugar Mills Ltd.,Pvt,800,Anuradha Sugar,52005,Buldana,Anuradha Sugar,"Shri Munsaji Maharaj Nagar Waru (Dhad) Taluk, Distt Buldana."
+MH,Maharashtra,149,Chatrapati Sambhaji Raja,Pvt,1250,Pimpalgaon,52007,Aurangabad,Pimpalgaon,Sakhar Udyog Ltd. Dindyalnagar Chitte pimpalgaon TK & Distt. Aurangabad.
+MH,Maharashtra,150,Rayat SSK Ltd.,Coop,2500,Shewalewadi,52006,Satara,Karad,Shewalewadi TK. Karad Distt. Satara.
+MH,Maharashtra,151,Nagar TK. SSK Ltd.,Coop,2500,(Walki)Nagar TK,52008,Ahmednagar,Nagar,"Walki, Taluk Nagar Distt. Ahmednagar."
+MH,Maharashtra,152,Shri Vithal SSK Ltd.,Coop,2500,Murum(Omerga),46801,Osmanabad,Omerga,Murum TK Omerga Distt.Osmanabad.
+MH,Maharashtra,153,"Dr. Babasaheb, Ambedkar",Coop,2500,Keshegaon,52009,Osmanabad,Keshegaon,"SSK.Ltd., Keshegaon (Ambedkar) Distt. Osmanabad."
+MH,Maharashtra,154,Jai Mahesh Sugar,Coop,1250,Pawarwadi,52401,Beed,Majalgaon,"Industries Ltd. Pawarwadi, TK Majalgaon, Distt. Beed."
+MH,Maharashtra,155,Yogeshwari Sugar,Pvt,1000,Yogeshwari Sugar,52201,Parbhani,Pathri,"Industries Ltd. Laxminagar, At Limba, TK. Pathri, Distt. Parbhani."
+MH,Maharashtra,156,Loknete Baburao Patil,Coop,1250,(Loknete Baburao),52301,Sholapur,Mohol,"SSK Ltd. Laminagar Laxminagar Angar, TK Mohol Distt.Sholapur."
+MH,Maharashtra,157,Nira Bheema SSK Ltd.,Coop,1250,Shahjinagar,52601,Pune,Indapur,"Shahjinagar, TK Indapur Distt. Pune."
+MH,Maharashtra,158,Padamshree Dr. Vithal Rao,Coop,2500,Kaij Padamshree,37601,Beed,Kaij,"Vikhe Patil SSK Ltd. At Kothi TK. Kaij, Distt Beed."
+MH,Maharashtra,159,Sangola TK SSK Ltd.,Coop,2500,Sangola,38601,Sholapur,Sangola,"Waki (Shivane), TK Sangola Distt. Sholapur."
+MH,Maharashtra,160,Sharad SSK Ltd.,Coop,2500,Sharad (Narande),52501,Kolhapur,Hathkangale,"Narande, TK Hathkangale Distt. Kolhapur."
+MH,Maharashtra,161,"Sharangdhar Sugar Mills Ltd., Ukali, Tal. Mehkar",Pvt,500,,,Buldana,,Distt. Buldana.
+MH,Maharashtra,162,Shambhu Mahadev Sugar,Pvt,1250,HAVARGAON,52901,Osmanabad,HAVARGAON,"Allied Ind. Ltd., Havargaon, Tk, Kallam, Distt. Osmanabad"
+MH,Maharashtra,163,Shri Sand Shirimoni Maruti,Coop,1250,Maulinagar,53001,Latur,Ausa,"Maharaj SSK Ltd.Maulinagar, Belkund, Tk.Ausa, Distt. Latur"
+MH,Maharashtra,164,Udaisinghrao Gaikwad,Coop,2500,Sonawade,46301,Kolhapur,Sonawade,"SSK Ltd., Sonawade, Distt. Kolhapur."
+MH,Maharashtra,165,"Kranti SSK Ltd., Kundal",Coop,2500,Kundal,53002,Sangli,Palas,"Tal. Palas, Distt. Sangli"
+MH,Maharashtra,166,Shivshakti Adiwasi &,Coop,2500,Sujatpur,56901,Buldana,Khamgaon,"Megaswargiya SSK Ltd., Sujatpur, Tehsil Khamgaon, Distt.Buldana."
+MH,Maharashtra,167,Priyadarshini Shetkari,Coop,2500,Arvindnagar,53003,Latur,Udgir,"SSK Ltd., Tundar, Tal.Udgir Distt. Latur."
+MH,Maharashtra,168,Pratapgad SSK Ltd.,Coop,2500,Songaon,53004,Satara,Jawali,"Kalghar, Tal Jawali Distt. Satara."
+MH,Maharashtra,169,Sarvodaya SSK Ltd.,Coop,2500,Karanwadi,53007,Sangli,Walwa,"Karandwadi, Tal Walwa Distt. Sangli."
+MH,Maharashtra,170,Jai Shivshankar SSK Ltd.,Coop,1250,Sheshnagar,53009,Nanded,Mukhed,"Sheshnagar, Manjari, Tal. Mukhed, Distt. Nanded"
+MH,Maharashtra,171,Mohanrao Shide SSK Ltd.,Coop,2500,Mohannagar,53008,Sangli,Miraj,"Mohannagar, Tk. Miraj, Distt. Sangli."
+MH,Maharashtra,172,Raver Taluka SSK Ltd.,Coop,1250,Onkareshwar,53006,Jalgaon,Raver,"Onkareshwar, Karjod, Tal Raver, Distt. Jalgaon."
+MH,Maharashtra,173,Indira Gandhi Bhartiya,Coop,2500,Tambale,53005,Kolhapur,Tambale,"Mahila Vikas SSK Ltd., Tambale, Tq. Bhudargard, Distt. Kolhapur."
+MH,Maharashtra,174,Kukadi SSK Ltd.,Coop,2500,Pimpalgaon,54101,Ahmednagar,Shrigonda,"Pimpalgaon, Pisa, Tk. Shrigonda Distt. Ahmednagar."
+MH,Maharashtra,175,"Hiwaramai Sugar Indus. Ltd. Mondhale, Tal Pachora,",Pvt,500,Mondhale,54001,Jalgaon,Mondhale,Distt. Jalgaon.
+MH,Maharashtra,176,Narsinha SSK Ltd.,Coop,1250,Narsinha,54401,Solapur,Washi,"Indapur, Tk. Washi, Distt. Solapur."
+MH,Maharashtra,177,Shri Makai SSK Ltd.,Coop,1250,Bhilarwadi,52801,Solapur,Karmala,"Bhilarwadi, Tk. Karmala, Distt. Solapur"
+MH,Maharashtra,178,Shivshakti Shetkari SSK Ltd.,Coop,1250,Washi,52701,Osmanabad,Washi,"Washi (Tandulwadi) Tk. Washi, Distt. Osmanabad."
+MH,Maharashtra,179,Pad. Dr. D.Y. Patil SSK Ltd,Coop,2500,Gagan,54901,Kolhapur,Gagan,"Dnyanshantinagar, Distt. Kolhapur."
+MH,Maharashtra,180,Reva SSK Ltd,Coop,1500,Niwada,54801,Latur,Revapur,"Niwada Tal Revapur, Distt. Latur."
+MH,Maharashtra,181,Bhima Shankar Sugar Mills Ltd,Pvt,1500,Pargaon,55001,Osmanabad. Distt. Latur,Washi,"Pargaon, Tal. Washi, Distt.Osmanabad. Distt. Latur."
+MH,Maharashtra,182,Vaishnavi Sugar (India),Pvt,1500,Shendurjan,55101,Buldana,Shendurjan,"Shiv Bhaskar Nagar At Post Shendurjan, Sindkhed Raja, Distt. Buldana"
+MH,Maharashtra,183,Shri Gurudatt Sugar Ltd.,Pvt,500,Takliwadi,55301,Kolhapur,Takliwadi,"Takaliwadi, Shirol, Distt. Kolhapur."
+MH,Maharashtra,184,Aadiwasi SSK Navapura Nandurbar,Coop,1250,Dokare,55201,Nandurbar,Navapura,"Vibhag Ltd. Dokare, Tal Navapura, Distt. Nandurbar."
+MH,Maharashtra,185,Rajaram Bapu SSK Ltd.,Coop,1500,Rajaram,31201,Sangli,Walwa,"Wategaon Surul, Unit-2 Post Wategaon Tk Walwa, Distt. Sangli."
+MH,Maharashtra,186,Purti Sakhar Kahkhana Ltd,Pvt,2500,Bela,55701,Nagpur,Bela,Village Khursapur (Beli) Distt. Nagpur.
+MH,Maharashtra,187,M/s. Shrenath Mhaskoba,Pvt,1250,Patethan,56401,Pune,Patethan,"Sakhar Karkhana Ltd Pethan, Post Pimpri Sandas, Daund, Distt. Pune."
+MH,Maharashtra,188,M/s Vidarbha Sugar Mills Pvt.,Pvt,500,Kurha,56701,Amarauati,Tiwasa,"Kurha, Tal. Tiwasa, Distt. Amarauati (Mah.)"
+MH,Maharashtra,189,M/s Sri Saibaba Sugars Ltd.,Pvt,2500,Shivani,58901,Latur,Ausa,"Shivani (BK.) Tal. Ausa, Distt. Latur"
+MH,Maharashtra,190,M/s Anurag Sugar Mills Ltd,Pvt,1250,Anurag,60101,Pune,Daurd,"Merrat, TK Daurd, Distt- Pune"
+MH,Maharashtra,191,M/s. Basmati Agro Ltd.,Pvt,1250,Shetphalgade,60701,Pune,Indapur,"Shetphalgade, TK-Indapur, Distt.- Pune, M.S."
+MH,Maharashtra,192,"M/s.Dharashiv Sakehar Karkhana Ltd, Chorakholi, TK-Kalamb,",Pvt,1250,Chorakhali,60801,Osanabad,Chorakhali,"Distt- Osanabad, M.S."
+MH,Maharashtra,193,M/s Nalawada Sugar Mills Ltd.,Pvt,2500,Mhalunge,61101,,Mhalunge,"Mahunge, TK, Chandgad Distt:- Kolhapur"
+MH,Maharashtra,194,M/s Vilhal Sugar Mills Ltd,Pvt,2500,Mhaisgaon,61401,,Madha,"Mhaisgaon,TK-Madha, Distt:- Silapur"
+MH,Maharashtra,195,"M/s Bhairavanath Sugar Works Ltd, Sorari, TK.- Paranda,",Pvt,1250,Sonari,61701,,Sonari,Distt:- Pune M/s Lokmangal Sugar Ethanal
+MH,Maharashtra,196,,Pvt,2500,BHANDARKAVATHE,61901,,BHANDARKAVATHE,"& Cognesatior Ltd., Bhandar Kavathe, TK,- South Silapur, Distt:- Silapur (M.S.)"
+MH,Maharashtra,197,M/s. Gangakhed Sugar & Energy,Pvt,5000,Makhani,63201,,Gangakhedi,"Makhani Taluka-Gangakhedi, Distt:- Parbhani"
+MH,Maharashtra,198,M/s. Daund Sugar Ltd.,Pvt,2500,Alegaon,63301,,Daund,"Alegaon TK- Daund, Distt:- pune"
+MH,Maharashtra,199,M/s. Sagar SSK Ltd.,Pvt,2500,Tirthpuri,63601,,Ghasawangi,"Tirthpuri- TK- Ghasawangi, Distt:- Jalna, M.S."
+MH,Maharashtra,200,M/s. Samrudhi Sugars Ltd.,Pvt,2500,Samrudhi,63801,,Ghansawangi,"Renuka Nagar, TK- Ghansawangi., Distt:- Jalna, M.S."
+MH,Maharashtra,201,Mukteshwar Sugars Mills Ltd.,Pvt,2500,Dhamori,63901,,Gangapur,"Ghnori, TK- Gangapur., Distt:- Aurangabad. M.S."
+MH,Maharashtra,202,M/s. Jaywant Sugar Ltd.,Pvt,2500,Jaywant,64601,Satara,Jaywant,"Dhawarwadi, Karad, Distt. Satara."
+MH,Maharashtra,203,M/s.Sidhnath Sugars Mills Ltd.,Pvt,2500,Tirhe,64701,Solapur,South Solapur,"Tirhe, TK- South Solapur, Distt-Solapur"
+MH,Maharashtra,204,M/s Shri Sant Karmadas SSK Ltd.,Coop,2500,,,Soloapur,Madha,Pimpaltara- Padsale Tal-Madha Distt-Soloapur
+MH,Maharashtra,205,M/s Hemarus Industries Ltd.,Pvt,2500,,,Kolhapur,Chandgad,"Gat No. 76, Chunnehatte, Raggale (KH), Tal-Chandgad Distt-Kolhapur"
+WB,West Bengal,1,Khaithan Agro Industries Ltd.,Pvt,1250,Plassy,23401,Nadia,Plassy,Distt. Nadia
+WB,West Bengal,2,West Bengal Sugar,P.S,600,Ahmedpur,23301,Birbhum,Ahmedpur,"Industries Development Corpn. Ltd., Ahmedpur, Distt. Birbhum"
+WB,West Bengal,3,Shri Renuka Sugars Ltd.,Pvt,2000,Debhog,62001,Midnapur,Bhawanipur Haldia,"Debhog, TK-Bhawanipur Haldia, Distt. Midnapur"
+AS,Assam,1,The Assam Coop. Sugar,Coop,813,Baruabomungaon,22801,Sibsagar,Baruabomungaon,"Mils Ltd., P.O. Baruabamungaon, Distt. Sibsagar"
+AS,Assam,2,Arihant Sugar Ltd.,Pvt,1250,Chargola,22701,Karimganj,Chargola,"P.O. Ratabari, Chargola, Distt. Karimganj"
+AS,Assam,3,Nowgong Coop. Sugar Mills Ltd.,Coop,1250,Nawgong,22901,Nowgong,Nawgong,Distt. Nowgong
+RJ,Rajasthan,1,The Mewar Sugar Mills Ltd.,Pvt,1500,Bhupalsagar,2101,Chittorgarh,Bhupalsagar,"Bhupalsagar, Distt. Chittorgarh"
+RJ,Rajasthan,2,The Ganganagar Sugar Mills Ltd.,P.S,1016,Sriganganagar,1901,Sriganganagar,Sriganganagar,Distt. Sriganganagar
+RJ,Rajasthan,3,Shri Keshoraipatan Sahakari,Coop,1250,Keshoraipatan,2001,Bundi,Keshoraipatan,"Sugar Mills Ltd., Keshporaipatan, Distt. Bundi"
+OR,Odisha,1,Jeypore Sugar Co. Ltd.,Pvt,450,Rayagada,23201,Koraput,Rayagada,"Rayagada, Distt. Koraput"
+OR,Odisha,2,The Aska Coop. Sugar,Coop,1219,Aska,23001,Ganjam,Aska,"Industries Ltd., Aska, Distt. Ganjam"
+OR,Odisha,3,The Baragarh Coop. Sugar,Coop,1250,Bargarh,23101,Sambalpur,Bargarh,"Mills Ltd., (Under the Management of Ponni Sugars & Chemicals Ltd.,) P.O. Tora Baragarh, Distt. Sambalpur"
+OR,Odisha,4,"Nayagarh Sugar Complex Ltd. Ltd.,) Teh. Nayagarh,",Coop,1250,Nayagarh,32401,Puri,Nayagarh,Distt. Puri
+OR,Odisha,5,Badamba coop. Sugar,Coop,1250,Badamba,32701,Cuttack,Banki,"Industries Ltd., (Under the Management of Sakti Sugars Ltd.,) Teh. Banki, Distt. Cuttack"
+OR,Odisha,6,"Western India Sugar & Chemicals Industries Ltd.,",Pvt,2500,Dharamgarh,36401,Kalahandi,Dharamgarh,"Dharamgarh, Teh. Dharamgarh, Distt. Kalahandi"
+OR,Odisha,7,"Bijaynanda Coop.Sugar Mills Ltd., At Bolangir,",Pvt,2500,Balangir,30702,Bolangir,Balangir,Distt. Bolangir
+OR,Odisha,8,Sakthi Sugars Ltd.,Pvt,2500,Dhankanal,30803,Dhenkanal,Dhankanal Sadar,"Haripur, Village Teh. Dhankanal Sadar, Distt. Dhenkanal"
+GJ,Gujarat,1,Shri Khedut Sahakari Khand,Coop,7000,Bardoli,10101,Surat,Bardoli,"Udyog Mandi Ltd., Sardar Bag, Bardoli, Distt. Surat"
+GJ,Gujarat,2,Shree Madhi Vibhag S. Khand,Coop,5000,Madhi,10201,Surat,Madhi,"Udyog Mandli Ltd., P.O. Madhi, Distt. Surat"
+GJ,Gujarat,3,Shree Chalthan Vibhag Khand,Coop,5000,Chalthan,10301,Surat,Chalthan,"Udyog Sahakari Mandli Ltd. Chalathan, Distt. Surat"
+GJ,Gujarat,4,Shree Sayan Vibhag Sahakari,Coop,3500,Sayan,10401,Surat,Sayan,"Khand Udyog Mandli Ltd., Sayan, Distt. Surat"
+GJ,Gujarat,5,Shree Mahuva Pradesh,Coop,3500,Mahuva,10501,Surat,Mahuva,"Sahakari Khand Udyog Mandli Ltd., Zarvavra, Distt. Surat"
+GJ,Gujarat,6,Shri Ukai Pradesh Sahakari,Coop,2500,Paniari,10601,Surat,Paniari,"Khand Udyog Mandli Ltd., At. P.O. Paniari, Distt. Surat"
+GJ,Gujarat,7,Shree Khedut Sahakari,Coop,2500,Kosamba,41101,Surat,Mangrul,"Khand Udyog Mandli Ltd., At. Kosamba, Teh. Mangrul, Distt. Surat"
+GJ,Gujarat,8,Shri Kamrej Vibhag Sahakari,Coop,2500,Kamrej,11101,Surat,Kamrej,Khand Udyag Mandli Ltd. Kamrej Distt. Surat.
+GJ,Gujarat,9,Shree Valod Pradesh Khand,Coop,2500,Virpur,41201,Surat,Valod,Udyag Sahakari Mandli Ltd. Virpur Tal. Valod Distt. Surat.
+GJ,Gujarat,10,The Sahakari Khand Udyog,Coop,5000,Gandevi,10701,Valsad,Gandevi,"Mandli Ltd., Gandevi, Via Bilimora, Distt. Valsad"
+GJ,Gujarat,11,Shri Maroli Vibhag Khand,Coop,2500,Maroli,10801,Valsad,Maroli,"Udyog Sahakari Mandli Ltd. Kalyannagar, P.O. Maroli, Distt. Valsad"
+GJ,Gujarat,12,Shree Valsad Sahakari Khand,Coop,2500,Valsad,10901,Valsad,Valsad,"Udyog Mandli Ltd., Parnera Pardi, Distt. Valsad"
+GJ,Gujarat,13,Shri Bileshwar Khand Udyog,Coop,2600,Kodinar,11001,Amreli,Kodinar,"Khedut Sahakari Mandli Ltd Kodinar, Distt. Amreli"
+GJ,Gujarat,14,Shri Una Taluka Sahakari,Coop,1250,Una,11201,Junagarh,Una,"Khand Udyog Mandli Ltd., Una (Sorath), Distt. Junagarh"
+GJ,Gujarat,15,Shree Talala Taluka,Coop,1250,Talala,11301,Junagarh,Talala,"Sahakari Khnad Udyog Mandli Ltd., P.O. Talala, Distt. Junagarh (Gir)"
+GJ,Gujarat,16,Charotar Sahakari Khand,Coop,1250,Palaj,11501,Kaira,Petlad,"Udyog Mandli Ltd., Village Palaj, Taluka Petlad, Distt. Kaira"
+GJ,Gujarat,17,Shree Ganesh Khand Udyog,Coop,2500,Vataria,32101,Bharuch,Valia,"Sahakari Mandli Ltd., Desad, Taluka Valia, Distt. Bharuch (Vataria)"
+GJ,Gujarat,18,Shri Revakhand Udyog,Coop,2500,Amod,35701,Bharuch,Amod,"Sahakari Mandli Ltd., At & Post Amod, Taluka Amod, Distt. Bharuch"
+GJ,Gujarat,19,Shri Narmadakhand Udyog,Coop,2500,Dharikheda,40901,Bharuch,Nandod,"Sahakari Mandli Ltd., Dharikheda, Taluka Nandod, Distt. Bharuch"
+GJ,Gujarat,20,Sardar Vallabhai Patel,Coop,1250,Dhoraji,11601,Rajkot,Dhoraji,"Khand Udyog Coop. Societies Ltd., P.O. Dhoraji, Distt. Rajkot"
+GJ,Gujarat,21,Vadodara,Coop,2500,Gandhara,41001,Coop. Sugarcane Growers,Karjan,"Distt. Coop. Sugarcane Growers's Union Ltd.,Gandhara Teh.-Karjan,Distt.-Vadodara"
+GJ,Gujarat,22,"Sardar Coop. Sugar Industries Ltd., Ladhod,Teh.-Sankhed,",Coop,2500,Ladhod,43101,Vadodara,Ladhod,Distt.-Vadodara
+GJ,Gujarat,23,Shree Govardhan Sugar Industries Ltd.,Pvt,500,Kukarmunda,57901,Surat,Nasir,"Kukurmunda,Tal.-Nasir,Distt.-Surat, Gujrat."
+AP,Andhra Pradesh,1,"The Kirlampudi Sugar Mills Ltd., P.O. Pithapuram,",Pvt,1016,Kirlapudi,25701,East Godavari,Kirlapudi,Distt. East Godavari
+AP,Andhra Pradesh,2,Shri Sarvaraya Sugar Ltd.,pvt,2500,Chelluru,25901,East Godavari,Ramchandrapuram,"P.O. Chelluru, Tal. Ramchandrapuram, Distt. East Godavari"
+AP,Andhra Pradesh,3,Nava Bharat Ferro Alloys Ltd.,Pvt,1500,Samalkot,25801,East Godavari,Samalkot,Distt. East Godavari
+AP,Andhra Pradesh,4,Andhra Sugars Ltd.,Pvt,5000,Tanku,25601,East Godavari,Tanku,"Tanuku, Distt. East Godavari"
+AP,Andhra Pradesh,5,"The Palakol Coop. Sugars ltd., Poolarelli, Palakol,",Coop,1016,Palakot,24401,West Godavari,Palakot,Distt. West Godavari
+AP,Andhra Pradesh,6,VVS Sugars (The Jeypore,Pvt,7500,Chagullu,25501,West Godavari,Chagullu,"Sugar Co. Ltd.,) P.O. Chagallu, Distt. West Godavari"
+AP,Andhra Pradesh,7,"West Godavari Coop. Sugars Ltd., Bhimadole, Taluka Eluru,",Coop,1250,Bhimadole,24501,West Godavari,Bhimadole,Distt. West Godavari
+AP,Andhra Pradesh,8,The Andhra Sugars Ltd.,Pvt,2500,Taduvai,25602,West Godavari,Taduvai,"Tuduvai, Distt. West Godavari"
+AP,Andhra Pradesh,9,"The Chodavaram Coop. Sugars Ltd., Govada,",Coop,2500,Chodavaram,23901,Vishakhapatnam,Chodavaram,Distt. Vishakhapatnam
+AP,Andhra Pradesh,10,Anakapalle Coop.,Coop,1000,Anakapalle,24001,Visakhapatnam,Anakapalle,"Agricultural & Industrial Society Ltd., Anakapalle, Distt. Visakhapatnam"
+AP,Andhra Pradesh,11,Etikoppaka Coop. Agril &,Coop,1500,Etikoppaka,24101,Visakhapatnam,Etikoppaka,"Indl. Society Ltd., Etikoppaka, Distt. Visakhapatnam"
+AP,Andhra Pradesh,12,"The Thandava Coop. Sugars Ltd., Payakarapopeta,",Coop,1250,Thandava,24201,Visakhapatnam,Thandava,Distt. Visakhapatnam
+AP,Andhra Pradesh,13,Shri Vijayarama Gajapati,Coop,1250,Vijayarama,24301,Visakhapatnam,Srungavvarapukota,"Coop. Sugars Ltd., Kumaram, Tal. Srungavvarapukota, Bhimasinghi, Distt. Visakhapatnam"
+AP,Andhra Pradesh,14,Amadavalasa Coop.,Coop,1000,Amadavalasa,23801,Srikakulam,Amadavalasa,"Agricultural & Industrial Society Ltd., Amadalvalasa, Distt. Srikakulam"
+AP,Andhra Pradesh,15,Varalakshmi Sugars Ltd.,Pvt,2500,Varalakshmi,44901,Srikakulam,Varalakshmi,Sankil in Rigidi Amadalavalasa Mandal Distt. Srikakulam.
+AP,Andhra Pradesh,16,The KCP Sugar & Industries,Pvt,6000,Vuyyuru,26001,Krishna,Vuyyuru,Corpn. Ltd. Vuyyuru Distt. Krishna.
+AP,Andhra Pradesh,17,The KCP Sugar & Industries,Pvt,2500,Lakshmipuram,26101,Krishna Delta Suagar Ltd                P,Lakshmipuram,"Corpn. Ltd., Lakshmipuram, Distt. Krishna Delta Suagar Ltd                Pvt .   1250 18                                                   Hanuman       24601 Hanuman Junction, Distt. Krishna"
+AP,Andhra Pradesh,19,"The Nizam Sugar Factory Ltd., Shakarnagar,",P.S,4572,Shankarnagar,23601,Nizamabad,Shankarnagar,Distt. Nizamabad
+AP,Andhra Pradesh,20,The Nizamabad Coop. Sugar,Coop,1016,Nizamabad,23701,Nizamabad,Nizamabad,"Factory Ltd., Nizamabad Distt. Nizamabad."
+AP,Andhra Pradesh,21,"Gayatri Sugar Pvt. Ltd. Adluryellareddy,",Pvt,2500,NCS Gayatri,44601,Nizamabad,Sadashivnagar,Teh. Sadashivnagar Distt. Nizamabad.
+AP,Andhra Pradesh,22,"The Chittoor Coop. Sugar Ltd., Chittoor, P.O.",Coop,1600,Chittoor,25301,Chittoor,Chittoor,"Tsavatepalli, Distt. Chittoor"
+AP,Andhra Pradesh,23,Shri Venketashwara Coop.,Coop,1250,Tirupati,25401,Chittoor,Tirupati,"Sugar Factory Ltd., Gazulamandayam (Tirupati), Renigunta, Distt. Chittoor"
+AP,Andhra Pradesh,24,Shree Vaani Sugars &,Pvt,2500,Kummaranatham,34901,Chittoor,Kummaranatham,"Industries Ltd., Kummaranatham, Distt. Chittoor"
+AP,Andhra Pradesh,25,"Prudential Mouli Sugars Ltd., At Nindra Village",Pvt,2500,Nindra,42601,Chittoor,Nindra Mandal,"Teh. Nindra Mandal, Distt. Chittoor"
+AP,Andhra Pradesh,26,Sudalagunta Sugars Ltd.,Pvt,2500,Mayura Nagar,43601,Chattor,Mayura Nagar,Butchinaidu Kandriga Distt. Chattor.
+AP,Andhra Pradesh,27,"Trident Sugar Factory Ltd.,P.O. Didgi,",P.S,2500,Zaheerabad,23602,Medak,Zaheerabad,"Tal. Zaheerabad, Distt. Medak"
+AP,Andhra Pradesh,28,The Nizam Sugar Factory Ltd.,P.S,1250,Medak,23608,Medak,Medak,Distt. Medak
+AP,Andhra Pradesh,29,"Ganapati Sugar Industries Ltd., Kulubgur,",Pvt,2500,Sangareddy,44701,Medak,Sangareddy,"Sangareddy Mandal, Distt. Medak"
+AP,Andhra Pradesh,30,"The Nizam Sugar Factory Ltd., Miryalguda,",P.S,2500,Miryalguda,23603,Nalgonda,Miryalguda,Distt. Nalgonda
+AP,Andhra Pradesh,31,"The Cuddapah coop. Sugar Ltd., Tal. Daulatapuram,",Coop,1250,Cuddapah,24801,Cuddapah,Cuddapah,Distt. Cuddapah
+AP,Andhra Pradesh,32,The Kovur Coop. Sugar,Coop,1250,Kovur,25201,Nallore,Kovur,"Factory Ltd., Kovur, distt. Nallore"
+AP,Andhra Pradesh,33,Gayatri Sugar Complex Ltd.,Pvt,2500,G.S. Complex,43801,Nellore,G.S. Complex,Prabhagiri Patnam Podalakur Mandal Distt. Nellore.
+AP,Andhra Pradesh,34,"Empee Sugars & Chemicals Ltd., Ayyappareddy Palam,",Pvt,2500,Naydupetta,34401,Nellore,Naydupetta,"Naidupet Mandalam, Distt. Nellore"
+AP,Andhra Pradesh,35,Nizam Deccan Sugars Ltd.,Pvt,2500,Metpalli,23605,Karimnagar,Metpalli,"P.O. Metpalli, Distt. Karimnagar"
+AP,Andhra Pradesh,36,Sree Rayalseema Sugar & Energy Pvt. Ltd.,Pvt,1250,Nandyal,24901,Kurnool,Nandyal,"P.O. Ponnapuram, Nandyal, Dist. Kurnool"
+AP,Andhra Pradesh,37,Krebs Bio Chemicals and Industries Ltd,Pvt,1250,Tenali,25101,Guntur,Tenali,"Coop. Sugars Ltd., Tenali, Distt. Guntur"
+AP,Andhra Pradesh,38,"The Nagarjuna Coop. Sugars Ltd., Guruzala,",Coop,1250,Nagarguna,25001,Guntur,Nagarguna,Distt. Guntur
+AP,Andhra Pradesh,39,Mudhucon Sugars Ltd.,Pvt,1250,Palair,24701,Khammam,Palair,"Rajeshwarapuram, Distt. Khammam"
+AP,Andhra Pradesh,40,Kakatiya Cement and Industries Ltd,Pvt,2500,Kallur,34301,Khammam,Kallur Mandal,"Peruvuncha, Teh. Kallur Mandal, Distt. Khammam"
+AP,Andhra Pradesh,41,NCS Sugars Ltd.,Pvt,2500,Latchayyapeta,23609,Vizianagaram,Latchayyapeta,"P.B. No.1, Khairatabad, Hyderabad At Lakshayyapeta, Distt. Vizianagaram"
+AP,Andhra Pradesh,42,Sagar Sugars & Allied Products Ltd.,Pvt,2500,Nelavoy,55401,Chittoor,Nelavoy,"Nelavoy, Sri Rangrajapuram Mandal, Distt.-Chittoor"
+AP,Andhra Pradesh,43,M/s.GSR Sugars Pvt. Ltd.,Pvt,2500,Maagi,59201,Nizamabad,Maagi,"Maggi, Nizam Sagar Kandal, Distt.- Nizamabad (A.P.)"
+AP,Andhra Pradesh,44,M/s Krishna Meri Sugar Ltd,Pvt,2500,,,Mahaboodnagar,Kothakoda,"Ramakrishnapur, Mandal Kothakoda, Distt-Mahaboodnagar"
+KA,Karnataka,1,Pandavapura SSK Ltd.,Coop,1500,Pandavapura,26501,Mandya,Pandavapura,"Pandavapura, Distt. Mandya"
+KA,Karnataka,2,Mysore Sugar Co. Ltd.,P.S,5000,Mandya,26201,Mandya Chamundeshwari Sugars Ltd,Mandya,"Mandya, Distt. Mandya Chamundeshwari Sugars Ltd.,"
+KA,Karnataka,3,,Pvt,4000,Chamundeshwari,28101,Mandya Coramandal Sugars Ltd,Madur,"K.M. Doddi, Tal. Madur, Distt. Mandya Coramandal Sugars Ltd.,"
+KA,Karnataka,,"Makkavalli,Tal.-Krishnarajpet",Pvt,2500,Makkavalli,49901,Mandya,Makkavalli,Distt.-Mandya
+KA,Karnataka,5,The India Sugar &,Pvt,2000,Hospet,28501,Bellary,Hospet,"Refineries Ltd., P.O. Chitwadgi, Hospet, Distt. Bellary"
+KA,Karnataka,6,The Sundri Sugar Ltd,Pvt,1219,Sundari,27201,Bellary,Sundari,"P.O. Kampli Sugar Factory, Distt. Bellary"
+KA,Karnataka,7,"Siruguppa Sugars & Chemicals Pvt. Ltd.,",Pvt,1250,Siruguppa,28601,Bellary,Siruguppa,"Siruguppa Taluk, Distt. Bellary"
+KA,Karnataka,8,Shamanur Sugars Ltd.,Pvt,2500,Shamanur,49801,Bellary,Harapanahalli,"Duggavathi,Tk.Harapanahalli, Distt.-Bellary"
+KA,Karnataka,9,"Salarjung Sugar Mills Ltd., Munirabad,",Pvt,1016,Munirabad,28201,Raichur,Munirabad,Distt. Raichur
+KA,Karnataka,10,Gangavati Sugars Ltd.,P.S,2500,Gangavati,26301,Raichur,Gangawati,"Pragatinagar, Tal. Gangawati, Distt. Raichur"
+KA,Karnataka,11,The Ugar Sugar Works Ltd.,Pvt,7500,Ugarkhurd,28401,Belgaum,Ugarkhurd,"Ugarkhurd, Distt. Belgaum"
+KA,Karnataka,12,Shri Malaprabha Coop.,Coop,3500,Malalprabha,26801,Belgaum,Malalprabha,"Sugar Factory Ltd., Muguthan Hubli, Distt. Belgaum"
+KA,Karnataka,13,Shree Doodhaganga Krishna,Coop,4100,Chikodi,26901,Belgaum,Chikodi,"SSK Niyamit, Chikodi, Distt. Belgaum"
+KA,Karnataka,14,Raibag SSK Niyamit,Coop,2500,Raibag,27001,Belgaum,Raibag,"Taluk Raibag, Distt. Belgaum"
+KA,Karnataka,15,The Ghataprabha SSK Niyamit,Coop,1250,Gokak,27101,Belgaum,Gokak,"Gokak, Distt. Belgaum"
+KA,Karnataka,16,"Shri Halasidhanath SSK Ltd., Nipani, Teh. Chikodi,",Coop,1250,Nipani,26601,Belgaum,Nipani,Distt. Belgaum
+KA,Karnataka,17,Shri Hiranyakeshi SSK,Coop,5300,Sankeshwar,26701,Belgaum,Sankeshwar,"Niyamit, Sankeshwar, Distt. Belgaum"
+KA,Karnataka,18,Shri Bhagyalaxmi SSK Ltd.,Coop,2500,Kupatgiri,40601,Belgaum,Kupatgiri,"Mansapur, Taluk, Khanapur, Distt. Belgaum"
+KA,Karnataka,19,Tungbhadra Sugar Works,Pvt,2500,Shimga,28301,Shimoga,Shimga,"Factory Ltd., Hiriyur, Distt. Shimoga"
+KA,Karnataka,20,Mysore Paper Mills Ltd.,P.S,2500,Bhadravati,26401,Shimoga,Bhadravati,"Bhadravati, Distt. Shimoga"
+KA,Karnataka,21,Gauribidanaur SSK Ltd.,Coop,1270,Gauribidanaur,27301,Kolar,Gauribidanaur,"Gauribidanaur, Distt. Kolar"
+KA,Karnataka,22,Bidar SSK Ltd.,Coop,3600,Bidar,27401,Bidar,Bidar,"Hallikhed, Distt. Bidar"
+KA,Karnataka,23,Vanivilasa Coop. Sugar,Coop,1250,Vanivilasa,27501,Chitradurga,Vanivilasa,"Factory Ltd., Hiriyur, Distt. Chitradurga"
+KA,Karnataka,24,Bhadra SSK Niyamit,Coop,1250,Bhadra,27601,Chitradurga,Davangere,"Doddabathi, Taluk Davangere, Distt. Chitradurga"
+KA,Karnataka,25,Davangere Sugar Co. Ltd.,Pvt,2500,Devangere,28701,Chidradurga,Devangere,"Davangere, Kukkavada, Distt. Chidradurga"
+KA,Karnataka,26,"The Godavari Bio Refineries Ltd., Sameerwadi, Mudhol,",Pvt,6800,Sameerwadi,17203,Bijapur,Sameerwadi,Distt. Bijapur
+KA,Karnataka,27,Nandi SSK Ltd.,Coop,2500,Bijjapur,35401,Bijapur,Bijjapur,"Near Chikka Galagali, Distt. Bijapur"
+KA,Karnataka,28,Rayatara SSK Niyamit.,Coop,2500,Rannanagar,45601,Bijapur,Mudhol,Rannanagar TK. Mudhol Distt. Bijapur.
+KA,Karnataka,29,Maheshwara Sugars Ltd.,Pvt,2500,Kollegal,28801,Mysore,Kollegal,"Kollegal, Distt. Mysore"
+KA,Karnataka,30,Bannari Amman Sugars Ltd.,Pvt,3400,Bas,30902,Mysore,Nanjangud,"Alaganchi Village, Tal. Nanjangud, Distt. Mysore"
+KA,Karnataka,31,Shreerama SSK Ltd.,Coop,1250,K.R. Nagar,27701,Mysore,K.R. Nagar,"Chunchanakatte, K.R. Nagar, Distt. Mysore"
+KA,Karnataka,32,"Karnataka SSK Ltd., Haveri",Coop,1250,Haveri,27801,Dharwad,Haveri,Distt. Dharwad
+KA,Karnataka,33,The Hemavathy SSK Ltd.,Coop,1250,Hemavathi,27901,Hassan,Hemavathi,"Hassan, Distt. Hassan"
+KA,Karnataka,34,Dakshina Kannada Sahakari,Coop,1250,Bramawar,28001,South Kanara,Bramawar,"S. karkhana Ltd., Mangalore, Tal. & Distt. South Kanara"
+KA,Karnataka,35,"SSK Niyamit, Teh. Aland",Coop,1250,Aland,32501,Gulburga,Aland,Distt. Gulburga
+KA,Karnataka,36,Renuka Sugars Ltd.,Pvt,2500,Manoli,50201,Belgaum,Sawadathi,"Manoli, Tal. Sawadathi Distt. Belgaum"
+KA,Karnataka,37,"Prabhulingeshwar Sugar Works Ltd.,Siddapur,Tk.-Jamkhandi,",Pvt,2500,Siddapur,50301,Bagalkot,Siddapur,Distt.-Bagalkot
+KA,Karnataka,38,Jamkhandi Sugars Ltd.,Pvt,2500,Jamdhlandi,45401,Bijapur,Jamkhandi,"Hirapadasalagi,Teh.-Jamkhandi, Distt.-Bijapur"
+KA,Karnataka,39,Nirani Sugar Ltd.,Pvt,500,Nirani(Mudhol),51901,Bagalkot,Nirani(Mudhol),Mudhol Distt. Bagalkot.
+KA,Karnataka,40,"Athani Farmers Sugar Factory Ltd., Madabhavi village,",Pvt,2500,Madabhavi,52004,Belgaum. Venkateshwara Power Project,Athani,"Tk. Athani, Distt. Belgaum. Venkateshwara Power Project"
+KA,Karnataka,41,"Ltd., Bedakilal, TK Chikodi,",Pvt,3500,Venkateshwara,52002,Belgaum,Venkateshwara,Distt Belgaum.
+KA,Karnataka,42,Naranja SSK Ltd.,Coop,2500,Imampur,40701,Bidar,Imampur,"Village Chillerai, Distt. Bidar."
+KA,Karnataka,43,Krishna SSK Ltd.,Coop,2500,(Krishna) Athani sugar,40501,Belgaum,(Krishna) Athani sugar,"Kokatnur, The. Athani, Distt. Belgaum."
+KA,Karnataka,44,Gem Sugars Ltd.,Pvt,2500,GEM Sugars,54201,Bagalkot,GEM Sugars,"Kundargi, Biligi Distt. Bagalkot."
+KA,Karnataka,45,"Mahatma Gandhi SSK Ltd., Bhalki, Bidar",Coop,2500,Bhalki,54701,,Bhalki,
+KA,Karnataka,46,Dnyanyogi Shri Shiv Kumar,Pvt,2500,Herebevanur,54601,,Herebevanur,"Swamiji Sugar Ltd., Hirebenur, TK, Indi, Distt:-Bijapur"
+KA,Karnataka,47,SCM Sugars Ltd.,Pvt,3500,KOPPA,55501,,KOPPA,"Koppa, Maddur, Mandya."
+KA,Karnataka,48,"M/s Bhavani Khandsari Sugars Ltd., Baroor,",Pvt,1000,Baroor,55901,Bidar,Baroor,Distt. Bidar
+KA,Karnataka,49,M/s Gokak Power &,Pvt,1250,Hunashayal,56001,,Hunashayal,"Distilleries Ltd., Hemashyal P.G. Gokak, Belgaum."
+KA,Karnataka,50,M/s Bilagi Sugar Mills,Pvt,2500,Badagandi,57001,,Badagandi,"Badagandi, Bilagi Bagalkot."
+KA,Karnataka,51,M/s Shri Someshwar SSK,Coop,2500,Siddasamudra,57301,Belgaum,Siddasamudra,"N. Bailhongal, Bailhongal, Distt. Belgaum."
+KA,Karnataka,52,M/s Badami Sugars Ltd,Pvt,2500,Badami,58401,Bagalkot Karnataka,Badami,"At & P.O. Badami, Distt. Bagalkot Karnataka. (A.P)"
+KA,Karnataka,53,Shree Renuka Sugars Ltd.,Pvt,4000,Havalga,58501,Gulbarga,Afzalpur,"Havalga, Tk. Afzalpur, Distt: Gulbarga, Karnataka."
+KA,Karnataka,54,Shree Renuka Sugars Ltd.,Pvt,5000,Buralatti,58801,Belgaum,Athani,"Buralatti, Tk. Athani Distt: Belgaum, Karnataka"
+KA,Karnataka,55,M/s Sadashiwa Sugar Ltd.,Pvt,3500,Sadashiva,61301,,Sadashiva,Nagaral-Nainegale Teh:- & Distt:- Bagalkot
+KA,Karnataka,56,SPR Sugar Pvt Ltd.,Pvt,2500,SPR Sugar,59901,,Ramanajnan,"Kanchugarnahalle Bedati Hoble, TK-Ramanajnan Distt:- Banglore"
+KA,Karnataka,57,M/s GMR Industries Ltd.,Pvt,3500,Hullati,61201,Uttara Kannada,Hullati,"Hullatti, P.O.- Haliyali, Distt- Uttara Kannada"
+KA,Karnataka,58,M/s Indian Cane Power Ltd.,Pvt,2500,Uttur,61601,,Uttur,"Uttur, Teh:- Needhol, Distt:- Bagalkot"
+KA,Karnataka,59,M/s Vishwandh Sugars Ltd.,Pvt,2500,Bellad-Bagewadi,62101,Belgum,Hakkeri,"Bolled- Bagarwadi, TK-Hakkeri, Distt- Belgum, Karnataka"
+KA,Karnataka,60,M/s GMR Industries Ltd.,Pvt,2500,Khanpet,62601,,Khanpet,"Lesse of Shree Dhanlaxmi SSK Niyamit, Khanajet,TK, Ramlung, Distt:- Belgum"
+KA,Karnataka,61,Shree Kedarnath Sugar & Agro,Pvt,2500,Kedar Sugar,62501,,Kedar Sugar,"(P) Ltd., Jalagero, Post-Kerkamatti Teh:- Badani, Distt:- Bagalkot"
+KA,Karnataka,62,The Ugar Sugar Works Ltd.,Pvt,2500,Malli,62701,,Tewangli,"Malle, Post- Yadrami, TK-Tewangli, Distt:- Gulbanga"
+KA,Karnataka,63,M/s Indian Sugar Mfg.Co.Ltd,Pvt,2500,Havinal,63501,,Indi Disstt,"Havinal, TK-Indi Disstt:- Bijapur, Karnataka"
+KA,Karnataka,64,M/s. Mrudagiri SSK Ltd,Coop,2500,,,Gadag,,"Gangapur , Murdgiri Distt. Gadag"
+KA,Karnataka,65,"M/s. Core Green Sugar & Fuels Pvt Ltd., Tumkur,",Pvt,2500,,,Yadgir,Shahpur,"Tal-Shahpur, Distt-Yadgir,"
+TN,Tamil Nadu,1,EID Parry(India)Ltd.,Pvt,3800,Pugalur,25802,Tiruchirapalli,Pugalur,"P.O. Pugalur Sugar Factory, Distt. Tiruchirapalli"
+TN,Tamil Nadu,2,"EID Parry(India)Ltd. Ltd., Pettaivayasalai,",Pvt,2500,Cauvery,30301,Tiruchirappali,Cauvery,Distt. Tiruchirappali
+TN,Tamil Nadu,3,"Kothari Sugars & Chemicals Ltd., Kattur, Lalgudi,",Pvt,2900,Lalgudi,28602,Tiruchirappali,Lalgudi,Distt. Tiruchirappali
+TN,Tamil Nadu,4,"Perambalur Sugar Mills Ltd., Eraiyur, Taluka",P.S,3000,Perambalur,28902,Tiruchirapalli,Perambalur,"Perambalur, Distt. Tiruchirapalli"
+TN,Tamil Nadu,5,EID Parry (India) Ltd.,Pvt,5300,Nellikuppa,30401,South Arcot,Nellikuppa,"Nellikuppam, Distt. South Arcot"
+TN,Tamil Nadu,6,Rajshree Sugars & Chemicals,Pvt,2500,,,South Arcot,,"Mundiappakkam, Distt. South Arcot"
+TN,Tamil Nadu,7,Shree Ambika Sugars Ltd.,Pvt,5700,Ambika,30601,South Arcot,Ambika,"Pennadam, Distt. South Arcot"
+TN,Tamil Nadu,8,Kallakurichi Coop. Sugar,Coop,2000,Kallakurichi,29401,South Arcot,Kallakurichi,"Mills Ltd., P.O. Moongilthuripattu, Tal. Kallakurichi, Distt. South Arcot"
+TN,Tamil Nadu,9,The Kallakurichi-II Coop.,Coop,2500,Kanchirayapalay,29402,Villupuram R.P,Kallakurichi,"Sugar Mills Ltd., Kachirayapalayam, Taluka Kallakurichi, Distt. Villupuram R.P."
+TN,Tamil Nadu,10,Chengalrayan Coop. Sugar,Coop,3000,Ullundarpet,29501,South Arcot,Ullundarpet,"Mills Ltd., Periyasevalai, Ulundarpet Taluk, Distt. South Arcot"
+TN,Tamil Nadu,11,M.R. Krishnamurthy Coop.,Coop,2500,Sethiathope,33001,South Arcot,Chidambaram,"Sugar Mills Ltd., Sethiathope, Teh. Chidambaram, Distt. South Arcot"
+TN,Tamil Nadu,12,"Tamil Nadu Sugar Corpn. Ltd., Pandiarajapuram,",P.S,1250,Madura,28903,Madurai,Madura,Distt. Madurai
+TN,Tamil Nadu,13,The National Coop. Sugar,Coop,2500,Allanganalur,30101,Madurai,Allanganalur,"Mills Ltd., Metupatti, Alanganallur, Distt. Madurai"
+TN,Tamil Nadu,14,"Rajshree Sugars & Chemicals Ltd., Periyakulam,",Pvt,2500,Rajshree,32801,Madurai,Rajshree,Distt. Madurai
+TN,Tamil Nadu,15,"Amravathi Coop. Sugar Mills Ltd., Krishnapuram,",Coop,2000,Amravati,30001,Coimbatore,Amravati,Distt. Coimbatore
+TN,Tamil Nadu,16,"The Thiru Arooran Sugars Ltd., Kollumangudi Village",Pvt,2500,Thiruarroram,30201,,Thiruarroram,"in Peralam/Agarathirumalam Firka in Nannilam Taluk, Nagai Quid-e-Milleth Distt."
+TN,Tamil Nadu,17,"Arignar Anna Sugar Mills Ltd., Kurungulam,",P.S,2500,Thanjavur,28901,Thanjavur,Thanjavur,Distt. Thanjavur
+TN,Tamil Nadu,18,Nadippisai Pulavar K.R.,Coop,3500,Mayiladuthurai,29001,Thanjavur,Mayiladuthurai,"Ramasamy Sugar Mills Ltd., Mayiladuthurai, Distt. Thanjavur"
+TN,Tamil Nadu,19,Thiru Arooran Sugars Ltd.,Pvt,5000,Thirumandakudi,30202,Thanjavur,Thirumandakudi,"Papanasam, Distt. Thanjavur"
+TN,Tamil Nadu,20,Shee Ambika Sugars Ltd.,Pvt,2500,Kottur,30602,Thanjavur,Kottur,Kottur T.K.Thiruvidaimaruthur Distt.Thanjavur.
+TN,Tamil Nadu,21,"The Ambur Coop. Sugar Mills Ltd., Vadapudupet, Ambur,",Coop,2200,Ambur,29101,North Arcot,Ambur,Distt. North Arcot
+TN,Tamil Nadu,22,Tirupattur Coop. Sugar,Coop,1250,Tirupattur,29301,North Arcot,Tirupattur,"Mills Ltd., Kothandapatti Village Vaniambadi Taluk, Distt. North Arcot"
+TN,Tamil Nadu,23,The Vellore Coop. Sugar,Coop,2500,Vellore,29201,North Arcot,Vellore,"Mills Ltd., Ammundi, P.O. Vellore Sugar Mills Distt. North Arcot"
+TN,Tamil Nadu,24,Tamil Nadu Coop. Sugar,Coop,2500,Cheyyar,33401,North Arcot,Cheyyar,"Federation Ltd., Cheyyar/Wandewash, Distt. North Arcot"
+TN,Tamil Nadu,25,"Dharani Sugars & Chemicals Ltd., Karaipoondi, Tak.",Pvt,2500,Pollur,32603,Thiruvannamalai Sambuvarayar,Pollur,"Polur, Distt. Thiruvannamalai Sambuvarayar"
+TN,Tamil Nadu,26,The Madurantakam Coop.,Coop,1750,Madurantakam,29601,Chengalpattu,Madurantakam,"Sugar Mills Ltd., Padalam, Distt. Chengalpattu"
+TN,Tamil Nadu,27,S.V. Sugar Mills Ltd.,Pvt,2500,Palalyaseevaram,43501,Chegalpattu MGR,Palalyaseevaram,"Waljabad Firka, Distt. Chegalpattu MGR"
+TN,Tamil Nadu,28,Tiruttani Coop. Sugar,Coop,2500,Tiruttani,29701,Chgengalpattu,Tiruttani,"Mills Ltd., Tiruttani Distt. Chgengalpattu"
+TN,Tamil Nadu,29,The Sakhti Sugars Ltd.,Pvt,6000,Sakthi,30801,Periyar,Sakthi,"Sakhtinagar, P.O. Erode, Distt. Periyar"
+TN,Tamil Nadu,30,Bannari Amman Sugars Ltd.,Pvt,2500,Bannari Aman,30901,Periyar,Bannari Aman,"Village Alathukombai, Sathyamanglam, Distt. Periyar"
+TN,Tamil Nadu,31,"The Salem Coop. Sugar Mills Ltd., Mohanur,",Coop,2500,Salem,29801,Salem,Salem,Distt. Salem
+TN,Tamil Nadu,32,"Ponni Sugars & Chemicals Ltd., Pallipalayam,",Pvt,2500,Ponni,30701,Salem,Tiruchengode,"Tal. Tiruchengode, Distt. Salem"
+TN,Tamil Nadu,33,Dharmapuri,Coop,2500,Dharampuri,29901,Coop. Sugar Mills Ltd,Dharampuri,"Distt. Coop. Sugar Mills Ltd., Thimmanahalli Palacode, Distt. Dharamapuri"
+TN,Tamil Nadu,34,Subramania Shiva Coop.,Coop,2500,Alapuram,35001,Dharmapuri,Harur,"Sugar Mills Ltd., Teh. Harur, Distt. Dharmapuri"
+TN,Tamil Nadu,35,"Dharani Sugars & Chemicals Ltd., Tal. Sivagiri,",Pvt,2500,Dharani,32601,Tirunelveli,Dharani,Distt. Tirunelveli
+TN,Tamil Nadu,36,Sakhti Sugars Ltd.,Pvt,2500,Shivganga,30802,Pasumpan Muthuraalingam,Sivganga,"Tal. Sivganga, Distt. Pasumpan Muthuraalingam"
+TN,Tamil Nadu,37,EID Parry (I) Ltd.,Pvt,2500,Aranthangi,50501,Puddukotai,Aranthangi,"Arantangi, Distt.-Puddukotai"
+TN,Tamil Nadu,38,"Arunachalam Sugar Mlills Ltd., Malapambady Village.",Pvt,2500,Arunachalam Sugar,51801,Tiruvannamalai,Arunachalam Sugar,TK. & Distt. Tiruvannamalai
+TN,Tamil Nadu,39,M/s. Kothari Sugars & Chemicals Ltd.,Pvt,3500,Sathamangalam,59001,Permablur,Ariyalur,"Sathmanglam,Tk.Ariyalur, Distt.- Permablur"
+TN,Tamil Nadu,40,M/s Sakthi Sugars Ltd. Poondurai,Pvt,7500,Modakurichi,59801,Erode,Modakurichi,"Semur, Tk. & Distt. Erode"
+TN,Tamil Nadu,41,"M/s Rajshree Sugars & Chemicals & Ltd.,",Pvt,3500,Semmedu,61801,Villupuram,Gingee,"Semmedu, TK-Gingee, Distt- Villupuram"
+TN,Tamil Nadu,42,M/s. Dharani Sugars & Chemicals Ltd.,Pvt,2500,Kalayanallur,63701,,Villupuram,"Kalayanallur, Sunkaraparam, Tk- Villupuram"
+TN,Tamil Nadu,43,M/s. Dhanlakshmi Srinuvasan Sugars,Pvt,2500,Udumbiyam,64001,,Udumbiyam,"Pvt Ltd., Distt:- Perambalur"
+TN,Tamil Nadu,44,M/s. Bannari Aman Sugars Ltd.,Pvt,2500,Tiruvannamalai,64101,,Thandarambatte,"Tiruvanmmali, TK-Thandarambatte, Distt:- Tiruvannanalai, TN"
+TN,Tamil Nadu,45,M/s. Empee Sugars & Chemicals Ltd.,Pvt,2500,Idaikkal,64201,,Ambasamundram,"Idussal, TK-Ambasamundram, Distt:- Tirunelveli"
+MP,Madhya Pradesh,1,The Gwalior Sugar Co. Ltd.,Pvt,1500,Dabra,9601,Gwalior,Dabra,"Dabra, Distt. Gwalior"
+MP,Madhya Pradesh,2,Jaora Sugar Mills,P.S,1016,Jaora,10001,Ratlam,Jaora,"Jaora, Distt. Ratlam"
+MP,Madhya Pradesh,3,The Bhopal Sugar Industries Ltd.,Pvt,2500,Sehore,9901,Sehore,Sehore,Distt. Sehore
+MP,Madhya Pradesh,4,The Jiwaji Rao Sugar Co. Ltd.,Pvt,559,Dalauda,9701,Mandsour,Dalauda,Distt. Mandsour
+MP,Madhya Pradesh,5,M.P. State Industries,P.S,500,Mohidpur,9801,Ujjain,Mohidpur,"Corpn. Ltd., P.O. Mohidpur Road, Distt. Ujjain"
+MP,Madhya Pradesh,6,Morena Mandal SSK Ltd.,Coop,1250,Morena,9301,Morena,Morena,"Kailaras, Distt. Morena"
+MP,Madhya Pradesh,7,Malwa SSK Ltd.,Coop,1250,Barlai,9401,Indore,Barlai,"Barlai (Kashipara), Distt. Indore"
+MP,Madhya Pradesh,8,Navalsingh SSK Maryadit,Coop,1250,Navalnagar,9501,Khandwa,Navalnagar,"Naval Nagar, Durhanpur, Distt. Khandwa"
+MP,Madhya Pradesh,9,Girdhari Lal Sugar &,Pvt,2500,Khalburg,37201,Khargone,Thikri,"Allied Industries Ltd., Teh. Thikri, Distt. Khargone"
+MP,Madhya Pradesh,10,"Jawaharlal Nehru Sahakari Soot Mill Ltd.,Sarvardevla,",Coop,2500,Khargaon,51701,Khargaone,Khargaon,Distt.-Khargaone
+MP,Madhya Pradesh,11,Krishak SSK Maryadit,Coop,2500,Kharshik,51201,Guna,Raghogarh,"Naryanpura,Teh.-Raghogarh, Distt.-Guna"
+MP,Madhya Pradesh,12,M/s Kareli Sugar Mills Pvt Ltd,Pvt,1250,Kareli,61001,,Kareli,"Gadarwana Road, Kareli, Distt:- Narsinghpur, M.P."
+MP,Madhya Pradesh,13,M/s Shakti Sugar Mills Pvt Ltd,Pvt,1250,Kodiya,62201,,Kodiya,"Kodiya, Tehsil:- Gadarwara, Distt:- Narsinghpur"
+MP,Madhya Pradesh,14,Ma Bhagwati Sugar Mills Ltd,Pvt,2500,Baktara,62401,,Baktara,"Balkana, Tehsil:- Budhni, Distt:- Sehore"
+MP,Madhya Pradesh,15,M/s Narmada Sugar Pvt Ltd,Pvt,1250,KHALBUJURG,37201,,KHALBUJURG,"Podar, Tehsil:- Saleechoka Distt:- Narsinghpur"
+MP,Madhya Pradesh,16,Ramdev Sugar (P) Ltd.,Pvt,2000,Thaini,63001,Hojhanabad,Bankhadi,"Dak Tahne, Tehsil-Bankhadi Distt-Hojhanabad"
+MP,Madhya Pradesh,17,M/s. Durga Khandari Sugar Mills Pvt Ltd,Pvt,800,Mendrana,63401,Barbana,Mendrana,Mendrana Distt-Barbana
+MP,Madhya Pradesh,18,M/s.Mahakaushal Sugar & Power (I) Ltd.,Pvt,2500,Bachai,63101,Narsinghpur,Bachai,"Bachai, Tal & Distt-Narsinghpur"
+CG,Chhattisgarh,1,Bhoramdev Sahakari Sakhar,Coop,2500,Bhoramdev,54301,Kavardha,Bhoramdev,"Utpadak Karkhana Maryadit, At, Tehsil & Distt. Kavardha"
+CG,Chhattisgarh,2,M/s Maa Mahamaya SSK Ltd.,Coop,2500,,,Sarguja,,"Ambikapur, Pratappur, Distt. Sarguja"
+CG,Chhattisgarh,3,M/s Danteshwari Maya SSK Maryadit,Coop,2500,,,Durg,Balod,"Karkbhat, Post-Sorar Tal-Balod, Distt-Durg."
+KL,Kerala,1,"The Travancore Sugar & Chemicals Ltd.,",Pvt,500,Tiruvalla,31401,Quilon,Tiruvalla,"Valanjavattam, P.O. Tiruvalla, Distt. Quilon"
+KL,Kerala,2,The Coop. Sugars Ltd.,Coop,1016,Chittur,31301,Palghat,Chittur,"Chittur, Menonpara, P.O. Distt. Palghat"
+PY,Puducherry,1,New Horizon Sugar Mills,Pvt,1500,New Horizon,31101,Pondicherry,New Horizon,"Pvt. Ltd., Sagrur (Aniyur) P.O. Kandamanglam, Distt. Pondicherry"
+PY,Puducherry,2,The Pondicherry Coop.        `,Coop,1250,Pondicherry,31001,,Pondicherry,"Sugar Mills Ltd., At Lingareddipalayam, Manndipat Commune"
+NL,Nagaland,1,Nagaland Sugar Mills Co. ` Ltd.,P.S,1000,Dimapur,23501,Kohima,Dimapur,Distt. Kohima
+GA,Goa,1,Sanjivani SSK Ltd.,Coop,1250,Tiska,31501,Goa,Tiska,"Dayanandnagar, Post Tiska, Distt. Goa."
+DN,Dadra and Nagar Haveli,1,Khand Udyog Mandali Ltd Surangi,Coop,1250,Surangi,64301,Dadra and Nagar Haveli,Surangi,"Regd. Office: Survey No.287/1, Village Surangi, Via Khadoli, Dapada Patelad, UT of Dadra & Nagar Haveli-396230"
