@@ -8,6 +8,7 @@ import {
   renderSurplusHeat,
   type HeatPoint,
 } from "../lib/biomassHeat";
+import { feedstockPopupHtml } from "../lib/feedstocks";
 import { INDIA_BOUNDS, INDIA_CENTER, circleRing, statesMatch } from "../lib/geo";
 import type { LayerKey } from "../lib/types";
 
@@ -300,6 +301,7 @@ export function FeasibilityMap({
     }
 
     if (layers.biomass) {
+      const catalog = biomass.feedstocks;
       const scoped = biomass.districts.filter((d) => regionFilter(d.state) && d.totalSurplusKtpa > 0);
       const points: HeatPoint[] = scoped.map((d) => ({
         lat: d.lat,
@@ -323,18 +325,46 @@ export function FeasibilityMap({
           { opacity: 1, interactive: false, pane: "heat" }
         ).addTo(groups.biomass);
       }
-      // Highlight selected districts as thin markers on top of heat (optional cues only).
-      for (const d of scoped.filter((x) => highlightDistrictIds.includes(x.id))) {
+      const highlightSet = new Set(highlightDistrictIds);
+      const stateScoped = Boolean(region && region !== "PAN India");
+      const inFocusCatchment = (lat: number, lon: number) => {
+        if (!focus || !radiusKm || radiusKm <= 0) return false;
+        const dlat = ((lat - focus.lat) * Math.PI) / 180;
+        const dlon = ((lon - focus.lon) * Math.PI) / 180;
+        const a =
+          Math.sin(dlat / 2) ** 2 +
+          Math.cos((focus.lat * Math.PI) / 180) *
+            Math.cos((lat * Math.PI) / 180) *
+            Math.sin(dlon / 2) ** 2;
+        const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return km <= radiusKm / 1.3;
+      };
+      // Avoid blanketing PAN India with 700+ dots; keep heat dominant, add crop popups
+      // for state views, catchment, and explicit highlights only.
+      const anchorRows = scoped.filter(
+        (d) =>
+          highlightSet.has(d.id) ||
+          stateScoped ||
+          inFocusCatchment(d.lat, d.lon)
+      );
+      for (const d of anchorRows) {
+        const highlighted = highlightSet.has(d.id);
         L.circleMarker([d.lat, d.lon], {
-          radius: 7,
-          color: "#2563eb",
-          weight: 2.5,
-          fillColor: "#2563eb",
-          fillOpacity: 0.85,
+          radius: highlighted ? 7 : 4,
+          color: highlighted ? "#2563eb" : "#166534",
+          weight: highlighted ? 2.5 : 1,
+          fillColor: highlighted ? "#2563eb" : "#22c55e",
+          fillOpacity: highlighted ? 0.85 : 0.3,
+          opacity: highlighted ? 1 : 0.55,
         })
           .bindPopup(
-            `<strong>${esc(d.district)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(0)} KTPA`
+            `<strong>${esc(d.district)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(1)} KTPA${feedstockPopupHtml(d.feedstocks, catalog, esc)}`,
+            { maxWidth: 280, className: "biomass-popup" }
           )
+          .bindTooltip(`${d.district}: ${d.totalSurplusKtpa.toFixed(0)} KTPA`, {
+            direction: "top",
+            opacity: 0.9,
+          })
           .addTo(groups.biomass);
       }
     }

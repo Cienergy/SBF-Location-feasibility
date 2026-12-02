@@ -5,6 +5,7 @@ import { FeasibilityMap } from "../components/FeasibilityMap";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { useData } from "../lib/DataContext";
 import { PAN_INDIA, assessLocation, suggestInState } from "../lib/feasibility";
+import { formatFeedstockLine } from "../lib/feedstocks";
 import { fmt } from "../lib/geo";
 import { bandClass, bandFromScore } from "../lib/scoreBand";
 import { areaLabel, hasTalukaCoverage } from "../lib/talukas";
@@ -156,7 +157,8 @@ export function SuggestPage() {
                       </em>
                     </span>
                     <span className="meta">
-                      bio {fmt(row.feasibility.biomassKtpa, 0)} · dem{" "}
+                      bio {fmt(row.feasibility.biomassKtpa, 0)} ·{" "}
+                      {formatFeedstockLine(row.unit.feedstocks, biomass.feedstocks, 2, 0)} · dem{" "}
                       {fmt(row.feasibility.demandKtpa, 0)} · comp {row.feasibility.competitorCount}
                     </span>
                   </button>

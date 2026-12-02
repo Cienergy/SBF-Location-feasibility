@@ -271,8 +271,41 @@ th {
   font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;
   color: var(--muted); position: sticky; top: 0; background: #fff;
 }
+td.crops-cell {
+  white-space: normal;
+  min-width: 11rem;
+  max-width: 18rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
 tr.clickable { cursor: pointer; }
 tr.clickable:hover { background: var(--accent-soft); }
+
+.leaflet-popup.biomass-popup .feed-pop {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid #e2e8e4;
+  font-size: 0.82rem;
+}
+.leaflet-popup.biomass-popup .feed-pop-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #1a2e24;
+}
+.leaflet-popup.biomass-popup .feed-pop ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.leaflet-popup.biomass-popup .feed-pop li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.12rem 0;
+}
+.leaflet-popup.biomass-popup .feed-pop li b { font-variant-numeric: tabular-nums; }
+.leaflet-popup.biomass-popup .feed-pop.muted { color: #6b7c72; }
 
 .inventory-panel { padding-bottom: 0.5rem; }
 .inventory-block {

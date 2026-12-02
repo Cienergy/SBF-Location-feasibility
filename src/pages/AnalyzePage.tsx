@@ -11,6 +11,7 @@ import {
   assessRegion,
   suggestInState,
 } from "../lib/feasibility";
+import { formatFeedstockLine } from "../lib/feedstocks";
 import { fmt } from "../lib/geo";
 import { bandClass, bandFromScore } from "../lib/scoreBand";
 import { areaLabel, hasTalukaCoverage, talukasForDistrict } from "../lib/talukas";
@@ -82,8 +83,13 @@ export function AnalyzePage() {
   const placeOrigin = useMemo(() => {
     if (mode !== "place") return null;
     if (selectedTaluka && selectedDistrict) {
+      const weight = selectedTaluka.weight;
       const surplus =
-        Math.round(selectedDistrict.totalSurplusKtpa * selectedTaluka.weight * 10) / 10;
+        Math.round(selectedDistrict.totalSurplusKtpa * weight * 10) / 10;
+      const feedstocks: Record<string, number> = {};
+      for (const [k, v] of Object.entries(selectedDistrict.feedstocks)) {
+        feedstocks[k] = Math.round(v * weight * 1e4) / 1e4;
+      }
       return {
         lat: selectedTaluka.lat,
         lon: selectedTaluka.lon,
@@ -94,6 +100,7 @@ export function AnalyzePage() {
         }),
         kind: "taluka" as const,
         surplusKtpa: surplus,
+        feedstocks,
       };
     }
     if (selectedDistrict) {
@@ -103,6 +110,7 @@ export function AnalyzePage() {
         label: `${selectedDistrict.district}, ${selectedDistrict.state}`,
         kind: "district" as const,
         surplusKtpa: selectedDistrict.totalSurplusKtpa,
+        feedstocks: selectedDistrict.feedstocks,
       };
     }
     return null;
@@ -368,9 +376,9 @@ export function AnalyzePage() {
                 ? region === PAN_INDIA
                   ? "PAN India inventory — national totals plus top sites (taluka where available)."
                   : "State inventory — statewide totals plus top sites (taluka where available)."
-                : placeOrigin?.kind === "taluka"
-                  ? `Taluka catchment — ${placeOrigin.label} · local surplus ~${fmt(placeOrigin.surplusKtpa, 0)} KTPA.`
-                  : `District catchment — ${placeOrigin?.label ?? "selected district"}.`}
+                : placeOrigin
+                  ? `${placeOrigin.kind === "taluka" ? "Taluka" : "District"} catchment — ${placeOrigin.label} · surplus ~${fmt(placeOrigin.surplusKtpa, 0)} KTPA · ${formatFeedstockLine(placeOrigin.feedstocks, biomass.feedstocks, 3, 0)}.`
+                  : "Pick a district or taluka to score a catchment."}
             {talukaCoverageNote ? ` ${talukaCoverageNote}` : ""}
           </p>
         </div>
@@ -482,6 +490,7 @@ export function AnalyzePage() {
                       <th>State</th>
                       <th>Rating</th>
                       <th>Biomass</th>
+                      <th>Crops / residues</th>
                       <th>Demand</th>
                       <th>Competitors</th>
                     </tr>
@@ -489,6 +498,12 @@ export function AnalyzePage() {
                   <tbody>
                     {topSites.map((row, i) => {
                       const band = bandFromScore(row.feasibility.score);
+                      const crops = formatFeedstockLine(
+                        row.unit.feedstocks,
+                        biomass.feedstocks,
+                        3,
+                        0
+                      );
                       return (
                         <tr
                           key={row.unit.id}
@@ -507,6 +522,9 @@ export function AnalyzePage() {
                             <strong className={`verdict ${bandClass(band)}`}>{band}</strong>
                           </td>
                           <td>{fmt(row.feasibility.biomassKtpa, 0)}</td>
+                          <td className="crops-cell" title={formatFeedstockLine(row.unit.feedstocks, biomass.feedstocks, 8)}>
+                            {crops}
+                          </td>
                           <td>{fmt(row.feasibility.demandKtpa, 0)}</td>
                           <td>{row.feasibility.competitorCount}</td>
                         </tr>

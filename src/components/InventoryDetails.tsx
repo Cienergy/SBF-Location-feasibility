@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { useData } from "../lib/DataContext";
+import { formatFeedstockLine } from "../lib/feedstocks";
 import { fmt } from "../lib/geo";
 import { bandClass, bandFromScore } from "../lib/scoreBand";
 import type { FeasibilityResult } from "../lib/types";
@@ -34,8 +36,11 @@ function Section({
 }
 
 export function InventoryDetails({ result }: Props) {
+  const { biomass } = useData();
+  const catalog = biomass?.feedstocks;
   const { inventory, mode, pillars } = result;
   const showDist = mode === "catchment";
+  const hasTalukaRows = inventory.districts.some((d) => d.taluka);
   const bioBand = pillars.find((p) => p.id === "biomass")?.score;
   const demBand = pillars.find((p) => p.id === "demand")?.score;
   const compBand = pillars.find((p) => p.id === "competition")?.score;
@@ -47,26 +52,37 @@ export function InventoryDetails({ result }: Props) {
         <p>Expand each layer to see the concrete sites behind High / Med / Low</p>
       </header>
 
-      <Section title="Biomass districts" count={inventory.districts.length} bandScore={bioBand} defaultOpen>
+      <Section
+        title={hasTalukaRows ? "Biomass areas" : "Biomass districts"}
+        count={inventory.districts.length}
+        bandScore={bioBand}
+        defaultOpen
+      >
         {inventory.districts.length === 0 ? (
-          <p className="muted">No district surplus rows in scope.</p>
+          <p className="muted">No biomass surplus rows in scope.</p>
         ) : (
           <div className="table-wrap compact">
             <table>
               <thead>
                 <tr>
+                  {hasTalukaRows ? <th>Taluka</th> : null}
                   <th>District</th>
                   <th>State</th>
                   <th>Surplus KTPA</th>
+                  <th>Crops / residues</th>
                   {showDist ? <th>Distance</th> : null}
                 </tr>
               </thead>
               <tbody>
                 {inventory.districts.map((d) => (
                   <tr key={d.id}>
+                    {hasTalukaRows ? <td>{d.taluka || "—"}</td> : null}
                     <td>{d.district}</td>
                     <td>{d.state}</td>
                     <td>{fmt(d.totalSurplusKtpa, 1)}</td>
+                    <td className="crops-cell" title={formatFeedstockLine(d.feedstocks, catalog, 8)}>
+                      {formatFeedstockLine(d.feedstocks, catalog, 3)}
+                    </td>
                     {showDist ? <td>{fmt(d.distKm, 1)} km</td> : null}
                   </tr>
                 ))}

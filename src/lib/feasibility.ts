@@ -1,3 +1,4 @@
+import { formatFeedstockLine, sumFeedstocks } from "./feedstocks";
 import { roadDistanceKm } from "./geo";
 import type {
   BiomassDataset,
@@ -92,6 +93,9 @@ function scoreFromInventory(args: {
   else if (biomassKtpa > 0) bioPts = 28;
   if (millCount >= 3) bioPts = Math.min(100, bioPts + 8);
 
+  const cropMix = formatFeedstockLine(sumFeedstocks(args.inventory.districts), null, 3, 0);
+  const cropDetail = cropMix !== "—" ? ` · ${cropMix}` : "";
+
   const biomassPillar: FeasibilityPillar = {
     id: "biomass",
     label: "Biomass supply",
@@ -103,7 +107,7 @@ function scoreFromInventory(args: {
         : bioPts >= 45
           ? "Adequate surplus"
           : "Thin feedstock catchment",
-    detail: `${biomassKtpa.toFixed(0)} KTPA district surplus · ${millCount} sugar mills`,
+    detail: `${biomassKtpa.toFixed(0)} KTPA surplus${cropDetail} · ${millCount} sugar mills`,
   };
 
   let demPts = 0;
