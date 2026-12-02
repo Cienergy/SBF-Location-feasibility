@@ -139,47 +139,83 @@ export function AnalyzePage() {
       label: catchmentOrigin.label,
       radiusKm,
       biomass,
-      units,
       demand,
       competitors,
       sugarMills,
     });
-  }, [
-    catchmentOrigin,
-    useRegionInventory,
-    biomass,
-    units,
-    demand,
-    competitors,
-    sugarMills,
-    radiusKm,
-  ]);
+  }, [catchmentOrigin, useRegionInventory, biomass, demand, competitors, sugarMills, radiusKm]);
 
   const regionResult = useMemo(() => {
     if (!useRegionInventory || !biomass || !demand || !competitors || !sugarMills) return null;
     return assessRegion({
       region,
       biomass,
-      units,
       demand,
       competitors,
       sugarMills,
     });
-  }, [useRegionInventory, region, biomass, units, demand, competitors, sugarMills]);
+  }, [useRegionInventory, region, biomass, demand, competitors, sugarMills]);
 
   const topSites = useMemo(() => {
-    if (!useRegionInventory || !biomass || !demand || !competitors || !sugarMills) return [];
-    // Taluka rows where covered; district rows only where no taluka exists.
+    if (!biomass || !demand || !competitors || !sugarMills) return [];
+    if (!useRegionInventory && !(mode === "place" && selectedDistrict && !selectedTaluka)) {
+      // Still show nearby taluka ranks when a district without taluka pick is active? skip.
+    }
+    if (!useRegionInventory) return [];
+
+    // Prefer taluka-level ranking where coverage exists.
+    const coverStates =
+      region === PAN_INDIA
+        ? Object.keys(talukas?.byState ?? {})
+        : hasTalukaCoverage(talukas, region)
+          ? [region]
+          : [];
+
+    if (coverStates.length && units.length) {
+      const scoped = units.filter((u) =>
+        region === PAN_INDIA ? Boolean(u.taluka) : u.state === region && Boolean(u.taluka)
+      );
+      return scoped
+        .map((unit) => ({
+          unit,
+          feasibility: assessLocation({
+            lat: unit.lat,
+            lon: unit.lon,
+            label: areaLabel(unit),
+            radiusKm,
+            biomass,
+            demand,
+            competitors,
+            sugarMills,
+          }),
+        }))
+        .sort((a, b) => b.feasibility.score - a.feasibility.score)
+        .slice(0, region === PAN_INDIA ? 12 : 8);
+    }
+
     return suggestInState(
       region,
       radiusKm,
-      { biomass, units, demand, competitors, sugarMills },
+      { biomass, demand, competitors, sugarMills },
       region === PAN_INDIA ? 12 : 8
     ).map((row) => ({
       unit: row.district,
       feasibility: row.feasibility,
     }));
-  }, [useRegionInventory, region, radiusKm, biomass, units, demand, competitors, sugarMills]);
+  }, [
+    useRegionInventory,
+    mode,
+    selectedDistrict,
+    selectedTaluka,
+    region,
+    radiusKm,
+    biomass,
+    demand,
+    competitors,
+    sugarMills,
+    talukas,
+    units,
+  ]);
 
   if (loading) return <div className="state">Loading…</div>;
   if (error) return <div className="state error">{error}</div>;
@@ -389,7 +425,7 @@ export function AnalyzePage() {
                 region={mapRegion}
                 highlightDistrictIds={
                   useRegionInventory
-                    ? topSites.slice(0, 5).map((r) => r.unit.id)
+                    ? topSites.slice(0, 5).map((r) => r.unit.parentId ?? r.unit.id)
                     : selectedDistrict
                       ? [selectedDistrict.id]
                       : []
