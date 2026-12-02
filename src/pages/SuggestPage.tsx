@@ -53,6 +53,7 @@ export function SuggestPage() {
               label: areaLabel(unit),
               radiusKm,
               biomass,
+              units,
               demand,
               competitors,
               sugarMills,
@@ -66,7 +67,7 @@ export function SuggestPage() {
     return suggestInState(
       selectedState,
       radiusKm,
-      { biomass, demand, competitors, sugarMills },
+      { biomass, units, demand, competitors, sugarMills },
       limit
     ).map((row) => ({ unit: row.district, feasibility: row.feasibility }));
   }, [biomass, units, talukas, demand, competitors, sugarMills, selectedState, radiusKm]);

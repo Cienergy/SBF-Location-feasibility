@@ -147,11 +147,12 @@ export function AnalyzePage() {
       label: catchmentOrigin.label,
       radiusKm,
       biomass,
+      units,
       demand,
       competitors,
       sugarMills,
     });
-  }, [catchmentOrigin, useRegionInventory, biomass, demand, competitors, sugarMills, radiusKm]);
+  }, [catchmentOrigin, useRegionInventory, biomass, units, demand, competitors, sugarMills, radiusKm]);
 
   const regionResult = useMemo(() => {
     if (!useRegionInventory || !biomass || !demand || !competitors || !sugarMills) return null;
@@ -192,6 +193,7 @@ export function AnalyzePage() {
             label: areaLabel(unit),
             radiusKm,
             biomass,
+            units,
             demand,
             competitors,
             sugarMills,
@@ -204,7 +206,7 @@ export function AnalyzePage() {
     return suggestInState(
       region,
       radiusKm,
-      { biomass, demand, competitors, sugarMills },
+      { biomass, units, demand, competitors, sugarMills },
       region === PAN_INDIA ? 12 : 8
     ).map((row) => ({
       unit: row.district,

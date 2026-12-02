@@ -340,7 +340,15 @@ tr.clickable:hover { background: var(--accent-soft); }
 }
 .inventory-body { padding: 0 0 0.5rem; }
 .inventory-body .muted { padding: 0 1rem 0.75rem; margin: 0; color: var(--muted); }
+.inventory-note {
+  margin: 0;
+  padding: 0 1rem 0.65rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
 .table-wrap.compact { max-height: 280px; padding-top: 0; }
+.inventory-block[open] .table-wrap.compact { max-height: 360px; }
 
 .suggest-grid {
   display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 0.85rem; align-items: start;

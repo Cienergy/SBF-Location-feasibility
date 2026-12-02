@@ -78,3 +78,52 @@ export function sumFeedstocks(
   }
   return out;
 }
+
+export type AreaCropRow = {
+  areaId: string;
+  taluka?: string;
+  district: string;
+  state: string;
+  cropId: string;
+  cropLabel: string;
+  ktpa: number;
+  distKm: number;
+  totalSurplusKtpa: number;
+};
+
+/**
+ * Flatten catchment / region biomass areas into one row per (area × crop).
+ * Prefer taluka rows when present; skips tiny residues under `minKtpa`.
+ */
+export function expandAreaCrops(
+  areas: {
+    id: string;
+    taluka?: string;
+    district: string;
+    state: string;
+    feedstocks?: Record<string, number>;
+    totalSurplusKtpa: number;
+    distKm?: number;
+  }[],
+  catalog?: FeedstockMeta[] | null,
+  minKtpa = 0.05
+): AreaCropRow[] {
+  const out: AreaCropRow[] = [];
+  for (const area of areas) {
+    const crops = listFeedstocks(area.feedstocks, catalog, 20).filter((c) => c.ktpa >= minKtpa);
+    for (const crop of crops) {
+      out.push({
+        areaId: area.id,
+        taluka: area.taluka,
+        district: area.district,
+        state: area.state,
+        cropId: crop.id,
+        cropLabel: crop.label,
+        ktpa: crop.ktpa,
+        distKm: area.distKm ?? 0,
+        totalSurplusKtpa: area.totalSurplusKtpa,
+      });
+    }
+  }
+  return out.sort((a, b) => a.distKm - b.distKm || b.ktpa - a.ktpa || a.cropLabel.localeCompare(b.cropLabel));
+}

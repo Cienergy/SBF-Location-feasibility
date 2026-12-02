@@ -24,6 +24,8 @@ export type AssessInput = {
   radiusKm: number;
   roadFactor?: number;
   biomass: BiomassDataset;
+  /** Taluka-expanded rows when available; used for catchment inventory + surplus. */
+  units?: BiomassDistrict[];
   demand: DemandData;
   competitors: CompetitorsData;
   sugarMills: SugarMillData;
@@ -199,6 +201,8 @@ function scoreFromInventory(args: {
 export function assessLocation(input: AssessInput): FeasibilityResult {
   const roadFactor = input.roadFactor ?? input.biomass.defaults.roadFactor ?? 1.3;
   const origin = { lat: input.lat, lon: input.lon };
+  // Prefer taluka rows in catchment so inventory can break down by taluka + crop.
+  const biomassAreas = input.units?.length ? input.units : input.biomass.districts;
 
   const inRadius = <T extends { lat: number | null; lon: number | null }>(
     rows: T[]
@@ -211,7 +215,7 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
       }))
       .filter((r) => r.distKm <= input.radiusKm);
 
-  const districts = byDist(inRadius(input.biomass.districts));
+  const districts = byDist(inRadius(biomassAreas));
   const biomassKtpa = districts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
 
   const plants = inRadius(input.demand.plants);
@@ -378,6 +382,7 @@ export function suggestInState(
   radiusKm: number,
   data: {
     biomass: BiomassDataset;
+    units?: BiomassDistrict[];
     demand: DemandData;
     competitors: CompetitorsData;
     sugarMills: SugarMillData;
@@ -397,6 +402,7 @@ export function suggestInState(
         label: `${district.district}, ${district.state}`,
         radiusKm,
         biomass: data.biomass,
+        units: data.units,
         demand: data.demand,
         competitors: data.competitors,
         sugarMills: data.sugarMills,

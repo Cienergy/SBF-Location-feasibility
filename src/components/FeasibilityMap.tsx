@@ -82,7 +82,7 @@ export function FeasibilityMap({
   highlightDistrictIds = [],
   showLayerPanel = true,
 }: Props) {
-  const { biomass, demand, competitors, sugarMills, layers, setLayer } = useData();
+  const { biomass, units, demand, competitors, sugarMills, layers, setLayer } = useData();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layersRef = useRef<Record<string, L.LayerGroup>>({});
@@ -302,8 +302,12 @@ export function FeasibilityMap({
 
     if (layers.biomass) {
       const catalog = biomass.feedstocks;
-      const scoped = biomass.districts.filter((d) => regionFilter(d.state) && d.totalSurplusKtpa > 0);
-      const points: HeatPoint[] = scoped.map((d) => ({
+      // Heat stays district-based (stable national surface). Catchment anchors use
+      // taluka units where available so popups match Analyze crop-by-taluka lists.
+      const heatRows = biomass.districts.filter((d) => regionFilter(d.state) && d.totalSurplusKtpa > 0);
+      const areaPool = units.length ? units : biomass.districts;
+      const scoped = areaPool.filter((d) => regionFilter(d.state) && d.totalSurplusKtpa > 0);
+      const points: HeatPoint[] = heatRows.map((d) => ({
         lat: d.lat,
         lon: d.lon,
         surplusKtpa: d.totalSurplusKtpa,
@@ -327,8 +331,9 @@ export function FeasibilityMap({
       }
       const highlightSet = new Set(highlightDistrictIds);
       const stateScoped = Boolean(region && region !== "PAN India");
+      const catchmentActive = Boolean(focus && radiusKm && radiusKm > 0);
       const inFocusCatchment = (lat: number, lon: number) => {
-        if (!focus || !radiusKm || radiusKm <= 0) return false;
+        if (!catchmentActive || !focus || !radiusKm) return false;
         const dlat = ((lat - focus.lat) * Math.PI) / 180;
         const dlon = ((lon - focus.lon) * Math.PI) / 180;
         const a =
@@ -339,18 +344,21 @@ export function FeasibilityMap({
         const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
         return km <= radiusKm / 1.3;
       };
-      // Avoid blanketing PAN India with 700+ dots; keep heat dominant, add crop popups
-      // for state views, catchment, and explicit highlights only.
-      const anchorRows = scoped.filter(
-        (d) =>
-          highlightSet.has(d.id) ||
-          stateScoped ||
-          inFocusCatchment(d.lat, d.lon)
-      );
+      // Avoid blanketing PAN India with hundreds of dots; state / catchment / highlights only.
+      const anchorRows = scoped.filter((d) => {
+        if (highlightSet.has(d.id) || (d.parentId ? highlightSet.has(d.parentId) : false)) {
+          return true;
+        }
+        if (catchmentActive) return inFocusCatchment(d.lat, d.lon);
+        if (stateScoped) return !d.taluka; // state overview: district centres, not every taluka
+        return false;
+      });
       for (const d of anchorRows) {
-        const highlighted = highlightSet.has(d.id);
+        const highlighted =
+          highlightSet.has(d.id) || (d.parentId ? highlightSet.has(d.parentId) : false);
+        const name = d.taluka ? `${d.taluka}, ${d.district}` : d.district;
         L.circleMarker([d.lat, d.lon], {
-          radius: highlighted ? 7 : 4,
+          radius: highlighted ? 7 : catchmentActive && d.taluka ? 5 : 4,
           color: highlighted ? "#2563eb" : "#166534",
           weight: highlighted ? 2.5 : 1,
           fillColor: highlighted ? "#2563eb" : "#22c55e",
@@ -358,17 +366,17 @@ export function FeasibilityMap({
           opacity: highlighted ? 1 : 0.55,
         })
           .bindPopup(
-            `<strong>${esc(d.district)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(1)} KTPA${feedstockPopupHtml(d.feedstocks, catalog, esc)}`,
+            `<strong>${esc(name)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(1)} KTPA${feedstockPopupHtml(d.feedstocks, catalog, esc)}`,
             { maxWidth: 280, className: "biomass-popup" }
           )
-          .bindTooltip(`${d.district}: ${d.totalSurplusKtpa.toFixed(0)} KTPA`, {
+          .bindTooltip(`${name}: ${d.totalSurplusKtpa.toFixed(0)} KTPA`, {
             direction: "top",
             opacity: 0.9,
           })
           .addTo(groups.biomass);
       }
     }
-  }, [biomass, demand, competitors, sugarMills, layers, highlightDistrictIds, region, focus, radiusKm]);
+  }, [biomass, units, demand, competitors, sugarMills, layers, highlightDistrictIds, region, focus, radiusKm]);
 
   // Focus marker + catchment polygon ring
   useEffect(() => {
