@@ -13,10 +13,15 @@ import type {
   DemandData,
   LayerKey,
   SugarMillData,
+  TalukaData,
 } from "./types";
+import { expandToTalukas } from "./talukas";
 
 export type AppData = {
   biomass: BiomassDataset | null;
+  /** Districts expanded to talukas where workbook coverage exists. */
+  units: ReturnType<typeof expandToTalukas>;
+  talukas: TalukaData | null;
   demand: DemandData | null;
   competitors: CompetitorsData | null;
   sugarMills: SugarMillData | null;
@@ -49,6 +54,7 @@ async function loadJson<T>(url: string): Promise<T> {
 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [biomass, setBiomass] = useState<BiomassDataset | null>(null);
+  const [talukas, setTalukas] = useState<TalukaData | null>(null);
   const [demand, setDemand] = useState<DemandData | null>(null);
   const [competitors, setCompetitors] = useState<CompetitorsData | null>(null);
   const [sugarMills, setSugarMills] = useState<SugarMillData | null>(null);
@@ -64,6 +70,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
     (async () => {
       try {
         const base = `${import.meta.env.BASE_URL}data`;
+        const talukasReady = loadJson<TalukaData>(`${base}/talukas.json`)
+          .then((t) => {
+            if (!cancelled) setTalukas(t);
+            return t;
+          })
+          .catch(() => {
+            if (!cancelled) setTalukas(null);
+            return null;
+          });
+
         const [b, d, c, s, bo] = await Promise.all([
           loadJson<BiomassDataset>(`${base}/biomass.json`),
           loadJson<DemandData>(`${base}/demand.json`),
@@ -71,6 +87,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           loadJson<SugarMillData>(`${base}/sugar_mills.json`),
           loadJson<BoilersData>(`${base}/boilers.json`),
         ]);
+        await talukasReady;
         if (cancelled) return;
         setBiomass(b);
         setDemand(d);
@@ -89,9 +106,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const units = useMemo(
+    () => (biomass ? expandToTalukas(biomass.districts, talukas) : []),
+    [biomass, talukas]
+  );
+
   const value = useMemo<AppData>(
     () => ({
       biomass,
+      units,
+      talukas,
       demand,
       competitors,
       sugarMills,
@@ -107,6 +131,8 @@ export function DataProvider({ children }: { children: ReactNode }) {
     }),
     [
       biomass,
+      units,
+      talukas,
       demand,
       competitors,
       sugarMills,

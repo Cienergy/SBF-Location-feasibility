@@ -6,6 +6,35 @@ export type BiomassDistrict = {
   lon: number;
   feedstocks: Record<string, number>;
   totalSurplusKtpa: number;
+  /** Set when this row is one taluka of a district. */
+  taluka?: string;
+  /** Dataset district this taluka belongs to. */
+  parentId?: string;
+};
+
+export type Taluka = {
+  id: string;
+  state: string;
+  districtId: string;
+  district: string;
+  taluka: string;
+  lat: number;
+  lon: number;
+  /** Share (0–1) of the district total assigned to this taluka. */
+  weight: number;
+  workbookKtpa: number;
+  match: string;
+};
+
+export type TalukaData = {
+  version: number;
+  generatedAt: string;
+  source: string;
+  notes: string[];
+  totals: { talukas: number; districts: number; unplaced: number };
+  byState: Record<string, number>;
+  matches: Record<string, number>;
+  talukas: Taluka[];
 };
 
 export type BiomassDataset = {
@@ -157,6 +186,8 @@ export type FeasibilityResult = {
   score: number;
   verdict: "Strong" | "Watch" | "Weak";
   summary: string;
+  /** Catchment = lat/lon radius screen; region = state / PAN India inventory. */
+  mode: "catchment" | "region";
   origin: { lat: number; lon: number; label: string };
   radiusKm: number;
   biomassKtpa: number;

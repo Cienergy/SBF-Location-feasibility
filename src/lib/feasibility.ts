@@ -1,13 +1,19 @@
 import { roadDistanceKm } from "./geo";
 import type {
   BiomassDataset,
+  BiomassDistrict,
   CompetitorsData,
+  Competitor,
   DemandData,
+  DemandPlant,
   FeasibilityPillar,
   FeasibilityResult,
   RankedSite,
+  SugarMill,
   SugarMillData,
 } from "./types";
+
+export const PAN_INDIA = "PAN India";
 
 export type AssessInput = {
   lat: number;
@@ -21,10 +27,151 @@ export type AssessInput = {
   sugarMills: SugarMillData;
 };
 
+export type RegionAssessInput = {
+  /** Specific state name, or {@link PAN_INDIA}. */
+  region: string;
+  biomass: BiomassDataset;
+  demand: DemandData;
+  competitors: CompetitorsData;
+  sugarMills: SugarMillData;
+};
+
 function levelFrom(score: number): FeasibilityPillar["level"] {
   if (score >= 75) return "strong";
   if (score >= 45) return "ok";
   return "weak";
+}
+
+function scoreFromInventory(args: {
+  lat: number;
+  lon: number;
+  label: string;
+  radiusKm: number;
+  mode: FeasibilityResult["mode"];
+  biomassKtpa: number;
+  demandKtpa: number;
+  competitorCount: number;
+  competitorCapacityTpd: number;
+  powerCount: number;
+  factoryCount: number;
+  millCount: number;
+  plantCount: number;
+}): FeasibilityResult {
+  const {
+    biomassKtpa,
+    demandKtpa,
+    competitorCount,
+    competitorCapacityTpd,
+    powerCount,
+    factoryCount,
+    millCount,
+    plantCount,
+  } = args;
+
+  let bioPts = 0;
+  if (biomassKtpa >= 800) bioPts = 92;
+  else if (biomassKtpa >= 400) bioPts = 78;
+  else if (biomassKtpa >= 150) bioPts = 62;
+  else if (biomassKtpa >= 50) bioPts = 45;
+  else if (biomassKtpa > 0) bioPts = 28;
+  if (millCount >= 3) bioPts = Math.min(100, bioPts + 8);
+
+  const biomassPillar: FeasibilityPillar = {
+    id: "biomass",
+    label: "Biomass supply",
+    score: bioPts,
+    level: levelFrom(bioPts),
+    headline:
+      bioPts >= 75
+        ? "Strong surplus in catchment"
+        : bioPts >= 45
+          ? "Adequate surplus"
+          : "Thin feedstock catchment",
+    detail: `${biomassKtpa.toFixed(0)} KTPA district surplus · ${millCount} sugar mills`,
+  };
+
+  let demPts = 0;
+  if (demandKtpa >= 400) demPts = 90;
+  else if (demandKtpa >= 150) demPts = 75;
+  else if (demandKtpa >= 50) demPts = 58;
+  else if (demandKtpa >= 10) demPts = 42;
+  else if (plantCount > 0) demPts = 28;
+  if (powerCount >= 1) demPts = Math.min(100, demPts + 8);
+
+  const demandPillar: FeasibilityPillar = {
+    id: "demand",
+    label: "Demand / offtake",
+    score: demPts,
+    level: levelFrom(demPts),
+    headline:
+      demPts >= 75
+        ? "Dense industrial & power offtake"
+        : demPts >= 45
+          ? "Moderate offtake nearby"
+          : "Sparse demand signal",
+    detail: `${demandKtpa.toFixed(0)} KTPA biomass req · ${powerCount} power · ${factoryCount} factories`,
+  };
+
+  let compPts = 0;
+  if (competitorCount === 0) compPts = 88;
+  else if (competitorCount <= 2) compPts = 70;
+  else if (competitorCount <= 5) compPts = 52;
+  else if (competitorCount <= 10) compPts = 35;
+  else compPts = 18;
+  if (competitorCapacityTpd >= 500) compPts = Math.max(10, compPts - 15);
+  else if (competitorCapacityTpd >= 200) compPts = Math.max(15, compPts - 8);
+
+  const competitionPillar: FeasibilityPillar = {
+    id: "competition",
+    label: "Competition",
+    score: compPts,
+    level: levelFrom(compPts),
+    headline:
+      competitorCount === 0
+        ? "Open catchment — no mapped competitors"
+        : `${competitorCount} pellet/briq players nearby`,
+    detail: `${competitorCount} competitors · ${competitorCapacityTpd || 0} TPD published capacity`,
+  };
+
+  const pillars = [biomassPillar, demandPillar, competitionPillar];
+  const score = Math.round(bioPts * 0.4 + demPts * 0.35 + compPts * 0.25);
+  const weak = pillars.filter((p) => p.level === "weak").length;
+  const strong = pillars.filter((p) => p.level === "strong").length;
+
+  let verdict: FeasibilityResult["verdict"] = "Watch";
+  if (score >= 70 && weak === 0) verdict = "Strong";
+  else if (score >= 60 && strong >= 2) verdict = "Strong";
+  else if (score < 42 || weak >= 2) verdict = "Weak";
+
+  const summary =
+    args.mode === "region"
+      ? verdict === "Strong"
+        ? "Region inventory looks favourable on biomass, offtake and whitespace."
+        : verdict === "Watch"
+          ? "Mixed regional signals — compare top districts before shortlisting."
+          : "Weak regional screen on current thresholds for greenfield siting."
+      : verdict === "Strong"
+        ? "Biomass, offtake and whitespace look aligned for a first-pass screen."
+        : verdict === "Watch"
+          ? "Mixed signals — dig into feedstock seasonality and competitor capacity."
+          : "Weak on current thresholds for a greenfield pellet/briq plant.";
+
+  return {
+    score,
+    verdict,
+    summary,
+    mode: args.mode,
+    origin: { lat: args.lat, lon: args.lon, label: args.label },
+    radiusKm: args.radiusKm,
+    biomassKtpa: Math.round(biomassKtpa * 10) / 10,
+    demandKtpa: Math.round(demandKtpa * 10) / 10,
+    competitorCount,
+    competitorCapacityTpd,
+    powerCount,
+    factoryCount,
+    millCount,
+    pillars,
+  };
 }
 
 /** First-pass heuristic: biomass surplus + demand offtake − competition pressure. */
@@ -56,106 +203,135 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
 
   const mills = inRadius(input.sugarMills.mills);
 
-  // Biomass pillar — surplus available in catchment
-  let bioPts = 0;
-  if (biomassKtpa >= 800) bioPts = 92;
-  else if (biomassKtpa >= 400) bioPts = 78;
-  else if (biomassKtpa >= 150) bioPts = 62;
-  else if (biomassKtpa >= 50) bioPts = 45;
-  else if (biomassKtpa > 0) bioPts = 28;
-  if (mills.length >= 3) bioPts = Math.min(100, bioPts + 8);
-
-  const biomassPillar: FeasibilityPillar = {
-    id: "biomass",
-    label: "Biomass supply",
-    score: bioPts,
-    level: levelFrom(bioPts),
-    headline:
-      bioPts >= 75
-        ? "Strong surplus in catchment"
-        : bioPts >= 45
-          ? "Adequate surplus"
-          : "Thin feedstock catchment",
-    detail: `${biomassKtpa.toFixed(0)} KTPA district surplus · ${mills.length} sugar mills`,
-  };
-
-  // Demand pillar — offtake from power + factories
-  let demPts = 0;
-  if (demandKtpa >= 400) demPts = 90;
-  else if (demandKtpa >= 150) demPts = 75;
-  else if (demandKtpa >= 50) demPts = 58;
-  else if (demandKtpa >= 10) demPts = 42;
-  else if (plants.length > 0) demPts = 28;
-  if (power.length >= 1) demPts = Math.min(100, demPts + 8);
-
-  const demandPillar: FeasibilityPillar = {
-    id: "demand",
-    label: "Demand / offtake",
-    score: demPts,
-    level: levelFrom(demPts),
-    headline:
-      demPts >= 75
-        ? "Dense industrial & power offtake"
-        : demPts >= 45
-          ? "Moderate offtake nearby"
-          : "Sparse demand signal",
-    detail: `${demandKtpa.toFixed(0)} KTPA biomass req · ${power.length} power · ${factories.length} factories`,
-  };
-
-  // Competition — fewer pellet/briq plants is better for greenfield
-  let compPts = 0;
-  if (comps.length === 0) compPts = 88;
-  else if (comps.length <= 2) compPts = 70;
-  else if (comps.length <= 5) compPts = 52;
-  else if (comps.length <= 10) compPts = 35;
-  else compPts = 18;
-  if (competitorCapacityTpd >= 500) compPts = Math.max(10, compPts - 15);
-  else if (competitorCapacityTpd >= 200) compPts = Math.max(15, compPts - 8);
-
-  const competitionPillar: FeasibilityPillar = {
-    id: "competition",
-    label: "Competition",
-    score: compPts,
-    level: levelFrom(compPts),
-    headline:
-      comps.length === 0
-        ? "Open catchment — no mapped competitors"
-        : `${comps.length} pellet/briq players nearby`,
-    detail: `${comps.length} competitors · ${competitorCapacityTpd || 0} TPD published capacity`,
-  };
-
-  const pillars = [biomassPillar, demandPillar, competitionPillar];
-  const score = Math.round(bioPts * 0.4 + demPts * 0.35 + compPts * 0.25);
-  const weak = pillars.filter((p) => p.level === "weak").length;
-  const strong = pillars.filter((p) => p.level === "strong").length;
-
-  let verdict: FeasibilityResult["verdict"] = "Watch";
-  if (score >= 70 && weak === 0) verdict = "Strong";
-  else if (score >= 60 && strong >= 2) verdict = "Strong";
-  else if (score < 42 || weak >= 2) verdict = "Weak";
-
-  const summary =
-    verdict === "Strong"
-      ? "Biomass, offtake and whitespace look aligned for a first-pass screen."
-      : verdict === "Watch"
-        ? "Mixed signals — dig into feedstock seasonality and competitor capacity."
-        : "Weak on current thresholds for a greenfield pellet/briq plant.";
-
-  return {
-    score,
-    verdict,
-    summary,
-    origin: { lat: input.lat, lon: input.lon, label: input.label },
+  return scoreFromInventory({
+    lat: input.lat,
+    lon: input.lon,
+    label: input.label,
     radiusKm: input.radiusKm,
-    biomassKtpa: Math.round(biomassKtpa * 10) / 10,
-    demandKtpa: Math.round(demandKtpa * 10) / 10,
+    mode: "catchment",
+    biomassKtpa,
+    demandKtpa,
     competitorCount: comps.length,
     competitorCapacityTpd,
     powerCount: power.length,
     factoryCount: factories.length,
     millCount: mills.length,
-    pillars,
-  };
+    plantCount: plants.length,
+  });
+}
+
+function inRegionState(state: string, region: string): boolean {
+  if (region === PAN_INDIA) return true;
+  return state.toLowerCase() === region.toLowerCase();
+}
+
+function regionCentroid(districts: BiomassDistrict[]): { lat: number; lon: number } {
+  if (districts.length === 0) return { lat: 22.5, lon: 79 };
+  const lat = districts.reduce((s, d) => s + d.lat, 0) / districts.length;
+  const lon = districts.reduce((s, d) => s + d.lon, 0) / districts.length;
+  return { lat, lon };
+}
+
+/**
+ * State / PAN India inventory screen — same pillars, but filtered by region
+ * membership instead of a road catchment.
+ */
+export function assessRegion(input: RegionAssessInput): FeasibilityResult {
+  const region = input.region;
+  const districts = input.biomass.districts.filter((d) => inRegionState(d.state, region));
+  const plants = input.demand.plants.filter((p) => inRegionState(p.state, region));
+  const comps = input.competitors.competitors.filter((c) => inRegionState(c.state, region));
+  const mills = input.sugarMills.mills.filter((m) => inRegionState(m.state, region));
+
+  const biomassKtpa = districts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
+  const demandKtpa = plants.reduce((s, p) => s + (p.biomassReqKtpa || 0), 0);
+  const competitorCapacityTpd = comps.reduce((s, c) => s + (c.capacityTpd || 0), 0);
+  const power = plants.filter((p) => p.layer === "power_plants");
+  const factories = plants.filter((p) => p.layer === "factories");
+  const center = regionCentroid(districts);
+  const label = region === PAN_INDIA ? "PAN India" : region;
+
+  const result = scoreFromInventory({
+    lat: center.lat,
+    lon: center.lon,
+    label,
+    radiusKm: 0,
+    mode: "region",
+    biomassKtpa,
+    demandKtpa,
+    competitorCount: comps.length,
+    competitorCapacityTpd,
+    powerCount: power.length,
+    factoryCount: factories.length,
+    millCount: mills.length,
+    plantCount: plants.length,
+  });
+
+  // Soften absolute competition penalty for large regions so PAN India stays readable.
+  if (region === PAN_INDIA || districts.length > 40) {
+    const bio = result.pillars.find((p) => p.id === "biomass")!;
+    const dem = result.pillars.find((p) => p.id === "demand")!;
+    const comp = result.pillars.find((p) => p.id === "competition")!;
+    // Region view: competition scored as density vs biomass, not raw count.
+    const density = biomassKtpa > 0 ? competitorCapacityTpd / biomassKtpa : competitorCapacityTpd;
+    let compPts = 70;
+    if (comps.length === 0) compPts = 88;
+    else if (density < 0.05) compPts = 72;
+    else if (density < 0.15) compPts = 55;
+    else if (density < 0.35) compPts = 40;
+    else compPts = 25;
+    comp.score = compPts;
+    comp.level = levelFrom(compPts);
+    comp.headline =
+      comps.length === 0
+        ? "No mapped competitors in region"
+        : `${comps.length} competitors across the region`;
+    comp.detail = `${comps.length} competitors · ${competitorCapacityTpd || 0} TPD · density ${density.toFixed(2)} TPD/KTPA surplus`;
+    bio.headline =
+      bio.score >= 75 ? "Strong regional surplus" : bio.score >= 45 ? "Moderate regional surplus" : "Thin regional surplus";
+    dem.headline =
+      dem.score >= 75 ? "Strong regional offtake" : dem.score >= 45 ? "Moderate regional offtake" : "Sparse regional offtake";
+
+    const score = Math.round(bio.score * 0.4 + dem.score * 0.35 + comp.score * 0.25);
+    const weak = [bio, dem, comp].filter((p) => p.level === "weak").length;
+    const strong = [bio, dem, comp].filter((p) => p.level === "strong").length;
+    let verdict: FeasibilityResult["verdict"] = "Watch";
+    if (score >= 70 && weak === 0) verdict = "Strong";
+    else if (score >= 60 && strong >= 2) verdict = "Strong";
+    else if (score < 42 || weak >= 2) verdict = "Weak";
+    result.score = score;
+    result.verdict = verdict;
+    result.summary =
+      verdict === "Strong"
+        ? "Region inventory looks favourable on biomass, offtake and whitespace."
+        : verdict === "Watch"
+          ? "Mixed regional signals — compare top districts before shortlisting."
+          : "Weak regional screen on current thresholds for greenfield siting.";
+  }
+
+  return result;
+}
+
+export function filterRegionDistricts(
+  region: string,
+  biomass: BiomassDataset
+): BiomassDistrict[] {
+  return biomass.districts.filter((d) => inRegionState(d.state, region));
+}
+
+export function filterRegionPlants(region: string, demand: DemandData): DemandPlant[] {
+  return demand.plants.filter((p) => inRegionState(p.state, region));
+}
+
+export function filterRegionCompetitors(
+  region: string,
+  competitors: CompetitorsData
+): Competitor[] {
+  return competitors.competitors.filter((c) => inRegionState(c.state, region));
+}
+
+export function filterRegionMills(region: string, sugarMills: SugarMillData): SugarMill[] {
+  return sugarMills.mills.filter((m) => inRegionState(m.state, region));
 }
 
 export function suggestInState(
@@ -169,8 +345,10 @@ export function suggestInState(
   },
   limit = 15
 ): RankedSite[] {
-  const want = state.toLowerCase();
-  const districts = data.biomass.districts.filter((d) => d.state.toLowerCase() === want);
+  const districts =
+    state === PAN_INDIA
+      ? data.biomass.districts
+      : data.biomass.districts.filter((d) => d.state.toLowerCase() === state.toLowerCase());
   return districts
     .map((district) => ({
       district,

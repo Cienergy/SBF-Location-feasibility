@@ -20,7 +20,8 @@ export function MapPage() {
           <div>
             <h1 className="page-title">PAN-India map</h1>
             <p className="page-sub">
-              Toggle demand, competition and sugar-mill layers. Use Analyze / Suggest for scoring.
+              Voyager basemap framed on India. Toggle demand, competition and sugar-mill layers —
+              use Analyze for catchment or state scoring.
             </p>
           </div>
         </div>
@@ -55,7 +56,7 @@ export function MapPage() {
           </div>
         </div>
         <ErrorBoundary fallback={<div className="state error">Map failed to load.</div>}>
-          <FeasibilityMap height={620} />
+          <FeasibilityMap height={620} region="PAN India" showLayerPanel />
         </ErrorBoundary>
       </section>
     </div>

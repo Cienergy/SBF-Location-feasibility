@@ -4,12 +4,18 @@ import { LayerToggles } from "../components/LayerToggles";
 import { FeasibilityMap } from "../components/FeasibilityMap";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { useData } from "../lib/DataContext";
-import { suggestInState } from "../lib/feasibility";
+import { PAN_INDIA, assessLocation, suggestInState } from "../lib/feasibility";
 import { fmt } from "../lib/geo";
+import { areaLabel, hasTalukaCoverage } from "../lib/talukas";
+import type { BiomassDistrict, FeasibilityResult } from "../lib/types";
+
+type RankRow = { unit: BiomassDistrict; feasibility: FeasibilityResult };
 
 export function SuggestPage() {
   const {
     biomass,
+    units,
+    talukas,
     demand,
     competitors,
     sugarMills,
@@ -22,23 +28,54 @@ export function SuggestPage() {
   } = useData();
   const [picked, setPicked] = useState<string | null>(null);
 
-  const ranked = useMemo(() => {
+  const ranked = useMemo((): RankRow[] => {
     if (!biomass || !demand || !competitors || !sugarMills) return [];
-    return suggestInState(selectedState, radiusKm, {
-      biomass,
-      demand,
-      competitors,
-      sugarMills,
-    });
-  }, [biomass, demand, competitors, sugarMills, selectedState, radiusKm]);
+    const limit = selectedState === PAN_INDIA ? 20 : 15;
+    const useTalukas =
+      selectedState === PAN_INDIA
+        ? Boolean(talukas?.talukas.length)
+        : hasTalukaCoverage(talukas, selectedState);
+
+    if (useTalukas && units.length) {
+      const scoped = units.filter((u) => {
+        if (!u.taluka) return false;
+        return selectedState === PAN_INDIA ? true : u.state === selectedState;
+      });
+      if (scoped.length) {
+        return scoped
+          .map((unit) => ({
+            unit,
+            feasibility: assessLocation({
+              lat: unit.lat,
+              lon: unit.lon,
+              label: areaLabel(unit),
+              radiusKm,
+              biomass,
+              demand,
+              competitors,
+              sugarMills,
+            }),
+          }))
+          .sort((a, b) => b.feasibility.score - a.feasibility.score)
+          .slice(0, limit);
+      }
+    }
+
+    return suggestInState(
+      selectedState,
+      radiusKm,
+      { biomass, demand, competitors, sugarMills },
+      limit
+    ).map((row) => ({ unit: row.district, feasibility: row.feasibility }));
+  }, [biomass, units, talukas, demand, competitors, sugarMills, selectedState, radiusKm]);
 
   const focus = useMemo(() => {
-    const row = ranked.find((r) => r.district.id === picked) ?? ranked[0];
+    const row = ranked.find((r) => r.unit.id === picked) ?? ranked[0];
     if (!row) return null;
     return {
-      lat: row.district.lat,
-      lon: row.district.lon,
-      label: `${row.district.district}, ${row.district.state}`,
+      lat: row.unit.lat,
+      lon: row.unit.lon,
+      label: areaLabel(row.unit),
     };
   }, [ranked, picked]);
 
@@ -50,9 +87,16 @@ export function SuggestPage() {
     <div className="explorer">
       <section className="controls-bar">
         <div className="controls-primary">
-          <label className="field">
-            <span>State</span>
-            <select value={selectedState} onChange={(e) => setSelectedState(e.target.value)}>
+          <label className="field field-district">
+            <span>State / region</span>
+            <select
+              value={selectedState}
+              onChange={(e) => {
+                setSelectedState(e.target.value);
+                setPicked(null);
+              }}
+            >
+              <option value={PAN_INDIA}>{PAN_INDIA}</option>
               {biomass.states.map((st) => (
                 <option key={st} value={st}>
                   {st}
@@ -61,15 +105,17 @@ export function SuggestPage() {
             </select>
           </label>
           <label className="field field-sm">
-            <span>Radius km</span>
-            <input
-              type="number"
-              min={25}
-              max={200}
-              step={25}
-              value={radiusKm}
-              onChange={(e) => setRadiusKm(Number(e.target.value) || 75)}
-            />
+            <span>Radius</span>
+            <select value={radiusKm} onChange={(e) => setRadiusKm(Number(e.target.value) || 75)}>
+              {(biomass.defaults.radiiKm.length
+                ? biomass.defaults.radiiKm
+                : [25, 50, 75, 100, 150]
+              ).map((r) => (
+                <option key={r} value={r}>
+                  {r} km
+                </option>
+              ))}
+            </select>
           </label>
         </div>
         <div className="controls-secondary">
@@ -80,22 +126,30 @@ export function SuggestPage() {
       <div className="suggest-grid">
         <section className="panel rank-panel">
           <header className="panel-head">
-            <h2>Best districts in {selectedState}</h2>
+            <h2>
+              Best {ranked.some((r) => r.unit.taluka) ? "talukas" : "districts"}{" "}
+              {selectedState === PAN_INDIA ? "nationally" : `in ${selectedState}`}
+            </h2>
             <p>Ranked by first-pass biomass + demand − competition score</p>
           </header>
           <ol className="rank-list">
             {ranked.map((row, i) => (
-              <li key={row.district.id}>
+              <li key={row.unit.id}>
                 <button
                   type="button"
-                  className={picked === row.district.id || (!picked && i === 0) ? "active" : ""}
-                  onClick={() => setPicked(row.district.id)}
+                  className={picked === row.unit.id || (!picked && i === 0) ? "active" : ""}
+                  onClick={() => setPicked(row.unit.id)}
                 >
                   <span className="rank">#{i + 1}</span>
                   <span className="name">
-                    {row.district.district}
+                    {row.unit.taluka || row.unit.district}
                     <em>
                       {row.feasibility.verdict} · {row.feasibility.score}
+                      {row.unit.taluka
+                        ? ` · ${row.unit.district}`
+                        : selectedState === PAN_INDIA
+                          ? ` · ${row.unit.state}`
+                          : ""}
                     </em>
                   </span>
                   <span className="meta">
@@ -114,9 +168,7 @@ export function SuggestPage() {
               <h1>{focus?.label ?? selectedState}</h1>
               <p>
                 Top site catchment at {radiusKm} km.{" "}
-                {focus && (
-                  <Link to={`/analyze`}>Open in Analyze</Link>
-                )}
+                {focus && <Link to="/analyze">Open in Analyze</Link>}
               </p>
             </div>
           </div>
@@ -124,8 +176,12 @@ export function SuggestPage() {
             <FeasibilityMap
               focus={focus}
               radiusKm={radiusKm}
+              region={selectedState === PAN_INDIA ? "PAN India" : selectedState}
               height={520}
-              highlightDistrictIds={ranked.slice(0, 5).map((r) => r.district.id)}
+              highlightDistrictIds={ranked
+                .slice(0, 5)
+                .map((r) => r.unit.parentId ?? r.unit.id)}
+              showLayerPanel={false}
             />
           </ErrorBoundary>
         </section>
