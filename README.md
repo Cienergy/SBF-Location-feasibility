@@ -9,7 +9,7 @@ PAN-India pellet / briquette plant location screening: biomass supply, industria
 ## Flows
 
 1. **Map** — PAN-India Leaflet map (CARTO Voyager, India framing) with toggles for power plants, factories, competitors, sugar mills, and biomass surplus. State / catchment views expose crop–residue mix in biomass popups.
-2. **Analyze** — score by **coordinates** or **place** (State incl. **PAN India** → District → **Taluka** where MH/TN/UP/GJ/MP workbook coverage exists). Catchment results list **crop / residue by nearby taluka** (taluka biomass where coverage exists). State/PAN without a district uses a region inventory screen; district/taluka/coords use catchment scoring.
+2. **Analyze** — score by **coordinates** or **place** (State incl. **PAN India** → District → **Taluka** where MH/TN/UP/GJ/MP workbook coverage exists). Catchment results show **crop biomass available** (mix) and **surplus in nearby talukas** (per-taluka surplus + crops). State/PAN without a district uses a region inventory screen; district/taluka/coords use catchment scoring.
 3. **Suggest** — rank best talukas (or districts where taluka data is missing) in a selected state or PAN India, including top crops per site.
 
 ## Scoring (first pass)

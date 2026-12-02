@@ -1,16 +1,10 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import { LayerToggles } from "../components/LayerToggles";
 import { FeasibilityMap } from "../components/FeasibilityMap";
 import { InventoryDetails } from "../components/InventoryDetails";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import { useData } from "../lib/DataContext";
-import {
-  PAN_INDIA,
-  assessLocation,
-  assessRegion,
-  suggestInState,
-} from "../lib/feasibility";
+import { PAN_INDIA, assessLocation, assessRegion } from "../lib/feasibility";
 import { formatFeedstockLine } from "../lib/feedstocks";
 import { fmt } from "../lib/geo";
 import { bandClass, bandFromScore } from "../lib/scoreBand";
@@ -159,73 +153,12 @@ export function AnalyzePage() {
     return assessRegion({
       region,
       biomass,
+      units,
       demand,
       competitors,
       sugarMills,
     });
-  }, [useRegionInventory, region, biomass, demand, competitors, sugarMills]);
-
-  const topSites = useMemo(() => {
-    if (!biomass || !demand || !competitors || !sugarMills) return [];
-    if (!useRegionInventory && !(mode === "place" && selectedDistrict && !selectedTaluka)) {
-      // Still show nearby taluka ranks when a district without taluka pick is active? skip.
-    }
-    if (!useRegionInventory) return [];
-
-    // Prefer taluka-level ranking where coverage exists.
-    const coverStates =
-      region === PAN_INDIA
-        ? Object.keys(talukas?.byState ?? {})
-        : hasTalukaCoverage(talukas, region)
-          ? [region]
-          : [];
-
-    if (coverStates.length && units.length) {
-      const scoped = units.filter((u) =>
-        region === PAN_INDIA ? Boolean(u.taluka) : u.state === region && Boolean(u.taluka)
-      );
-      return scoped
-        .map((unit) => ({
-          unit,
-          feasibility: assessLocation({
-            lat: unit.lat,
-            lon: unit.lon,
-            label: areaLabel(unit),
-            radiusKm,
-            biomass,
-            units,
-            demand,
-            competitors,
-            sugarMills,
-          }),
-        }))
-        .sort((a, b) => b.feasibility.score - a.feasibility.score)
-        .slice(0, region === PAN_INDIA ? 12 : 8);
-    }
-
-    return suggestInState(
-      region,
-      radiusKm,
-      { biomass, units, demand, competitors, sugarMills },
-      region === PAN_INDIA ? 12 : 8
-    ).map((row) => ({
-      unit: row.district,
-      feasibility: row.feasibility,
-    }));
-  }, [
-    useRegionInventory,
-    mode,
-    selectedDistrict,
-    selectedTaluka,
-    region,
-    radiusKm,
-    biomass,
-    demand,
-    competitors,
-    sugarMills,
-    talukas,
-    units,
-  ]);
+  }, [useRegionInventory, region, biomass, units, demand, competitors, sugarMills]);
 
   if (loading) return <div className="state">Loading…</div>;
   if (error) return <div className="state error">{error}</div>;
@@ -355,29 +288,31 @@ export function AnalyzePage() {
             </>
           )}
 
-          <label className="field field-sm">
-            <span>{useRegionInventory ? "Rank radius" : "Radius"}</span>
-            <select value={radiusKm} onChange={(e) => setRadiusKm(Number(e.target.value) || 75)}>
-              {(biomass.defaults.radiiKm.length
-                ? biomass.defaults.radiiKm
-                : [25, 50, 75, 100, 150]
-              ).map((r) => (
-                <option key={r} value={r}>
-                  {r} km
-                </option>
-              ))}
-            </select>
-          </label>
+          {!useRegionInventory ? (
+            <label className="field field-sm">
+              <span>Radius</span>
+              <select value={radiusKm} onChange={(e) => setRadiusKm(Number(e.target.value) || 75)}>
+                {(biomass.defaults.radiiKm.length
+                  ? biomass.defaults.radiiKm
+                  : [25, 50, 75, 100, 150]
+                ).map((r) => (
+                  <option key={r} value={r}>
+                    {r} km
+                  </option>
+                ))}
+              </select>
+            </label>
+          ) : null}
         </div>
         <div className="controls-secondary">
           <LayerToggles />
           <p className="mode-hint">
             {mode === "coordinates"
-              ? "Catchment mode — scores a site within a road-adjusted radius."
+              ? "Catchment mode — crop biomass available, plus surplus in nearby talukas inside the radius."
               : useRegionInventory
                 ? region === PAN_INDIA
-                  ? "PAN India inventory — national totals plus top sites (taluka where available)."
-                  : "State inventory — statewide totals plus top sites (taluka where available)."
+                  ? "PAN India inventory — crop mix and taluka surplus where coverage exists. Pick a district for a catchment."
+                  : `State inventory — crop mix and taluka surplus in ${region}. Pick a district or taluka for a nearby catchment.`
                 : placeOrigin
                   ? `${placeOrigin.kind === "taluka" ? "Taluka" : "District"} catchment — ${placeOrigin.label} · surplus ~${fmt(placeOrigin.surplusKtpa, 0)} KTPA · ${formatFeedstockLine(placeOrigin.feedstocks, biomass.feedstocks, 3, 0)}.`
                   : "Pick a district or taluka to score a catchment."}
@@ -433,13 +368,7 @@ export function AnalyzePage() {
                 focus={focus}
                 radiusKm={!useRegionInventory ? radiusKm : undefined}
                 region={mapRegion}
-                highlightDistrictIds={
-                  useRegionInventory
-                    ? topSites.slice(0, 5).map((r) => r.unit.parentId ?? r.unit.id)
-                    : selectedDistrict
-                      ? [selectedDistrict.id]
-                      : []
-                }
+                highlightDistrictIds={selectedDistrict ? [selectedDistrict.id] : []}
                 height={480}
                 showLayerPanel={false}
               />
@@ -469,74 +398,6 @@ export function AnalyzePage() {
           </section>
 
           <InventoryDetails result={result} />
-
-          {useRegionInventory && topSites.length > 0 && (
-            <section className="panel">
-              <header className="panel-head">
-                <h2>
-                  Top {topSites.some((s) => s.unit.taluka) ? "talukas" : "districts"}{" "}
-                  {region === PAN_INDIA ? "nationally" : `in ${region}`}
-                </h2>
-                <p>
-                  Ranked by {radiusKm} km catchment (High / Med / Low) ·{" "}
-                  <Link to="/suggest">Open Suggest</Link>
-                </p>
-              </header>
-              <div className="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>{topSites.some((s) => s.unit.taluka) ? "Taluka" : "District"}</th>
-                      <th>District</th>
-                      <th>State</th>
-                      <th>Rating</th>
-                      <th>Biomass</th>
-                      <th>Crops / residues</th>
-                      <th>Demand</th>
-                      <th>Competitors</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {topSites.map((row, i) => {
-                      const band = bandFromScore(row.feasibility.score);
-                      const crops = formatFeedstockLine(
-                        row.unit.feedstocks,
-                        biomass.feedstocks,
-                        3,
-                        0
-                      );
-                      return (
-                        <tr
-                          key={row.unit.id}
-                          className="clickable"
-                          onClick={() => {
-                            setRegion(row.unit.state);
-                            setDistrictId(row.unit.parentId ?? row.unit.id);
-                            setTalukaId(row.unit.taluka ? row.unit.id : "");
-                          }}
-                        >
-                          <td>{i + 1}</td>
-                          <td>{row.unit.taluka || row.unit.district}</td>
-                          <td>{row.unit.taluka ? row.unit.district : "—"}</td>
-                          <td>{row.unit.state}</td>
-                          <td>
-                            <strong className={`verdict ${bandClass(band)}`}>{band}</strong>
-                          </td>
-                          <td>{fmt(row.feasibility.biomassKtpa, 0)}</td>
-                          <td className="crops-cell" title={formatFeedstockLine(row.unit.feedstocks, biomass.feedstocks, 8)}>
-                            {crops}
-                          </td>
-                          <td>{fmt(row.feasibility.demandKtpa, 0)}</td>
-                          <td>{row.feasibility.competitorCount}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
         </>
       )}
     </div>

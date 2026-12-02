@@ -1,12 +1,7 @@
 import type { ReactNode } from "react";
 import { useMemo } from "react";
 import { useData } from "../lib/DataContext";
-import {
-  expandAreaCrops,
-  formatFeedstockLine,
-  listFeedstocks,
-  sumFeedstocks,
-} from "../lib/feedstocks";
+import { formatFeedstockLine, listFeedstocks, sumFeedstocks } from "../lib/feedstocks";
 import { fmt } from "../lib/geo";
 import { bandClass, bandFromScore } from "../lib/scoreBand";
 import type { FeasibilityResult } from "../lib/types";
@@ -44,22 +39,26 @@ function Section({
 export function InventoryDetails({ result }: Props) {
   const { biomass } = useData();
   const catalog = biomass?.feedstocks;
-  const { inventory, mode, pillars, radiusKm } = result;
+  const { inventory, mode, pillars, radiusKm, biomassKtpa } = result;
   const showDist = mode === "catchment";
   const hasTalukaRows = inventory.districts.some((d) => d.taluka);
   const bioBand = pillars.find((p) => p.id === "biomass")?.score;
   const demBand = pillars.find((p) => p.id === "demand")?.score;
   const compBand = pillars.find((p) => p.id === "competition")?.score;
 
-  const cropByArea = useMemo(
-    () => expandAreaCrops(inventory.districts, catalog),
+  const cropTotals = useMemo(
+    () => listFeedstocks(sumFeedstocks(inventory.districts), catalog, 12),
     [inventory.districts, catalog]
   );
-  const catchmentCropTotals = useMemo(
-    () => listFeedstocks(sumFeedstocks(inventory.districts), catalog, 8),
-    [inventory.districts, catalog]
-  );
-  const talukaCount = inventory.districts.filter((d) => d.taluka).length;
+  const areaLabel = hasTalukaRows ? "taluka" : "district";
+  const surplusTitle =
+    mode === "catchment"
+      ? hasTalukaRows
+        ? "Surplus available in nearby talukas"
+        : "Surplus available in nearby districts"
+      : hasTalukaRows
+        ? "Surplus available by taluka"
+        : "Surplus available by district";
 
   return (
     <section className="panel inventory-panel">
@@ -68,95 +67,94 @@ export function InventoryDetails({ result }: Props) {
         <p>Expand each layer to see the concrete sites behind High / Med / Low</p>
       </header>
 
-      {mode === "catchment" ? (
-        <Section
-          title="Crop biomass by taluka"
-          count={cropByArea.length}
-          bandScore={bioBand}
-          defaultOpen
-        >
-          {cropByArea.length === 0 ? (
-            <p className="muted">No crop / residue surplus inside the {radiusKm} km catchment.</p>
-          ) : (
-            <>
-              <p className="inventory-note">
-                {talukaCount
-                  ? `${talukaCount} taluka${talukaCount === 1 ? "" : "s"}`
-                  : `${inventory.districts.length} district${inventory.districts.length === 1 ? "" : "s"}`}{" "}
-                inside {radiusKm} km
-                {catchmentCropTotals.length
-                  ? ` · totals ${catchmentCropTotals
-                      .slice(0, 4)
-                      .map((c) => `${c.label} ${fmt(c.ktpa, 0)}`)
-                      .join(" · ")}`
-                  : ""}
-              </p>
-              <div className="table-wrap compact">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Taluka</th>
-                      <th>District</th>
-                      <th>Crop / residue</th>
-                      <th>KTPA</th>
-                      <th>Distance</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {cropByArea.map((row) => (
-                      <tr key={`${row.areaId}|${row.cropId}`}>
-                        <td>{row.taluka || "—"}</td>
-                        <td>{row.district}</td>
-                        <td>{row.cropLabel}</td>
-                        <td>{fmt(row.ktpa, 2)}</td>
-                        <td>{fmt(row.distKm, 1)} km</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </>
-          )}
-        </Section>
-      ) : null}
-
       <Section
-        title={hasTalukaRows ? "Biomass areas" : "Biomass districts"}
-        count={inventory.districts.length}
-        bandScore={mode === "catchment" ? undefined : bioBand}
-        defaultOpen={mode !== "catchment"}
+        title="Crop biomass available"
+        count={cropTotals.length}
+        bandScore={bioBand}
+        defaultOpen
       >
-        {inventory.districts.length === 0 ? (
-          <p className="muted">No biomass surplus rows in scope.</p>
+        {cropTotals.length === 0 ? (
+          <p className="muted">
+            {mode === "catchment"
+              ? `No crop / residue surplus inside the ${radiusKm} km catchment.`
+              : "No crop / residue surplus for this selection."}
+          </p>
         ) : (
-          <div className="table-wrap compact">
-            <table>
-              <thead>
-                <tr>
-                  {hasTalukaRows ? <th>Taluka</th> : null}
-                  <th>District</th>
-                  <th>State</th>
-                  <th>Surplus KTPA</th>
-                  <th>Crops / residues</th>
-                  {showDist ? <th>Distance</th> : null}
-                </tr>
-              </thead>
-              <tbody>
-                {inventory.districts.map((d) => (
-                  <tr key={d.id}>
-                    {hasTalukaRows ? <td>{d.taluka || "—"}</td> : null}
-                    <td>{d.district}</td>
-                    <td>{d.state}</td>
-                    <td>{fmt(d.totalSurplusKtpa, 1)}</td>
-                    <td className="crops-cell" title={formatFeedstockLine(d.feedstocks, catalog, 8)}>
-                      {formatFeedstockLine(d.feedstocks, catalog, 3)}
-                    </td>
-                    {showDist ? <td>{fmt(d.distKm, 1)} km</td> : null}
+          <>
+            <p className="inventory-note">
+              Crop / residue mix for this {mode === "catchment" ? `${radiusKm} km catchment` : "selection"}
+              {" · "}
+              total surplus {fmt(biomassKtpa, 0)} KTPA
+            </p>
+            <div className="table-wrap compact">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Crop / residue</th>
+                    <th>Surplus KTPA</th>
+                    <th>Share</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  {cropTotals.map((crop) => (
+                    <tr key={crop.id}>
+                      <td>{crop.label}</td>
+                      <td>{fmt(crop.ktpa, 1)}</td>
+                      <td>
+                        {biomassKtpa > 0
+                          ? `${((100 * crop.ktpa) / biomassKtpa).toFixed(0)}%`
+                          : "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </Section>
+
+      <Section title={surplusTitle} count={inventory.districts.length} defaultOpen>
+        {inventory.districts.length === 0 ? (
+          <p className="muted">No {areaLabel} surplus rows in scope.</p>
+        ) : (
+          <>
+            <p className="inventory-note">
+              Per-{areaLabel} surplus and crop mix
+              {mode === "catchment" ? ` inside ${radiusKm} km` : ""}
+            </p>
+            <div className="table-wrap compact">
+              <table>
+                <thead>
+                  <tr>
+                    {hasTalukaRows ? <th>Taluka</th> : null}
+                    <th>District</th>
+                    <th>State</th>
+                    <th>Surplus KTPA</th>
+                    <th>Crops / residues</th>
+                    {showDist ? <th>Distance</th> : null}
+                  </tr>
+                </thead>
+                <tbody>
+                  {inventory.districts.map((d) => (
+                    <tr key={d.id}>
+                      {hasTalukaRows ? <td>{d.taluka || "—"}</td> : null}
+                      <td>{d.district}</td>
+                      <td>{d.state}</td>
+                      <td>{fmt(d.totalSurplusKtpa, 1)}</td>
+                      <td
+                        className="crops-cell"
+                        title={formatFeedstockLine(d.feedstocks, catalog, 8)}
+                      >
+                        {formatFeedstockLine(d.feedstocks, catalog, 3)}
+                      </td>
+                      {showDist ? <td>{fmt(d.distKm, 1)} km</td> : null}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </Section>
 
