@@ -6,6 +6,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { AdminBoundaries } from "./boundaries";
 import type {
   BiomassDataset,
   BoilersData,
@@ -22,6 +23,8 @@ export type AppData = {
   /** Districts expanded to talukas where workbook coverage exists. */
   units: ReturnType<typeof expandToTalukas>;
   talukas: TalukaData | null;
+  /** GADM L3-matched polygons for catchment biomass distances. */
+  boundaries: AdminBoundaries | null;
   demand: DemandData | null;
   competitors: CompetitorsData | null;
   sugarMills: SugarMillData | null;
@@ -55,6 +58,7 @@ async function loadJson<T>(url: string): Promise<T> {
 export function DataProvider({ children }: { children: ReactNode }) {
   const [biomass, setBiomass] = useState<BiomassDataset | null>(null);
   const [talukas, setTalukas] = useState<TalukaData | null>(null);
+  const [boundaries, setBoundaries] = useState<AdminBoundaries | null>(null);
   const [demand, setDemand] = useState<DemandData | null>(null);
   const [competitors, setCompetitors] = useState<CompetitorsData | null>(null);
   const [sugarMills, setSugarMills] = useState<SugarMillData | null>(null);
@@ -70,15 +74,18 @@ export function DataProvider({ children }: { children: ReactNode }) {
     (async () => {
       try {
         const base = `${import.meta.env.BASE_URL}data`;
-        const talukasReady = loadJson<TalukaData>(`${base}/talukas.json`)
-          .then((t) => {
-            if (!cancelled) setTalukas(t);
-            return t;
-          })
-          .catch(() => {
-            if (!cancelled) setTalukas(null);
-            return null;
-          });
+        const soft = <T,>(p: Promise<T>, onOk: (v: T) => void) =>
+          p
+            .then((v) => {
+              if (!cancelled) onOk(v);
+              return v;
+            })
+            .catch(() => null);
+
+        const extras = Promise.all([
+          soft(loadJson<TalukaData>(`${base}/talukas.json`), setTalukas),
+          soft(loadJson<AdminBoundaries>(`${base}/admin-boundaries.json`), setBoundaries),
+        ]);
 
         const [b, d, c, s, bo] = await Promise.all([
           loadJson<BiomassDataset>(`${base}/biomass.json`),
@@ -87,7 +94,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
           loadJson<SugarMillData>(`${base}/sugar_mills.json`),
           loadJson<BoilersData>(`${base}/boilers.json`),
         ]);
-        await talukasReady;
+        await extras;
         if (cancelled) return;
         setBiomass(b);
         setDemand(d);
@@ -116,6 +123,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       biomass,
       units,
       talukas,
+      boundaries,
       demand,
       competitors,
       sugarMills,
@@ -133,6 +141,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       biomass,
       units,
       talukas,
+      boundaries,
       demand,
       competitors,
       sugarMills,

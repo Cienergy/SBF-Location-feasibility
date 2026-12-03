@@ -121,7 +121,9 @@ export function InventoryDetails({ result }: Props) {
           <>
             <p className="inventory-note">
               Per-{areaLabel} surplus and crop mix
-              {mode === "catchment" ? ` inside ${radiusKm} km` : ""}
+              {mode === "catchment"
+                ? ` inside ${radiusKm} km (distance to GADM taluka/district boundary)`
+                : ""}
             </p>
             <div className="table-wrap compact">
               <table>

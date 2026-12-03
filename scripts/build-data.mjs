@@ -383,7 +383,7 @@ function buildBoilers() {
   };
 }
 
-function main() {
+async function main() {
   ensureDir(outDir);
   const { dataset, talukas, sugarMills, statesGeo } = loadBiomass();
   const index = districtIndex(dataset);
@@ -403,6 +403,9 @@ function main() {
   const boilers = buildBoilers();
   writeJson(path.join(outDir, "boilers.json"), boilers);
 
+  const { buildBoundariesMain } = await import("./build-boundaries.mjs");
+  const boundaries = buildBoundariesMain();
+
   const meta = {
     version: 1,
     generatedAt: new Date().toISOString(),
@@ -413,6 +416,7 @@ function main() {
       demand: demand.totals,
       competitors: competitors.totals,
       boilers: { catalogStates: boilers.catalog.length, unitRows: boilers.unitRows.length },
+      adminBoundaries: boundaries?.totals ?? null,
     },
   };
   writeJson(path.join(outDir, "meta.json"), meta);

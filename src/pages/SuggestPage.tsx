@@ -17,6 +17,7 @@ export function SuggestPage() {
   const {
     biomass,
     units,
+    boundaries,
     talukas,
     demand,
     competitors,
@@ -54,6 +55,7 @@ export function SuggestPage() {
               radiusKm,
               biomass,
               units,
+              boundaries,
               demand,
               competitors,
               sugarMills,
@@ -67,10 +69,10 @@ export function SuggestPage() {
     return suggestInState(
       selectedState,
       radiusKm,
-      { biomass, units, demand, competitors, sugarMills },
+      { biomass, units, boundaries, demand, competitors, sugarMills },
       limit
     ).map((row) => ({ unit: row.district, feasibility: row.feasibility }));
-  }, [biomass, units, talukas, demand, competitors, sugarMills, selectedState, radiusKm]);
+  }, [biomass, units, boundaries, talukas, demand, competitors, sugarMills, selectedState, radiusKm]);
 
   const focus = useMemo(() => {
     const row = ranked.find((r) => r.unit.id === picked) ?? ranked[0];

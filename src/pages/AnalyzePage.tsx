@@ -18,6 +18,7 @@ export function AnalyzePage() {
     biomass,
     talukas,
     units,
+    boundaries,
     demand,
     competitors,
     sugarMills,
@@ -142,11 +143,22 @@ export function AnalyzePage() {
       radiusKm,
       biomass,
       units,
+      boundaries,
       demand,
       competitors,
       sugarMills,
     });
-  }, [catchmentOrigin, useRegionInventory, biomass, units, demand, competitors, sugarMills, radiusKm]);
+  }, [
+    catchmentOrigin,
+    useRegionInventory,
+    biomass,
+    units,
+    boundaries,
+    demand,
+    competitors,
+    sugarMills,
+    radiusKm,
+  ]);
 
   const regionResult = useMemo(() => {
     if (!useRegionInventory || !biomass || !demand || !competitors || !sugarMills) return null;

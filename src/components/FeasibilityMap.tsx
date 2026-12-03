@@ -8,6 +8,7 @@ import {
   renderSurplusHeat,
   type HeatPoint,
 } from "../lib/biomassHeat";
+import { areaDistanceKm } from "../lib/boundaries";
 import { feedstockPopupHtml } from "../lib/feedstocks";
 import { INDIA_BOUNDS, INDIA_CENTER, circleRing, statesMatch } from "../lib/geo";
 import type { LayerKey } from "../lib/types";
@@ -82,7 +83,8 @@ export function FeasibilityMap({
   highlightDistrictIds = [],
   showLayerPanel = true,
 }: Props) {
-  const { biomass, units, demand, competitors, sugarMills, layers, setLayer } = useData();
+  const { biomass, units, boundaries, demand, competitors, sugarMills, layers, setLayer } =
+    useData();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layersRef = useRef<Record<string, L.LayerGroup>>({});
@@ -332,24 +334,17 @@ export function FeasibilityMap({
       const highlightSet = new Set(highlightDistrictIds);
       const stateScoped = Boolean(region && region !== "PAN India");
       const catchmentActive = Boolean(focus && radiusKm && radiusKm > 0);
-      const inFocusCatchment = (lat: number, lon: number) => {
+      const roadFactor = biomass.defaults.roadFactor ?? 1.3;
+      const inFocusCatchment = (d: { id: string; lat: number; lon: number }) => {
         if (!catchmentActive || !focus || !radiusKm) return false;
-        const dlat = ((lat - focus.lat) * Math.PI) / 180;
-        const dlon = ((lon - focus.lon) * Math.PI) / 180;
-        const a =
-          Math.sin(dlat / 2) ** 2 +
-          Math.cos((focus.lat * Math.PI) / 180) *
-            Math.cos((lat * Math.PI) / 180) *
-            Math.sin(dlon / 2) ** 2;
-        const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        return km <= radiusKm / 1.3;
+        return areaDistanceKm(focus, d, boundaries, roadFactor) <= radiusKm;
       };
       // Avoid blanketing PAN India with hundreds of dots; state / catchment / highlights only.
       const anchorRows = scoped.filter((d) => {
         if (highlightSet.has(d.id) || (d.parentId ? highlightSet.has(d.parentId) : false)) {
           return true;
         }
-        if (catchmentActive) return inFocusCatchment(d.lat, d.lon);
+        if (catchmentActive) return inFocusCatchment(d);
         if (stateScoped) return !d.taluka; // state overview: district centres, not every taluka
         return false;
       });
@@ -357,6 +352,10 @@ export function FeasibilityMap({
         const highlighted =
           highlightSet.has(d.id) || (d.parentId ? highlightSet.has(d.parentId) : false);
         const name = d.taluka ? `${d.taluka}, ${d.district}` : d.district;
+        const distLabel =
+          catchmentActive && focus
+            ? `<br/>Distance ${areaDistanceKm(focus, d, boundaries, roadFactor).toFixed(1)} km`
+            : "";
         L.circleMarker([d.lat, d.lon], {
           radius: highlighted ? 7 : catchmentActive && d.taluka ? 5 : 4,
           color: highlighted ? "#2563eb" : "#166534",
@@ -366,7 +365,7 @@ export function FeasibilityMap({
           opacity: highlighted ? 1 : 0.55,
         })
           .bindPopup(
-            `<strong>${esc(name)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(1)} KTPA${feedstockPopupHtml(d.feedstocks, catalog, esc)}`,
+            `<strong>${esc(name)}, ${esc(d.state)}</strong><br/>Surplus ${d.totalSurplusKtpa.toFixed(1)} KTPA${distLabel}${feedstockPopupHtml(d.feedstocks, catalog, esc)}`,
             { maxWidth: 280, className: "biomass-popup" }
           )
           .bindTooltip(`${name}: ${d.totalSurplusKtpa.toFixed(0)} KTPA`, {
@@ -376,7 +375,19 @@ export function FeasibilityMap({
           .addTo(groups.biomass);
       }
     }
-  }, [biomass, units, demand, competitors, sugarMills, layers, highlightDistrictIds, region, focus, radiusKm]);
+  }, [
+    biomass,
+    units,
+    boundaries,
+    demand,
+    competitors,
+    sugarMills,
+    layers,
+    highlightDistrictIds,
+    region,
+    focus,
+    radiusKm,
+  ]);
 
   // Focus marker + catchment polygon ring
   useEffect(() => {

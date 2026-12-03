@@ -1,3 +1,8 @@
+import {
+  areaDistanceKm,
+  bboxMayIntersectRadius,
+  type AdminBoundaries,
+} from "./boundaries";
 import { formatFeedstockLine, sumFeedstocks } from "./feedstocks";
 import { roadDistanceKm } from "./geo";
 import type {
@@ -26,6 +31,8 @@ export type AssessInput = {
   biomass: BiomassDataset;
   /** Taluka-expanded rows when available; used for catchment inventory + surplus. */
   units?: BiomassDistrict[];
+  /** GADM L3-matched admin polygons for accurate biomass catchment distances. */
+  boundaries?: AdminBoundaries | null;
   demand: DemandData;
   competitors: CompetitorsData;
   sugarMills: SugarMillData;
@@ -205,6 +212,7 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
   const origin = { lat: input.lat, lon: input.lon };
   // Prefer taluka rows in catchment so inventory can break down by taluka + crop.
   const biomassAreas = input.units?.length ? input.units : input.biomass.districts;
+  const boundaries = input.boundaries;
 
   const inRadius = <T extends { lat: number | null; lon: number | null }>(
     rows: T[]
@@ -217,7 +225,22 @@ export function assessLocation(input: AssessInput): FeasibilityResult {
       }))
       .filter((r) => r.distKm <= input.radiusKm);
 
-  const districts = byDist(inRadius(biomassAreas));
+  // Biomass uses GADM polygon distance (0 if origin is inside the taluka/district).
+  const districts = byDist(
+    biomassAreas
+      .filter((d) => Number.isFinite(d.lat) && Number.isFinite(d.lon))
+      .map((d) => {
+        const poly = boundaries?.areas?.[d.id];
+        if (poly && !bboxMayIntersectRadius(origin, poly.b, input.radiusKm / Math.max(roadFactor, 1))) {
+          return { ...d, distKm: Number.POSITIVE_INFINITY };
+        }
+        return {
+          ...d,
+          distKm: areaDistanceKm(origin, d, boundaries, roadFactor),
+        };
+      })
+      .filter((d) => d.distKm <= input.radiusKm)
+  );
   const biomassKtpa = districts.reduce((s, d) => s + (d.totalSurplusKtpa || 0), 0);
 
   const plants = inRadius(input.demand.plants);
@@ -389,6 +412,7 @@ export function suggestInState(
   data: {
     biomass: BiomassDataset;
     units?: BiomassDistrict[];
+    boundaries?: AdminBoundaries | null;
     demand: DemandData;
     competitors: CompetitorsData;
     sugarMills: SugarMillData;
@@ -409,6 +433,7 @@ export function suggestInState(
         radiusKm,
         biomass: data.biomass,
         units: data.units,
+        boundaries: data.boundaries,
         demand: data.demand,
         competitors: data.competitors,
         sugarMills: data.sugarMills,

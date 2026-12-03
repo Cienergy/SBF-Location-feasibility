@@ -25,6 +25,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
+    "mapshaper": "^0.6.113",
     "oxlint": "^1.81.0",
     "typescript": "~5.9.2",
     "vite": "^8.3.0"

@@ -9,7 +9,7 @@ PAN-India pellet / briquette plant location screening: biomass supply, industria
 ## Flows
 
 1. **Map** — PAN-India Leaflet map (CARTO Voyager, India framing) with toggles for power plants, factories, competitors, sugar mills, and biomass surplus. State / catchment views expose crop–residue mix in biomass popups.
-2. **Analyze** — score by **coordinates** or **place** (State incl. **PAN India** → District → **Taluka** where MH/TN/UP/GJ/MP workbook coverage exists). Catchment results show **crop biomass available** (mix) and **surplus in nearby talukas** (per-taluka surplus + crops). State/PAN without a district uses a region inventory screen; district/taluka/coords use catchment scoring.
+2. **Analyze** — score by **coordinates** or **place** (State incl. **PAN India** → District → **Taluka** where MH/TN/UP/GJ/MP workbook coverage exists). Catchment results show **crop biomass available** (mix) and **surplus in nearby talukas** (per-taluka surplus + crops). Nearby-taluka distances use **GADM L3** polygons (not HQ points) when matched. State/PAN without a district uses a region inventory screen; district/taluka/coords use catchment scoring.
 3. **Suggest** — rank best talukas (or districts where taluka data is missing) in a selected state or PAN India, including top crops per site.
 
 ## Scoring (first pass)
@@ -25,6 +25,7 @@ See inventory in the Project store doc once published; in-repo raw inputs live u
 | Layer | Source |
 | --- | --- |
 | Biomass districts / talukas / sugar mills | `Cienergy/biomass-intelligence-platform` processed JSON + Excel |
+| Admin L3 boundaries (catchment distance) | GADM 4.1 `gadm41_IND_3` (simplified) → `public/data/admin-boundaries.json` |
 | Demand (power + factories) | Project upload `Master Pipeline v3` |
 | Competitors | Project upload `biomass_pellet_briquette_competitors_mh_tn_up_mp.csv` |
 | State biomass workbooks | Project uploads (MH/MP/TN/UP/GJ) — also in `Biomass-availability-tool` |
